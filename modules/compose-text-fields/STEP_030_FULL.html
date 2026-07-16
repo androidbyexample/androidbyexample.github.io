@@ -11,40 +11,49 @@
         <link rel="canonical" href="https://androidbyexample.com/modules/compose-text-fields/STEP_030_FULL.html">
       
       
-        <link rel="prev" href="STEP_020_FULL.html">
+        <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="STEP_040_FULL.html">
+        <link rel="next" href="../movie-ui-3/repo.html">
+      
+      
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.0, mkdocs-material-9.5.31">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
-        <title>Fixing State Races - Android By Example</title>
+        <title>Updating Your Data - Android By Example</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.3cba04c6.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
   
   
     
+      
+      
     
   
     
+      
+      
     
   
     
+      
+      
     
   
   
-  <style>:root{--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M0 64C0 28.7 28.7 0 64 0h160v128c0 17.7 14.3 32 32 32h128v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0l128 128z"/></svg>');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M0 64C0 28.7 28.7 0 64 0h160v128c0 17.7 14.3 32 32 32h128v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0l128 128z"/></svg>');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M0 64C0 28.7 28.7 0 64 0h160v128c0 17.7 14.3 32 32 32h128v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0l128 128z"/></svg>');}</style>
+  <style>:root{--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M64%200C28.7%200%200%2028.7%200%2064v384c0%2035.3%2028.7%2064%2064%2064h256c35.3%200%2064-28.7%2064-64V170.5c0-17-6.7-33.3-18.7-45.3L258.7%2018.7C246.7%206.7%20230.5%200%20213.5%200zm261.5%20176H232c-13.3%200-24-10.7-24-24V58.5z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M64%200C28.7%200%200%2028.7%200%2064v384c0%2035.3%2028.7%2064%2064%2064h256c35.3%200%2064-28.7%2064-64V170.5c0-17-6.7-33.3-18.7-45.3L258.7%2018.7C246.7%206.7%20230.5%200%20213.5%200zm261.5%20176H232c-13.3%200-24-10.7-24-24V58.5z%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M64%200C28.7%200%200%2028.7%200%2064v384c0%2035.3%2028.7%2064%2064%2064h256c35.3%200%2064-28.7%2064-64V170.5c0-17-6.7-33.3-18.7-45.3L258.7%2018.7C246.7%206.7%20230.5%200%20213.5%200zm261.5%20176H232c-13.3%200-24-10.7-24-24V58.5z%22/%3E%3C/svg%3E');}</style>
 
 
 
@@ -66,11 +75,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
-    
     
     
   </head>
@@ -92,7 +100,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#saving-data-while-the-user-is-typing" class="md-skip">
+        <a href="#data-and-view-model" class="md-skip">
           Skip to content
         </a>
       
@@ -115,7 +123,7 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -127,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Fixing State Races
+              Updating Your Data
             
           </span>
         </div>
@@ -143,7 +151,7 @@
     <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
@@ -153,7 +161,7 @@
     <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
@@ -161,30 +169,32 @@
       
     
     
-      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
@@ -203,6 +213,7 @@
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -251,6 +262,7 @@
     
     
     
+    
       
         
         
@@ -269,9 +281,16 @@
           <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -280,7 +299,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            Introduction
+            
+  
+    Introduction
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -294,9 +317,16 @@
       <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Welcome!
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -315,9 +345,16 @@
       <a href="../introduction/STEP_040_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Content License
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -336,9 +373,16 @@
       <a href="../introduction/STEP_050_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Source Code License
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -360,6 +404,7 @@
   
   
   
+    
     
     
     
@@ -381,9 +426,16 @@
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Kotlin Primer
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -392,7 +444,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            Kotlin Primer
+            
+  
+    Kotlin Primer
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -406,9 +462,16 @@
       <a href="../kotlin-primer/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -427,9 +490,16 @@
       <a href="../kotlin-primer/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Video
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -451,6 +521,7 @@
   
   
   
+    
     
     
     
@@ -472,9 +543,16 @@
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Architecture
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -483,7 +561,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            Architecture
+            
+  
+    Architecture
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -497,9 +579,16 @@
       <a href="../architecture/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -518,9 +607,16 @@
       <a href="../architecture/STEP_020_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Data Layer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -539,9 +635,16 @@
       <a href="../architecture/STEP_030_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Domain Layer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -560,9 +663,16 @@
       <a href="../architecture/STEP_040_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     User-Interface Layer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -581,9 +691,16 @@
       <a href="../architecture/STEP_050_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Data Objects
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -602,9 +719,16 @@
       <a href="../architecture/STEP_060_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Events
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -623,9 +747,16 @@
       <a href="../architecture/STEP_070_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Concurrency
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -644,9 +775,16 @@
       <a href="../architecture/STEP_080_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Unidirectional Data Flow
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -668,6 +806,7 @@
   
   
   
+    
     
     
     
@@ -689,9 +828,16 @@
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Android Studio
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -700,7 +846,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            Android Studio
+            
+  
+    Android Studio
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -714,9 +864,16 @@
       <a href="../android-studio/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Video
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -738,6 +895,7 @@
   
   
   
+    
     
     
     
@@ -759,9 +917,16 @@
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Jetpack Compose Concepts
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -770,7 +935,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            Jetpack Compose Concepts
+            
+  
+    Jetpack Compose Concepts
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -784,9 +953,16 @@
       <a href="../compose-concepts/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Compose Concepts
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -805,9 +981,16 @@
       <a href="../compose-concepts/STEP_020_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Composable Functions
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -826,9 +1009,16 @@
       <a href="../compose-concepts/STEP_030_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     String literals
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -847,9 +1037,16 @@
       <a href="../compose-concepts/STEP_040_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     State
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -868,9 +1065,16 @@
       <a href="../compose-concepts/STEP_050_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Compose Optimizations
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -889,9 +1093,16 @@
       <a href="../compose-concepts/STEP_060_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Where do you store state?
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -910,9 +1121,16 @@
       <a href="../compose-concepts/STEP_070_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Density
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -934,6 +1152,7 @@
   
   
   
+    
     
     
     
@@ -955,9 +1174,16 @@
           <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Initial Movies UI
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -966,7 +1192,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
-            Initial Movies UI
+            
+  
+    Initial Movies UI
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -980,9 +1210,16 @@
       <a href="../movie-ui-1/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1001,9 +1238,16 @@
       <a href="../movie-ui-1/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Initial Movie UI
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1022,9 +1266,16 @@
       <a href="../movie-ui-1/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
-    Update versions
+    
+  
+    Create data
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1043,9 +1294,16 @@
       <a href="../movie-ui-1/STEP_030_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
-    Create data
+    
+  
+    Create initial screens
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1064,9 +1322,16 @@
       <a href="../movie-ui-1/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
-    Create initial screens
+    
+  
+    Refactor Scaffold Use
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1085,30 +1350,16 @@
       <a href="../movie-ui-1/STEP_050_REPO.html" class="md-nav__link">
         
   
-  <span class="md-ellipsis">
-    Refactor Scaffold Use
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../movie-ui-1/STEP_060_REPO.html" class="md-nav__link">
-        
   
   <span class="md-ellipsis">
+    
+  
     Flesh out the screens
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1130,6 +1381,7 @@
   
   
   
+    
     
     
     
@@ -1151,9 +1403,16 @@
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Room
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1162,7 +1421,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
-            Room
+            
+  
+    Room
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1176,9 +1439,16 @@
       <a href="../room/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Entities
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1197,9 +1467,16 @@
       <a href="../room/STEP_10_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Relationships
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1218,9 +1495,16 @@
       <a href="../room/STEP_20_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Room Basics
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1239,9 +1523,16 @@
       <a href="../room/STEP_25_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Room Relations
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1260,9 +1551,16 @@
       <a href="../room/STEP_30_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Suspending Functions
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1281,9 +1579,16 @@
       <a href="../room/STEP_40_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     The Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1305,6 +1610,7 @@
   
   
   
+    
     
     
     
@@ -1326,9 +1632,16 @@
           <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Movies Database
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1337,7 +1650,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
-            Movies Database
+            
+  
+    Movies Database
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1351,9 +1668,16 @@
       <a href="../movie-db/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1372,9 +1696,16 @@
       <a href="../movie-db/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1393,9 +1724,16 @@
       <a href="../movie-db/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add new modules
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1414,9 +1752,16 @@
       <a href="../movie-db/STEP_030_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add Room dependencies
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1435,9 +1780,16 @@
       <a href="../movie-db/STEP_035_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add Android SDK and JDK to version catalog
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1456,9 +1808,16 @@
       <a href="../movie-db/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Module Dependencies
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1477,9 +1836,16 @@
       <a href="../movie-db/STEP_050_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Entities, DAO and Database
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1498,9 +1864,16 @@
       <a href="../movie-db/STEP_060_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Repository Types
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1519,9 +1892,16 @@
       <a href="../movie-db/STEP_070_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Modifying the view model to use real data
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1540,9 +1920,16 @@
       <a href="../movie-db/STEP_080_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Fix movie list
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1561,9 +1948,16 @@
       <a href="../movie-db/STEP_090_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Fetch data for movie display
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1582,9 +1976,16 @@
       <a href="../movie-db/STEP_100_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Viewing the Database
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1606,6 +2007,7 @@
   
   
   
+    
     
     
     
@@ -1627,9 +2029,16 @@
           <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Compose Lists
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1638,7 +2047,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
-            Compose Lists
+            
+  
+    Compose Lists
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1652,9 +2065,16 @@
       <a href="../compose-lists/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1673,9 +2093,16 @@
       <a href="../compose-lists/STEP_020_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Fixed UIs
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1694,9 +2121,16 @@
       <a href="../compose-lists/STEP_030_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Dynamic UIs
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1715,9 +2149,16 @@
       <a href="../compose-lists/STEP_040_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Selection
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1739,6 +2180,7 @@
   
   
   
+    
     
     
     
@@ -1760,9 +2202,16 @@
           <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Movies UI - Lists
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1771,7 +2220,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
-            Movies UI - Lists
+            
+  
+    Movies UI - Lists
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1785,9 +2238,16 @@
       <a href="../movie-ui-2/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1806,9 +2266,16 @@
       <a href="../movie-ui-2/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1827,30 +2294,16 @@
       <a href="../movie-ui-2/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Convert to LazyColumn
-  </span>
   
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../movie-ui-2/STEP_030_REPO.html" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Selection Tracking
+    
   </span>
+  
   
 
       </a>
@@ -1869,9 +2322,16 @@
       <a href="../movie-ui-2/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Selections in the UI
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1890,9 +2350,16 @@
       <a href="../movie-ui-2/STEP_050_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Contextual Top Bar
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1911,9 +2378,44 @@
       <a href="../movie-ui-2/STEP_060_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Refactor time!
+  
+
+    
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movie-ui-2/STEP_065_REPO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refactor Display
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -1932,30 +2434,16 @@
       <a href="../movie-ui-2/STEP_070_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add Actors and Ratings
-  </span>
   
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../movie-ui-2/STEP_080_REPO.html" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Better Movie Icon
+    
   </span>
+  
   
 
       </a>
@@ -1974,9 +2462,16 @@
       <a href="../movie-ui-2/STEP_090_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Wrapup
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2003,6 +2498,7 @@
     
     
     
+    
       
         
         
@@ -2019,9 +2515,16 @@
           <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Compose Text Fields
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -2030,7 +2533,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
-            Compose Text Fields
+            
+  
+    Compose Text Fields
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2044,30 +2551,16 @@
       <a href="index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
-  </span>
   
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="STEP_020_FULL.html" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    State Races
+    
   </span>
+  
   
 
       </a>
@@ -2093,9 +2586,16 @@
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
+  
   <span class="md-ellipsis">
-    Fixing State Races
+    
+  
+    Updating Your Data
+  
+
+    
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -2104,9 +2604,16 @@
       <a href="STEP_030_FULL.html" class="md-nav__link md-nav__link--active">
         
   
+  
   <span class="md-ellipsis">
-    Fixing State Races
+    
+  
+    Updating Your Data
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2125,18 +2632,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#saving-data-while-the-user-is-typing" class="md-nav__link">
+  <a href="#data-and-view-model" class="md-nav__link">
     <span class="md-ellipsis">
-      Saving data while the user is typing
+      
+        Data and View Model
+      
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#updates-made-on-user-save-or-back" class="md-nav__link">
+  <a href="#personeditscreen-basics" class="md-nav__link">
     <span class="md-ellipsis">
-      Updates made on user "save" or "back"
+      
+        PersonEditScreen Basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-with-explicit-save-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving With Explicit Save Button
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-on-pressing-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving on Pressing Back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-as-the-user-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving as the User Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-when-user-goes-to-home-or-another-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving When User Goes to Home or Another App
+      
     </span>
   </a>
   
@@ -2146,27 +2701,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="STEP_040_FULL.html" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Heads up!
-  </span>
-  
-
-      </a>
     </li>
   
 
@@ -2185,6 +2719,7 @@
   
   
   
+    
     
     
     
@@ -2206,9 +2741,16 @@
           <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Movies UI - Updates
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -2217,7 +2759,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
-            Movies UI - Updates
+            
+  
+    Movies UI - Updates
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2231,9 +2777,16 @@
       <a href="../movie-ui-3/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2252,30 +2805,16 @@
       <a href="../movie-ui-3/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
-  </span>
   
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../movie-ui-3/STEP_020_REPO.html" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Display-screen list cleanup
+    
   </span>
+  
   
 
       </a>
@@ -2294,9 +2833,16 @@
       <a href="../movie-ui-3/STEP_030_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Deleting from the display screens
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2315,9 +2861,16 @@
       <a href="../movie-ui-3/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Editing a movie
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2339,6 +2892,7 @@
   
   
   
+    
     
     
     
@@ -2360,9 +2914,16 @@
           <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Movies Widget
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -2371,7 +2932,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
-            Movies Widget
+            
+  
+    Movies Widget
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2385,9 +2950,16 @@
       <a href="../movie-widget/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2406,9 +2978,16 @@
       <a href="../movie-widget/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2427,9 +3006,16 @@
       <a href="../movie-widget/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Widget Declaration
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2448,9 +3034,16 @@
       <a href="../movie-widget/STEP_030_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Widget UI and Data
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2472,6 +3065,7 @@
   
   
   
+    
     
     
     
@@ -2493,9 +3087,16 @@
           <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Speech
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -2504,7 +3105,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
-            Speech
+            
+  
+    Speech
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2518,9 +3123,16 @@
       <a href="../speech/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2539,9 +3151,16 @@
       <a href="../speech/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Video
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2563,6 +3182,7 @@
   
   
   
+    
     
     
     
@@ -2584,9 +3204,16 @@
           <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Google Map
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -2595,7 +3222,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_15">
             <span class="md-nav__icon md-icon"></span>
-            Google Map
+            
+  
+    Google Map
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2609,9 +3240,16 @@
       <a href="../google-maps/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2630,9 +3268,16 @@
       <a href="../google-maps/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2651,9 +3296,16 @@
       <a href="../google-maps/STEP_020_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Find Your Fingerprint
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2672,9 +3324,16 @@
       <a href="../google-maps/STEP_030_FULL.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Google Console Project
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2693,9 +3352,16 @@
       <a href="../google-maps/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Set up a map
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2714,9 +3380,16 @@
       <a href="../google-maps/STEP_050_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add a Marker
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2735,9 +3408,16 @@
       <a href="../google-maps/STEP_060_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Initial Position
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2756,9 +3436,16 @@
       <a href="../google-maps/STEP_070_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Loading Spinner
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2777,9 +3464,16 @@
       <a href="../google-maps/STEP_080_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Map Types
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2798,9 +3492,16 @@
       <a href="../google-maps/STEP_090_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Current Location
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2819,9 +3520,16 @@
       <a href="../google-maps/STEP_100_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Jump to Current Location
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2840,9 +3548,16 @@
       <a href="../google-maps/STEP_110_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Add Top Bar
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2861,9 +3576,16 @@
       <a href="../google-maps/STEP_120_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Copy Icons
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2882,9 +3604,16 @@
       <a href="../google-maps/STEP_130_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Manage Car Location
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2903,9 +3632,16 @@
       <a href="../google-maps/STEP_140_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Dragging a Marker
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2924,9 +3660,16 @@
       <a href="../google-maps/STEP_150_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Navigating
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2945,9 +3688,16 @@
       <a href="../google-maps/STEP_160_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Lat/Lon Bounds
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -2969,6 +3719,7 @@
   
   
   
+    
     
     
     
@@ -2990,9 +3741,16 @@
           <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     REST services
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3001,7 +3759,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_16">
             <span class="md-nav__icon md-icon"></span>
-            REST services
+            
+  
+    REST services
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3015,9 +3777,16 @@
       <a href="../movie-rest/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3036,9 +3805,16 @@
       <a href="../movie-rest/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3057,9 +3833,16 @@
       <a href="../movie-rest/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Rest server module
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3078,9 +3861,16 @@
       <a href="../movie-rest/STEP_030_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Server code
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3099,9 +3889,16 @@
       <a href="../movie-rest/STEP_040_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Server address
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3120,9 +3917,16 @@
       <a href="../movie-rest/STEP_050_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     REST client repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3144,6 +3948,7 @@
   
   
   
+    
     
     
     
@@ -3165,9 +3970,16 @@
           <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Simple Graphics
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3176,7 +3988,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
-            Simple Graphics
+            
+  
+    Simple Graphics
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3190,9 +4006,16 @@
       <a href="../compose-graphics-gauge/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3211,9 +4034,16 @@
       <a href="../compose-graphics-gauge/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Graphics Overview
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3232,9 +4062,16 @@
       <a href="../compose-graphics-gauge/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     A custom gauge
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3256,6 +4093,7 @@
   
   
   
+    
     
     
     
@@ -3277,9 +4115,16 @@
           <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Animated Clock
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3288,7 +4133,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
-            Animated Clock
+            
+  
+    Animated Clock
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3302,9 +4151,16 @@
       <a href="../compose-graphics-clock/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3323,9 +4179,16 @@
       <a href="../compose-graphics-clock/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Simple animation
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3344,9 +4207,16 @@
       <a href="../compose-graphics-clock/STEP_020_REPO.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     A simple clock
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3368,6 +4238,7 @@
   
   
   
+    
     
     
     
@@ -3389,9 +4260,16 @@
           <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Graph Editor part 1
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3400,7 +4278,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_19">
             <span class="md-nav__icon md-icon"></span>
-            Graph Editor part 1
+            
+  
+    Graph Editor part 1
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3414,9 +4296,16 @@
       <a href="../compose-graphics-1/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3435,9 +4324,16 @@
       <a href="../compose-graphics-1/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3459,6 +4355,7 @@
   
   
   
+    
     
     
     
@@ -3480,9 +4377,16 @@
           <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Graph Editor part 2
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3491,7 +4395,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
-            Graph Editor part 2
+            
+  
+    Graph Editor part 2
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3505,9 +4413,16 @@
       <a href="../compose-graphics-2/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3526,9 +4441,16 @@
       <a href="../compose-graphics-2/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3550,6 +4472,7 @@
   
   
   
+    
     
     
     
@@ -3571,9 +4494,16 @@
           <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Legacy Views
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3582,7 +4512,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
-            Legacy Views
+            
+  
+    Legacy Views
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3596,9 +4530,16 @@
       <a href="../legacy-views/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3617,9 +4558,16 @@
       <a href="../legacy-views/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Video
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3641,6 +4589,7 @@
   
   
   
+    
     
     
     
@@ -3662,9 +4611,16 @@
           <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Compose Layouts
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3673,7 +4629,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
-            Compose Layouts
+            
+  
+    Compose Layouts
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3687,9 +4647,16 @@
       <a href="../compose-layouts/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3708,9 +4675,16 @@
       <a href="../compose-layouts/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3732,6 +4706,7 @@
   
   
   
+    
     
     
     
@@ -3753,9 +4728,16 @@
           <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Testing
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3764,7 +4746,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
-            Testing
+            
+  
+    Testing
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3778,9 +4764,16 @@
       <a href="../testing/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3799,9 +4792,16 @@
       <a href="../testing/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3823,6 +4823,7 @@
   
   
   
+    
     
     
     
@@ -3844,9 +4845,16 @@
           <label class="md-nav__link" for="__nav_24" id="__nav_24_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Files
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3855,7 +4863,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_24">
             <span class="md-nav__icon md-icon"></span>
-            Files
+            
+  
+    Files
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3869,9 +4881,16 @@
       <a href="../reading-writing-files/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3890,9 +4909,16 @@
       <a href="../reading-writing-files/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3914,6 +4940,7 @@
   
   
   
+    
     
     
     
@@ -3935,9 +4962,16 @@
           <label class="md-nav__link" for="__nav_25" id="__nav_25_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Sensors
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -3946,7 +4980,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_25">
             <span class="md-nav__icon md-icon"></span>
-            Sensors
+            
+  
+    Sensors
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3960,9 +4998,16 @@
       <a href="../sensors/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -3981,9 +5026,16 @@
       <a href="../sensors/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4005,6 +5057,7 @@
   
   
   
+    
     
     
     
@@ -4026,9 +5079,16 @@
           <label class="md-nav__link" for="__nav_26" id="__nav_26_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     NFC
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -4037,7 +5097,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_26">
             <span class="md-nav__icon md-icon"></span>
-            NFC
+            
+  
+    NFC
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -4051,9 +5115,16 @@
       <a href="../nfc/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4072,9 +5143,16 @@
       <a href="../nfc/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4096,6 +5174,7 @@
   
   
   
+    
     
     
     
@@ -4117,9 +5196,16 @@
           <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Services
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -4128,7 +5214,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
-            Services
+            
+  
+    Services
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -4142,9 +5232,16 @@
       <a href="../services/repo.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Sample Repository
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4163,9 +5260,16 @@
       <a href="../services/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4190,6 +5294,7 @@
     
     
     
+    
       
         
         
@@ -4208,9 +5313,16 @@
           <label class="md-nav__link" for="__nav_28" id="__nav_28_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Publishing
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -4219,7 +5331,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_28_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_28">
             <span class="md-nav__icon md-icon"></span>
-            Publishing
+            
+  
+    Publishing
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -4233,9 +5349,16 @@
       <a href="../publishing/index.html" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Videos
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -4261,222 +5384,280 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
 <h4>Compose Text Fields</h4>
 
-<h1>Fixing State Races</h1>
+<h1>Updating Your Data</h1>
 
-<p>The main solution is to mirror the state that will be displayed in the field, and ensure that updates to the real data happen in the proper order, or all at once on a user action (such as pressing a "save" button or navigating back from the edit page)</p>
+<p>The <code>TextFieldState</code> keeps track of the value in the field, but we need to get its value so we can update the data in our database.</p>
+<p>There are three main approaches to updating the data:</p>
 <ul>
 <li>
-<p>Mirror state during async processing</p>
-<ul>
-<li>Local state updates the text fields</li>
-<li>As fields change, inform caller to update the external state</li>
-<li>External state is updated in database</li>
-<li>Only works if any data translation locally and externally is the same</li>
-</ul>
+<p>Update the data when the user goes "back"</p>
 </li>
 <li>
-<p>Mirrored state with final updates made on user action </p>
-<ul>
-<li>Local state updates the text field</li>
-<li>External state is <em>not</em> changed while user types</li>
-<li>User pressing "save" or navigating back triggers<ul>
-<li>Inform caller of change</li>
-<li>External data is updated and saved in database</li>
-</ul>
+<p>Update the data when a "save" button is pressed. You provide a button in your
+     app (on the top bar (recommended) or somewhere else in the Ui), and you only
+     notify the caller that the data has changed when it's pressed.</p>
+</li>
+<li>
+<p>Update the data as the user types it. This can be expensive and slow things
+     down a bit in the app, but it has the advantage that if there's a bug in the app,
+     the data is saved more often. If you had a long form with many entries, this
+     could save much more user data in the case of an error.</p>
 </li>
 </ul>
-</li>
-</ul>
-<p>Let's look at some examples</p>
-<h2 id="saving-data-while-the-user-is-typing">Saving data while the user is typing</h2>
-<p>I like this approach because all data being edited is kept in sync with all parts of the UI that use the data.</p>
-<p>For example, suppose we have a list/detail setup; a list of items is on the left side of the screen, and the selected item is displayed on the right side of the screen. Some data will be shared - perhaps the name of an item is displayed in the list, but can be edited in the detail. As the user changes the name, it might be nice to change it in the list.</p>
+<p>In addition, you may want to also update the data if the user goes to the home screen or switches to another app via the recent app screen.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This approach can have some interesting consequences when the list is sorted by the property being edited - you may need to perform some extra work to ensure the item being edited stays visible in the list.</p>
+<p>Using <code>rememberTextFieldState()</code> will save the field text when the activity is
+destroyed and recreated. This happens when the device configuration changes,
+such as a screen rotation, or the user goes to the home screen or another app
+(view recents). If you don't want the database updated until the user explicitly
+saves or goes back from an edit screen, just handle the save for back or explicit
+save. If you want to update the database when the app is paused, see that section
+below.</p>
 </div>
-<p>One way to perform this type of processing:</p>
-<ol>
-<li>Pass in an id for the item to the edit screen</li>
-<li>Fetch the actual object in a LaunchedEffect, keyed by the id. It won't be re-fetched unless the id changes. This allows us to get an initial copy of the object that won't change while the user makes changes.</li>
-<li>Either</li>
-<li>Use this object and its properties as the text fields' state, or</li>
-<li>Extract each property into a separate <code>State</code> as the text field state (initialized to the fetched-object properties)</li>
-<li>As the user types</li>
-<li>Update the local state, triggering recomposition of the text fields, AND</li>
-<li>Tell the caller that the value has changed</li>
-<li>The caller can update the database, and it doesn't trigger recomposition, as its id hasn't changed. I recommend that you debounce this update so if the user types quickly, the database will only update when they pause typing </li>
-</ol>
-<p>Code for this might look like</p>
-<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">PersonViewModel</span><span class="p">(</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">personRepository</span><span class="p">:</span><span class="w"> </span><span class="n">PersonRepository</span>
-<span class="p">):</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">personFlow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">personRepository</span><span class="p">.</span><span class="na">personFlow</span>
-<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">fetchPerson</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Person? </span><span class="o">=</span>
-<span class="w">        </span><span class="n">personRepository</span><span class="p">.</span><span class="na">getPersonById</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
-
-<span class="w">    </span><span class="c1">// manual debouncing </span>
-<span class="w">    </span><span class="c1">//   (this implementation assumes all updatePerson calls come from the same thread)</span>
-<span class="w">    </span><span class="c1">//   launch a coroutine and hold a pointer to it</span>
-<span class="w">    </span><span class="c1">//     delay a certain amount of time</span>
-<span class="w">    </span><span class="c1">//     perform the update</span>
-<span class="w">    </span><span class="c1">//     clear the pointer (not really necessary)</span>
-<span class="w">    </span><span class="c1">//   next time we try to run, before launching the coroutine</span>
-<span class="w">    </span><span class="c1">//     if we have a pointer to the last coroutine run, cancel it</span>
-<span class="w">    </span><span class="c1">//        if it&#39;s already finished, cancel doesn&#39;t do anything</span>
-<span class="w">    </span><span class="c1">//        it it&#39;s still running, we abandon the work and start again</span>
-<span class="w">    </span><span class="c1">// This has the effect of only running the work if there&#39;s a 500ms gap between calls</span>
-<span class="w">    </span><span class="c1">// This is great for running work on each key press or fast mouse clicks</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">updateJob</span><span class="p">:</span><span class="w"> </span><span class="n">Job? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<p>Let's look at a more realistic Ui for editing a <code>Person</code> object.</p>
+<h2 id="data-and-view-model">Data and View Model</h2>
+<p>Starting with a simple Person definition:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">age</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>and a view model:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">MyViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">personFlow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">))</span>
 <span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">updatePerson</span><span class="p">(</span><span class="n">person</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">updateJob</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
-<span class="w">        </span><span class="n">updateJob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
-<span class="w">            </span><span class="n">personRepository</span><span class="p">.</span><span class="na">update</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
-<span class="w">            </span><span class="n">updateJob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// update the person in the database</span>
+<span class="w">            </span><span class="c1">// then update the flow (which might happen automatically</span>
+<span class="w">            </span><span class="c1">//    depending on your database setup)</span>
+<span class="w">            </span><span class="n">personFlow</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-
+</code></pre></div>
+<h2 id="personeditscreen-basics">PersonEditScreen Basics</h2>
+<p>We start with a <code>PersonEditScreen</code> that contains a title on the top bar and two text fields:</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
 <span class="nd">@Composable</span>
 <span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(</span>
-<span class="w">    </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">,</span>
+<span class="w">    </span><span class="n">person</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="p">,</span>
 <span class="w">    </span><span class="n">onPersonChange</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Person</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
-<span class="w">    </span><span class="n">fetchPerson</span><span class="p">:</span><span class="w"> </span><span class="n">suspend</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Person?,</span>
 <span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">person</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Person?&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchPerson</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nameState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTextFieldState</span><span class="p">(</span><span class="n">person</span><span class="p">.</span><span class="na">name</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ageState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTextFieldState</span><span class="p">(</span><span class="n">person</span><span class="p">.</span><span class="na">age</span><span class="p">.</span><span class="na">toString</span><span class="p">())</span>
 
-<span class="w">    </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">        </span><span class="p">...</span>
-<span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
-<span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">name</span><span class="p">,</span>
-<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Name&quot;</span><span class="p">)},</span>
-<span class="w">        </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">newPerson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span>
-<span class="w">            </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newPerson</span>
-<span class="w">            </span><span class="n">onPersonChange</span><span class="p">(</span><span class="n">newPerson</span><span class="p">)</span>
-<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// nested helper function to do the save if you repeat this logic</span>
+<span class="w">    </span><span class="c1">// (we&#39;ll use this in each of the following examples)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">updatePerson</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">onPersonChange</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Person</span><span class="p">(</span>
+<span class="w">                </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nameState</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">toString</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ageState</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">toString</span><span class="p">().</span><span class="na">toInt</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span>
 <span class="w">        </span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>This looks like</p>
-<p><img alt="Debouncing" src="screenshots/debounce.gif" width="200" /></p>
-<p>In this video, the "Person name in DB" field is separate from the person edit UI. It collects a <code>Flow</code> from the database, showing the name of the person we stored.</p>
-<p>I type my last name fast enough that there is less than 500ms between each keystroke. Once I pause, the database is updated and my last name appears. I then delete several characters, pausing once in a while, until the field is blank. The database only updates during the pauses. I then type "Hello", pause, then " there", pause. Again, the text only updates in the database when I pause.</p>
-<p>A safer way to debounce is to use the built-in (experimental) <code>debounce()</code> function in the view model. Here we use a <code>MutableStateFlow</code> as a "person update queue", debouncing the flow itself. Note that <code>debounce()</code> creates a new flow chained to the original flow.</p>
-<p>We collect the flow in a <code>viewModelScope</code>-launched coroutine, which is canceled when the view model is dismissed.</p>
-<p>The update call just becomes placing the person to update in the queue. The <code>debounce()</code> flow waits a bit before emitting the item, and will skip it if a new item comes in before the timeout.</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">FlowPreview</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
-<span class="kd">class</span><span class="w"> </span><span class="nc">PersonViewModel</span><span class="p">(</span>
-<span class="p">):</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">personRepository</span><span class="p">:</span><span class="w"> </span><span class="n">PersonRepository</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PersonRepository</span><span class="p">()</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">personFlow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">personRepository</span><span class="p">.</span><span class="na">personFlow</span>
-<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">fetchPerson</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Person? </span><span class="o">=</span>
-<span class="w">        </span><span class="n">personRepository</span><span class="p">.</span><span class="na">getPersonById</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
 
-<span class="w">    </span><span class="c1">// using a debounced flow as a person-update queue</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">personUpdateFlow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">Person?&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
-<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">personUpdateFlow</span><span class="p">.</span><span class="na">debounce</span><span class="p">(</span><span class="m">500</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">                </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">personRepository</span><span class="p">.</span><span class="na">update</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">topBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TopAppBar</span><span class="p">(</span>
+<span class="w">                </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">person</span><span class="p">))</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">innerPadding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nameState</span><span class="p">,</span>
+<span class="w">                </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">name</span><span class="p">))},</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ageState</span><span class="p">,</span>
+<span class="w">                </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">age</span><span class="p">))},</span>
+<span class="w">            </span><span class="p">)</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">updatePerson</span><span class="p">(</span><span class="n">person</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">personUpdateFlow</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person</span>
-<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The behavior is the same as the previous example.</p>
-<h2 id="updates-made-on-user-save-or-back">Updates made on user "save" or "back"</h2>
-<ul>
-<li>each field has its own state</li>
-<li>initialize to properties of passed-in object</li>
-<li>user presses explicit "save" button or navigates back<ul>
-<li>notify caller of all changes and exit</li>
-</ul>
-</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span class="nd">@Composable</span>
-<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(</span>
-<span class="w">    </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">,</span>
-<span class="w">    </span><span class="n">onPersonChange</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Person</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
-<span class="w">    </span><span class="n">fetchPerson</span><span class="p">:</span><span class="w"> </span><span class="n">suspend</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Person?,</span>
-<span class="w">    </span><span class="n">onExit</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
-<span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">person</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Person?&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchPerson</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<h2 id="saving-with-explicit-save-button">Saving With Explicit Save Button</h2>
+<p>First, let's explicitly add a "save" button at the top and perform the save. Note that the user will still have to press back to exit the screen.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">topBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TopAppBar</span><span class="p">(</span>
+<span class="w">                </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">actions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">updatePerson</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Icon</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">painter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">check_24</span><span class="p">),</span>
+<span class="w">                            </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">save</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If we want to automatically exit as well as save, we need to tell the back dispatch handler to perform a back press.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">backDispatcher</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">LocalOnBackPressedDispatcherOwner</span>
+<span class="w">        </span><span class="p">.</span><span class="na">current</span>
+<span class="w">        </span><span class="o">?.</span><span class="na">onBackPressedDispatcher</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">topBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TopAppBar</span><span class="p">(</span>
+<span class="w">                </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">actions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">IconButton</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">updatePerson</span><span class="p">()</span>
+<span class="w">                            </span><span class="n">backDispatcher</span><span class="o">?.</span><span class="na">onBackPressed</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="saving-on-pressing-back">Saving on Pressing Back</h2>
+<p>Alternatively, we could autosave when the user presses back.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">backDispatcher</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">LocalOnBackPressedDispatcherOwner</span>
+<span class="w">            </span><span class="p">.</span><span class="na">current</span>
+<span class="w">            </span><span class="o">?.</span><span class="na">onBackPressedDispatcher</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">interceptToSave</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+<span class="w">    </span><span class="n">BackHandler</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interceptToSave</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// AAA</span>
+<span class="w">        </span><span class="n">updatePerson</span><span class="p">()</span><span class="w">                                                  </span><span class="c1">// BBB</span>
+<span class="w">        </span><span class="n">interceptToSave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                                         </span><span class="c1">// CCC</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w">                                                  </span><span class="c1">// DDD     </span>
+<span class="w">            </span><span class="c1">// wait for next recomposition to remove the back handler</span>
+<span class="w">            </span><span class="c1">// before sending the back event to actually get out</span>
+<span class="w">            </span><span class="n">awaitFrame</span><span class="p">()</span><span class="w">                                                </span><span class="c1">// EEE</span>
+<span class="w">            </span><span class="n">backDispatcher</span><span class="o">?.</span><span class="na">onBackPressed</span><span class="p">()</span><span class="w">                             </span><span class="c1">// FFF</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">        </span><span class="p">...</span>
-<span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
-<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">name</span><span class="p">,</span>
-<span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Name&quot;</span><span class="p">)},</span>
-<span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span>
-<span class="w">            </span><span class="p">},</span>
-<span class="w">        </span><span class="p">)</span>
-<span class="w">        </span><span class="p">...</span>
-<span class="w">        </span><span class="n">Button</span><span class="p">(</span>
-<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">               </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onPersonChange</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">               </span><span class="n">onExit</span><span class="p">()</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This is a little trickier.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAA</td>
+<td>Override the default back handling with a <code>BackHandler</code>. Our override is only enabled if <code>interceptToSave</code> is true</td>
+</tr>
+<tr>
+<td>BBB</td>
+<td>Perform the actual save</td>
+</tr>
+<tr>
+<td>CCC</td>
+<td>We want to exit, so we need to disable our <code>BackHandler</code> or we'll get into an infinite loop when we tell the back dispatcher to go back.</td>
+</tr>
+<tr>
+<td>DDD</td>
+<td>Here's where it gets interesting. The <code>BackHandler</code> won't be disabled until the <em>next</em> recomposition. If we just tell the back dispatcher to go back, we'll keep running the current <code>BackHandler</code>, causing an infinite loop. So we kick off a coroutine to do some work.</td>
+</tr>
+<tr>
+<td>EEE</td>
+<td>The first part of that work is to wait until the next recomposition has finished.</td>
+</tr>
+<tr>
+<td>FFF</td>
+<td>Once we know the recomposition has finished, we know that our <code>BackHandler</code> is no longer registered. We can safely tell the back dispatcher to go back without looping infinitely</td>
+</tr>
+</tbody>
+</table>
+<h2 id="saving-as-the-user-types">Saving as the User Types</h2>
+<p>What if we want to save as the user types their values? </p>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">nameState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">snapshotFlow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nameState</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="p">}.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">updatePerson</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ageState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">snapshotFlow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ageState</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="p">}.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">updatePerson</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Here we want to listen for changes to the name or age. We do that by creating a <code>SnapshotFlow</code> that we can collect each time the compose snapshot for the named field changes. Note that this will cause a lot of updates, so only use this approach if truly needed.</p>
+<h2 id="saving-when-user-goes-to-home-or-another-app">Saving When User Goes to Home or Another App</h2>
+<p>In addition to the above, you may want to save data when the user goes to the home screen or another application. You'll still want to choose one of the above approaches for saving the data normally.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using <code>rememberTextFieldState()</code> will save the field text when the activity is
+destroyed and recreated. This happens when the device configuration changes,
+such as a screen rotation, or the user goes to the home screen or another app
+(view recents). This is usually sufficient for device rotation or brief user
+visits to other apps.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// to update when the user goes to the home screen</span>
+<span class="w">    </span><span class="c1">// You usually won&#39;t need to do this, as the text in the fields</span>
+<span class="w">    </span><span class="c1">// is saved and if the user returns it will be in the fields.</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lifecycleOwner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalLifecycleOwner</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="n">DisposableEffect</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">observer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LifecycleEventObserver</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">event</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Lifecycle</span><span class="p">.</span><span class="na">Event</span><span class="p">.</span><span class="na">ON_PAUSE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">updatePerson</span><span class="p">()</span>
 <span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Save&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Loading&quot;</span><span class="p">)</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>Note in this version of the <code>PersonEditScreen</code> we don't call <code>onPersonChange</code> when values of the <code>TextField</code> change; we only update the local <code>Person</code>. When the save button is pressed, we make the call to <code>onPersonChanged</code> and call <code>onExit()</code> to inform the caller we can navigate out.</p>
-<p>This looks like the following (without the <code>onExit()</code> call so we can see multiple updates). Note that the Database isn't updated unless the save button is pressed. I've disabled debouncing in this example, though you may want to use it as the user could click many times on the button very quickly causing lots of saves (all with the same data).</p>
-<p><img alt="Save-button updating" src="screenshots/save-button.gif" width="200" /></p>
-<p>We can do similar processing using a <code>BackHandler</code> (to always save when the user navigates back) instead of the save button:</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@Composable</span>
-<span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(</span>
-<span class="w">    </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">,</span>
-<span class="w">    </span><span class="n">onPersonChange</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Person</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
-<span class="w">    </span><span class="n">fetchPerson</span><span class="p">:</span><span class="w"> </span><span class="n">suspend</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Person?,</span>
-<span class="w">    </span><span class="n">onExit</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
-<span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">person</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Person?&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchPerson</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">lifecycleOwner</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">addObserver</span><span class="p">(</span><span class="n">observer</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lifecycleOwner</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">removeObserver</span><span class="p">(</span><span class="n">observer</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">BackHandler</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onPersonChange</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-<span class="w">        </span><span class="n">onExit</span><span class="p">()</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">person</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">        </span><span class="p">...</span>
-<span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
-<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">name</span><span class="p">,</span>
-<span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Name&quot;</span><span class="p">)},</span>
-<span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">person</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetchedPerson</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span>
-<span class="w">            </span><span class="p">},</span>
-<span class="w">        </span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Loading&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Here we're hooking into the Android <code>Activity</code> lifecycle, listening for the "on pause" event, which happens whenever an <code>Activity</code> is about to become non-interactive. This happens during a configuration change or hibernating an Activity when switching to another app or the home screen.</p>
+<p>A <code>DisposableEffect</code> starts a coroutine to perform the code in its lambda. The <code>onDispose</code> lambda is held until the Compose tree that we've emitted is being disposed. This allows us to perform paired setup and cleanup actions in our Compose Ui. Here we use it to attach a listener to the Android <code>Activity</code> lifecycle.</p>
 
 
               </article>
             </div>
           
           
-  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
 
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
@@ -4490,7 +5671,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025. Scott Stanchfield
+      Copyright &copy; 2026. Scott Stanchfield
     </div>
   
   
@@ -4511,10 +5692,13 @@
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.expand", "navigation.sections", "search.suggest", "search.highlight", "navigation.instant", "content.tabs.link", "toc.follow", "toc.integrate", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.sections", "search.suggest", "search.highlight", "navigation.instant", "content.tabs.link", "toc.follow", "toc.integrate", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.fe8b6f2b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
