@@ -14,7 +14,7 @@
         <link rel="prev" href="STEP_100_REPO.html">
       
       
-        <link rel="next" href="STEP_120_REPO.html">
+        <link rel="next" href="STEP_130_REPO.html">
       
       
         
@@ -3467,34 +3467,6 @@
   
   
     <li class="md-nav__item">
-      <a href="STEP_120_REPO.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Copy Icons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="STEP_130_REPO.html" class="md-nav__link">
         
   
@@ -5628,49 +5600,18 @@
 <li>Navigate using the Google Map application from the current position to the car (in walk mode)</li>
 <li>Forget the car location</li>
 </ul>
-<p>These actions will use icons from the Extended Icon Set, so we add its dependency and sync the
-project. (We'll copy the icons in the next step so we can remove the huge dependency.)</p>
-<details class="example" open>
-<summary><a class="find-button" href="#110-icons-extended-vc">show in full file</a>  gradle/libs.versions.toml</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span></span><span class="k">[versions]</span>
-<span class="c1">// ...</span>
-<span class="n">lifecycle-runtime-compose</span> <span class="o">=</span> <span class="s">&quot;2.8.7&quot;</span>
-<span class="n">dokka</span> <span class="o">=</span> <span class="s">&quot;1.9.20&quot;</span>
-<ins><span class="n">icons-extended</span> <span class="o">=</span> <span class="s">&quot;1.7.5&quot;</span></ins>
-
-<span class="k">[libraries]</span>
-<ins><span class="n">icons-extended</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.material&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;material-icons-extended&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;icons-extended&quot;</span> <span class="p">}</span></ins>
-<span class="n">location-services</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;com.google.android.gms&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;play-services-location&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;location-services&quot;</span> <span class="p">}</span>
-<span class="n">lifecycle-runtime-compose</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.lifecycle&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;lifecycle-runtime-compose&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;lifecycle-runtime-compose&quot;</span> <span class="p">}</span>
-<span class="c1">// ...</span>
-<span class="k">[plugins]</span>
-<span class="c1">// ...</span></pre>
-</div>
-</div>
-</details>
-
-<details class="example" open>
-<summary><a class="find-button" href="#110-icons-extended">show in full file</a>  app/build.gradle.kts</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">dependencies</span> <span class="p">{</span>
-<ins>    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">icons</span><span class="p">.</span><span class="n">extended</span><span class="p">)</span></ins>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">location</span><span class="p">.</span><span class="n">services</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">lifecycle</span><span class="p">.</span><span class="n">runtime</span><span class="p">.</span><span class="n">compose</span><span class="p">)</span>
-    <span class="c1">// ...</span>
-<span class="p">}</span>
-<span class="c1">// ...</span></pre>
-</div>
-</div>
-</details>
-
+<p>We need some icons for these actions. Let's grab the following from
+<a href="https://fonts.google.com/icons">Google Fonts</a> like we did for the movies example.
+(See <a href="../movie-ui-1/STEP_050_REPO.html">Flesh out the screens</a>)</p>
+<ul>
+<li>My Location</li>
+<li>Star</li>
+<li>Directions Walk</li>
+<li>Delete</li>
+</ul>
 <p>We Define the top bar with the above actions calling event parameters. </p>
 <details class="success" open>
-<summary><a class="find-button" href="#110-top-bar">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/CarTopBar.kt</summary>
+<summary><a class="find-button" href="#110-top-bar">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/CarTopBar.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5692,32 +5633,32 @@ project. (We'll copy the icons in the next step so we can remove the huge depend
 <ins>            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">GpsFixed</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">Star</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">AutoMirrored</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">DirectionsWalk</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">Delete</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>            <span class="p">}</span></ins>
@@ -5728,45 +5669,44 @@ project. (We'll copy the icons in the next step so we can remove the huge depend
 </div>
 </details>
 
-<p>We're going to set up a <code>Scaffold</code> for the <code>GoogleMapDisplay</code> itself, so we'll remove the one
-in <code>MainActivity</code> (or we'll get extra padding at the top)</p>
+<p>Our <code>Scaffold</code> is in the <code>MainActivity</code>, so we add our <code>CarTopBar</code> there.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#110-remove-main-activity-scaffold">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary><a class="find-button" href="#110-current-location">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 <span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">ComponentActivity</span><span class="p">()</span> <span class="p">{</span>
     <span class="c1">// ...</span>
-    <span class="n">@SuppressLint</span><span class="p">(</span><span class="s">&quot;MissingPermission&quot;</span><span class="p">)</span>
-    <span class="k">fun</span> <span class="nf">startLocationAndMap</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="c1">// ...</span>
         <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
-<del><span class="c1">//              <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></span></del>
-                <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
+            <span class="k">val</span> <span class="py">appState</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">appState</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">Startup</span><span class="p">)</span>
+<ins>            <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span></ins>
+<ins>                <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span></ins>
+<ins>            <span class="p">)</span></ins>
+<ins>            <span class="k">var</span> <span class="py">animateToCurrentLocation</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span></ins>
 
-                <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span>
-
-                <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span>
-                    <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
+                <span class="c1">// ...</span>
+                <span class="n">Scaffold</span><span class="p">(</span>
+<ins>                    <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>                        <span class="n">CarTopBar</span><span class="p">(</span></ins>
+<ins>                            <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span></ins>
+<ins>                            <span class="n">carLatLng</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
+<ins>                            <span class="n">onSetCarLocation</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                            <span class="n">onGoToCurrentLocation</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>                                <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="k">true</span></ins>
+<ins>                            <span class="p">},</span></ins>
+<ins>                            <span class="n">onClearCarLocation</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                            <span class="n">onWalkToCar</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                        <span class="p">)</span></ins>
+<ins>                    <span class="p">},</span></ins>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
+                <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+                    <span class="c1">// ...</span>
                 <span class="p">}</span>
-
-                <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span>
-                    <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span>
-                <span class="p">)</span>
-
-                <span class="n">GoogleMapDisplay</span><span class="p">(</span>
-                    <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span>
-                    <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-<del><span class="c1">//                      <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">).</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-                <span class="p">)</span>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<del><span class="c1">//              <span class="p">}</span></span></del>
-<del><span class="c1">//          <span class="p">}</span></span></del>
-<del><span class="c1">//      <span class="p">}</span></span></del>
-<span class="sas1-strike"><span class="c1">//</span></span>
+            <span class="p">}</span>
+        <span class="p">}</span>
     <span class="p">}</span>
     <span class="c1">// ...</span>
 <span class="p">}</span></pre>
@@ -5774,10 +5714,12 @@ in <code>MainActivity</code> (or we'll get extra padding at the top)</p>
 </div>
 </details>
 
-<p>Set up a <code>Scaffold</code>, wrapping our <code>Box</code>, that will move the camera to the current location,
-and placeholders for the functions we're not implementing yet. </p>
+<p>The tricky part here is that when we press the "go to current location" button, we need to
+interact with the map, which we don't have access to!</p>
+<p>So instead, we create a flag to tell the <code>GoogleMapDisplay</code> to do the animation and have it tell
+us when it has done it so we can turn the flag off.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#110-scaffold">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#110-new-params">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5785,46 +5727,58 @@ and placeholders for the functions we're not implementing yet. </p>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
     <span class="c1">// ...</span>
+    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<ins>    <span class="n">animateToCurrentLocation</span><span class="p">:</span> <span class="n">Boolean</span><span class="p">,</span></ins>
+<ins>    <span class="n">onAnimatedToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 <span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
     <span class="c1">// ...</span>
-    <span class="p">}</span>
+    <span class="n">Box</span><span class="p">(</span>
+        <span class="c1">// ...</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">Column</span><span class="p">(</span>
+            <span class="c1">// ...</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// ...</span>
 
-<ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">CarTopBar</span><span class="p">(</span></ins>
-<ins>                <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span></ins>
-<ins>                <span class="n">carLatLng</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>                <span class="n">onSetCarLocation</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onClearCarLocation</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onWalkToCar</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onGoToCurrentLocation</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">curr</span> <span class="p">-&gt;</span></ins>
-<ins>                        <span class="n">scope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></ins>
-<ins>                                <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></ins>
-<ins>                                    <span class="n">LatLng</span><span class="p">(</span><span class="n">curr</span><span class="p">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">curr</span><span class="p">.</span><span class="n">longitude</span><span class="p">),</span></ins>
-<ins>                                    <span class="m">16f</span></ins>
-<ins>                                <span class="p">),</span> <span class="m">1000</span></ins>
-<ins>                            <span class="p">)</span></ins>
+            <span class="k">var</span> <span class="py">initialBoundsSet</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
+<del><span class="c1">//          <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">mapLoaded</span><span class="p">,</span> <span class="n">key2</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">)</span> <span class="p">{</span></span></del>
+<ins>            <span class="k">fun</span> <span class="nc">Location</span><span class="p">.</span><span class="nf">toLatLng</span><span class="p">()</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="n">latitude</span><span class="p">,</span> <span class="n">longitude</span><span class="p">)</span></ins>
+<ins>            <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">goTo</span><span class="p">(</span><span class="n">latLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>                <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></ins>
+<ins>                    <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></ins>
+<ins>                        <span class="n">latLng</span><span class="p">,</span></ins>
+<ins>                        <span class="m">16f</span></ins>
+<ins>                    <span class="p">),</span> <span class="m">1000</span></ins>
+<ins>                <span class="p">)</span></ins>
+<ins>            <span class="p">}</span></ins>
+<ins>            <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">mapLoaded</span><span class="p">,</span> <span class="n">key2</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span> <span class="n">animateToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
+                <span class="k">if</span> <span class="p">(</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">currentLocation</span> <span class="p">!=</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="k">if</span> <span class="p">(!</span><span class="n">initialBoundsSet</span><span class="p">)</span> <span class="p">{</span>
+                            <span class="n">initialBoundsSet</span> <span class="p">=</span> <span class="k">true</span>
+<del><span class="c1">//                          <span class="k">val</span> <span class="py">current</span> <span class="p">=</span></span></del>
+<del><span class="c1">//                              <span class="n">LatLng</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">currentLocation</span><span class="p">.</span><span class="n">longitude</span><span class="p">)</span></span></del>
+<del><span class="c1">//                          <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></span></del>
+<del><span class="c1">//                              <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></span></del>
+<del><span class="c1">//                                  <span class="n">current</span><span class="p">,</span></span></del>
+<del><span class="c1">//                                  <span class="m">16f</span></span></del>
+<del><span class="c1">//                              <span class="p">),</span> <span class="m">1000</span></span></del>
+<del><span class="c1">//                          <span class="p">)</span></span></del>
+<ins>                            <span class="n">goTo</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">toLatLng</span><span class="p">())</span></ins>
 <ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">}</span> <span class="o">?:</span> <span class="n">Toast</span><span class="p">.</span><span class="n">makeText</span><span class="p">(</span></ins>
-<ins>                        <span class="n">context</span><span class="p">,</span></ins>
-<ins>                        <span class="s">&quot;No current location available&quot;</span><span class="p">,</span></ins>
-<ins>                        <span class="n">Toast</span><span class="p">.</span><span class="n">LENGTH_LONG</span></ins>
-<ins>                    <span class="p">).</span><span class="n">show</span><span class="p">()</span></ins>
-<ins>                <span class="p">},</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">content</span> <span class="p">=</span> <span class="p">{</span> <span class="n">paddingValues</span> <span class="p">-&gt;</span></ins>
-            <span class="n">Box</span><span class="p">(</span>
-<del><span class="c1">//      <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></span></del>
-<ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">paddingValues</span><span class="p">),</span></ins>
-            <span class="p">)</span> <span class="p">{</span>
-                <span class="n">Column</span><span class="p">(</span>
-                    <span class="c1">// ...</span>
+<ins>                        <span class="k">if</span> <span class="p">(</span><span class="n">animateToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>                            <span class="n">goTo</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">toLatLng</span><span class="p">())</span></ins>
+<ins>                            <span class="n">onAnimatedToCurrentLocation</span><span class="p">()</span> <span class="c1">// tell the caller we did it</span></ins>
+                        <span class="p">}</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
             <span class="p">}</span>
+            <span class="c1">// ...</span>
         <span class="p">}</span>
-    <span class="p">)</span>
+        <span class="c1">// ...</span>
+    <span class="p">}</span>
 <span class="p">}</span></pre>
 </div>
 </div>
@@ -5832,111 +5786,69 @@ and placeholders for the functions we're not implementing yet. </p>
 
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Kotlin's <code>TODO()</code> function throws an exception. Much nicer than having a TODO comment that
-just does nothing silently. In this case, if we tap any of the buttons that call <code>TODO()</code>,
-the application will crash.</p>
+<p>Note that we also need the current location with the top bar, as well as inside <code>showMap()</code>.
+We move its collection to where we set up the top bar and pass it to <code>showMap()</code>.</p>
 </div>
+<details class="example" open>
+<summary><a class="find-button" href="#110-show-map">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
+<div class="sas1-code-block">
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">ComponentActivity</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="n">@Composable</span>
+    <span class="k">fun</span> <span class="nf">ShowMap</span><span class="p">(</span>
+<ins>        <span class="n">animateToCurrentLocation</span><span class="p">:</span> <span class="n">Boolean</span><span class="p">,</span></ins>
+<ins>        <span class="n">onAnimatedToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+        <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<ins>        <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span></ins>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
+
+        <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span>
+
+        <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span>
+            <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span>
+        <span class="p">}</span>
+
+<del><span class="c1">//      <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span></span></del>
+<del><span class="c1">//          <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span></span></del>
+<del><span class="c1">//      <span class="p">)</span></span></del>
+<del><span class="c1">//</span></del>
+        <span class="n">GoogleMapDisplay</span><span class="p">(</span>
+            <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span>
+            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
+<ins>            <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="n">animateToCurrentLocation</span><span class="p">,</span></ins>
+<ins>            <span class="n">onAnimatedToCurrentLocation</span> <span class="p">=</span> <span class="n">onAnimatedToCurrentLocation</span><span class="p">,</span></ins>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span></pre>
+</div>
+</div>
+</details>
+
 <p>Our application now looks like</p>
 <p><img alt="Top Bar Actions" src="screenshots/actions.png" width="400" /></p>
 <p>If we pan away from the current location and tap the location button on the Top Bar, Google Maps
 will animate back to the current location over one second.</p>
 <hr/>
 <h2>All code changes</h2>
-<details class="example" open>
-<summary>CHANGED: app/build.gradle.kts</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span></span><span class="n">plugins</span> <span class="p">{</span>
-    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
-    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">kotlin</span><span class="p">.</span><span class="n">android</span><span class="p">)</span>
-    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">kotlin</span><span class="p">.</span><span class="n">compose</span><span class="p">)</span>
-<div id="040-apply-plugin">    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">secrets</span><span class="p">)</span>
-</div><div id="100-dokka-apply">    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">dokka</span><span class="p">)</span>
-</div><span class="p">}</span>
-
-<span class="n">android</span> <span class="p">{</span>
-    <span class="n">namespace</span> <span class="p">=</span> <span class="s">&quot;com.androidbyexample.compose.google.google.maps&quot;</span>
-    <span class="n">compileSdk</span> <span class="p">=</span> <span class="m">35</span>
-
-    <span class="n">defaultConfig</span> <span class="p">{</span>
-        <span class="n">applicationId</span> <span class="p">=</span> <span class="s">&quot;com.androidbyexample.compose.google.google.maps&quot;</span>
-        <span class="n">minSdk</span> <span class="p">=</span> <span class="m">24</span>
-        <span class="n">targetSdk</span> <span class="p">=</span> <span class="m">35</span>
-        <span class="n">versionCode</span> <span class="p">=</span> <span class="m">1</span>
-        <span class="n">versionName</span> <span class="p">=</span> <span class="s">&quot;1.0&quot;</span>
-
-        <span class="n">testInstrumentationRunner</span> <span class="p">=</span> <span class="s">&quot;androidx.test.runner.AndroidJUnitRunner&quot;</span>
-    <span class="p">}</span>
-
-    <span class="n">buildTypes</span> <span class="p">{</span>
-        <span class="n">release</span> <span class="p">{</span>
-            <span class="n">isMinifyEnabled</span> <span class="p">=</span> <span class="k">false</span>
-            <span class="n">proguardFiles</span><span class="p">(</span>
-                <span class="n">getDefaultProguardFile</span><span class="p">(</span><span class="s">&quot;proguard-android-optimize.txt&quot;</span><span class="p">),</span>
-                <span class="s">&quot;proguard-rules.pro&quot;</span>
-            <span class="p">)</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-    <span class="n">compileOptions</span> <span class="p">{</span>
-        <span class="n">sourceCompatibility</span> <span class="p">=</span> <span class="n">JavaVersion</span><span class="p">.</span><span class="n">VERSION_11</span>
-        <span class="n">targetCompatibility</span> <span class="p">=</span> <span class="n">JavaVersion</span><span class="p">.</span><span class="n">VERSION_11</span>
-    <span class="p">}</span>
-    <span class="n">kotlinOptions</span> <span class="p">{</span>
-        <span class="n">jvmTarget</span> <span class="p">=</span> <span class="s">&quot;11&quot;</span>
-    <span class="p">}</span>
-    <span class="n">buildFeatures</span> <span class="p">{</span>
-        <span class="n">compose</span> <span class="p">=</span> <span class="k">true</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="n">dependencies</span> <span class="p">{</span>
-<div id="110-icons-extended"><ins>    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">icons</span><span class="p">.</span><span class="n">extended</span><span class="p">)</span></ins>
-</div><div id="090-add-location-deps">    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">location</span><span class="p">.</span><span class="n">services</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">lifecycle</span><span class="p">.</span><span class="n">runtime</span><span class="p">.</span><span class="n">compose</span><span class="p">)</span>
-</div><div id="040-add-deps">    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">maps</span><span class="p">.</span><span class="n">compose</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">maps</span><span class="p">.</span><span class="n">compose</span><span class="p">.</span><span class="n">utils</span><span class="p">)</span>
-</div>    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">core</span><span class="p">.</span><span class="n">ktx</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">lifecycle</span><span class="p">.</span><span class="n">runtime</span><span class="p">.</span><span class="n">ktx</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">activity</span><span class="p">.</span><span class="n">compose</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">compose</span><span class="p">.</span><span class="n">bom</span><span class="p">))</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">.</span><span class="n">graphics</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">.</span><span class="n">tooling</span><span class="p">.</span><span class="n">preview</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">material3</span><span class="p">)</span>
-    <span class="n">testImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">junit</span><span class="p">)</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">junit</span><span class="p">)</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">espresso</span><span class="p">.</span><span class="n">core</span><span class="p">)</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">compose</span><span class="p">.</span><span class="n">bom</span><span class="p">))</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">.</span><span class="n">test</span><span class="p">.</span><span class="n">junit4</span><span class="p">)</span>
-    <span class="n">debugImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">.</span><span class="n">tooling</span><span class="p">)</span>
-    <span class="n">debugImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">ui</span><span class="p">.</span><span class="n">test</span><span class="p">.</span><span class="n">manifest</span><span class="p">)</span>
-<span class="p">}</span>
-
-<div id="040-configure-secrets"><span class="n">secrets</span> <span class="p">{</span>
-    <span class="n">propertiesFileName</span> <span class="p">=</span> <span class="s">&quot;secrets.properties&quot;</span>
-<span class="p">}</span>
-</div></pre>
-</div>
-</div>
-</details>
 <details class="success" open>
-<summary>ADDED: app/src/main/java/com/androidbyexample/compose/google/google/maps/CarTopBar.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/CarTopBar.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span></ins>
+<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
 <ins></ins>
 <ins><span class="k">import</span> <span class="nn">android.location.Location</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material.icons.Icons</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material.icons.automirrored.filled.DirectionsWalk</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material.icons.filled.Delete</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material.icons.filled.GpsFixed</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material.icons.filled.Star</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Icon</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.IconButton</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
+<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.painterResource</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span></ins>
 <ins></ins>
@@ -5956,32 +5868,32 @@ will animate back to the current location over one second.</p>
 <ins>            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">GpsFixed</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">Star</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">AutoMirrored</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">DirectionsWalk</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">imageVector</span> <span class="p">=</span> <span class="n">Icons</span><span class="p">.</span><span class="n">Filled</span><span class="p">.</span><span class="n">Delete</span><span class="p">,</span></ins>
+<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span></ins>
 <ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                        <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
+<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
 <ins>                    <span class="p">)</span></ins>
 <ins>                <span class="p">}</span></ins>
 <ins>            <span class="p">}</span></ins>
@@ -5993,13 +5905,12 @@ will animate back to the current location over one second.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <span class="k">import</span> <span class="nn">android.location.Location</span>
-<ins><span class="k">import</span> <span class="nn">android.widget.Toast</span></ins>
 <span class="k">import</span> <span class="nn">androidx.compose.animation.AnimatedVisibility</span>
 <span class="k">import</span> <span class="nn">androidx.compose.animation.EnterTransition</span>
 <span class="k">import</span> <span class="nn">androidx.compose.animation.fadeOut</span>
@@ -6008,11 +5919,9 @@ will animate back to the current location over one second.</p>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Column</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span></ins>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.wrapContentSize</span>
 <span class="k">import</span> <span class="nn">androidx.compose.material3.CircularProgressIndicator</span>
 <span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span></ins>
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.LaunchedEffect</span>
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
@@ -6033,7 +5942,6 @@ will animate back to the current location over one second.</p>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerState</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.launch</span>
 
@@ -6042,7 +5950,9 @@ will animate back to the current location over one second.</p>
     <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span>
     <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
-<span class="p">)</span> <span class="p">{</span>
+<div id="110-new-params"><ins>    <span class="n">animateToCurrentLocation</span><span class="p">:</span> <span class="n">Boolean</span><span class="p">,</span></ins>
+<ins>    <span class="n">onAnimatedToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+</div><span class="p">)</span> <span class="p">{</span>
     <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
 
     <span class="k">var</span> <span class="py">currentMapType</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="n">MapType</span><span class="p">.</span><span class="n">NORMAL</span><span class="p">)</span> <span class="p">}</span>
@@ -6061,153 +5971,145 @@ will animate back to the current location over one second.</p>
         <span class="p">}</span>
     <span class="p">}</span>
 
-    <span class="k">val</span> <span class="py">context</span> <span class="p">=</span> <span class="n">LocalContext</span><span class="p">.</span><span class="n">current</span>
-    <span class="k">var</span> <span class="py">currentLocationIcon</span> <span class="k">by</span>
-        <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">BitmapDescriptor</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
-    <span class="k">val</span> <span class="py">scope</span> <span class="p">=</span> <span class="n">rememberCoroutineScope</span><span class="p">()</span>
+    <span class="n">Box</span><span class="p">(</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">Column</span><span class="p">(</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">MapTypeSelector</span><span class="p">(</span>
+                <span class="n">currentValue</span> <span class="p">=</span> <span class="n">currentMapType</span><span class="p">,</span>
+                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span>
+            <span class="p">)</span> <span class="p">{</span>
+                <span class="n">mapProperties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">.</span><span class="n">copy</span><span class="p">(</span><span class="n">mapType</span> <span class="p">=</span> <span class="n">it</span><span class="p">)</span>
+                <span class="n">currentMapType</span> <span class="p">=</span> <span class="n">it</span>
+            <span class="p">}</span>
 
-    <span class="k">var</span> <span class="py">initialBoundsSet</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
-    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">mapLoaded</span><span class="p">,</span> <span class="n">key2</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">)</span> <span class="p">{</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">currentLocation</span> <span class="p">!=</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
-                <span class="k">if</span> <span class="p">(!</span><span class="n">initialBoundsSet</span><span class="p">)</span> <span class="p">{</span>
-                    <span class="n">initialBoundsSet</span> <span class="p">=</span> <span class="k">true</span>
-                    <span class="k">val</span> <span class="py">current</span> <span class="p">=</span>
-                        <span class="n">LatLng</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">currentLocation</span><span class="p">.</span><span class="n">longitude</span><span class="p">)</span>
-                    <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span>
-                        <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span>
-                            <span class="n">current</span><span class="p">,</span>
-                            <span class="m">16f</span>
-                        <span class="p">),</span> <span class="m">1000</span>
+            <span class="k">val</span> <span class="py">context</span> <span class="p">=</span> <span class="n">LocalContext</span><span class="p">.</span><span class="n">current</span>
+            <span class="k">var</span> <span class="py">currentLocationIcon</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">BitmapDescriptor</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
+            <span class="k">val</span> <span class="py">scope</span> <span class="p">=</span> <span class="n">rememberCoroutineScope</span><span class="p">()</span>
+
+            <span class="k">var</span> <span class="py">initialBoundsSet</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
+<div id="110-animate"><del><span class="c1">//          <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">mapLoaded</span><span class="p">,</span> <span class="n">key2</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">)</span> <span class="p">{</span></span></del>
+<ins>            <span class="k">fun</span> <span class="nc">Location</span><span class="p">.</span><span class="nf">toLatLng</span><span class="p">()</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="n">latitude</span><span class="p">,</span> <span class="n">longitude</span><span class="p">)</span></ins>
+<ins>            <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">goTo</span><span class="p">(</span><span class="n">latLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>                <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></ins>
+<ins>                    <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></ins>
+<ins>                        <span class="n">latLng</span><span class="p">,</span></ins>
+<ins>                        <span class="m">16f</span></ins>
+<ins>                    <span class="p">),</span> <span class="m">1000</span></ins>
+<ins>                <span class="p">)</span></ins>
+<ins>            <span class="p">}</span></ins>
+<ins>            <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">mapLoaded</span><span class="p">,</span> <span class="n">key2</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span> <span class="n">animateToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
+                <span class="k">if</span> <span class="p">(</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">currentLocation</span> <span class="p">!=</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="k">if</span> <span class="p">(!</span><span class="n">initialBoundsSet</span><span class="p">)</span> <span class="p">{</span>
+                            <span class="n">initialBoundsSet</span> <span class="p">=</span> <span class="k">true</span>
+<del><span class="c1">//                          <span class="k">val</span> <span class="py">current</span> <span class="p">=</span></span></del>
+<del><span class="c1">//                              <span class="n">LatLng</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">currentLocation</span><span class="p">.</span><span class="n">longitude</span><span class="p">)</span></span></del>
+<del><span class="c1">//                          <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></span></del>
+<del><span class="c1">//                              <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></span></del>
+<del><span class="c1">//                                  <span class="n">current</span><span class="p">,</span></span></del>
+<del><span class="c1">//                                  <span class="m">16f</span></span></del>
+<del><span class="c1">//                              <span class="p">),</span> <span class="m">1000</span></span></del>
+<del><span class="c1">//                          <span class="p">)</span></span></del>
+<ins>                            <span class="n">goTo</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">toLatLng</span><span class="p">())</span></ins>
+<ins>                        <span class="p">}</span></ins>
+<ins>                        <span class="k">if</span> <span class="p">(</span><span class="n">animateToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>                            <span class="n">goTo</span><span class="p">(</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">toLatLng</span><span class="p">())</span></ins>
+<ins>                            <span class="n">onAnimatedToCurrentLocation</span><span class="p">()</span> <span class="c1">// tell the caller we did it</span></ins>
+                        <span class="p">}</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+</div>
+            <span class="n">GoogleMap</span><span class="p">(</span>
+                <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
+                <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span>
+                    <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
+                    <span class="n">scope</span><span class="p">.</span><span class="n">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">currentLocationIcon</span> <span class="p">=</span>
+                            <span class="n">context</span><span class="p">.</span><span class="n">loadBitmapDescriptor</span><span class="p">(</span>
+                                <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">ic_current_location</span>
+                            <span class="p">)</span>
+                    <span class="p">}</span>
+                <span class="p">},</span>
+                <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span>
+                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
+                    <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span>
+            <span class="p">)</span> <span class="p">{</span>
+                <span class="n">currentLocationState</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
+                    <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
+                        <span class="n">state</span> <span class="p">=</span> <span class="n">it</span><span class="p">,</span>
+                        <span class="n">icon</span> <span class="p">=</span> <span class="n">currentLocationIcon</span><span class="p">,</span>
+                        <span class="n">anchor</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0.5f</span><span class="p">,</span> <span class="m">0.5f</span><span class="p">),</span>
+                            <span class="c1">// the actual location is at the center of the icon</span>
+                        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">current_location</span><span class="p">),</span>
                     <span class="p">)</span>
                 <span class="p">}</span>
             <span class="p">}</span>
         <span class="p">}</span>
-    <span class="p">}</span>
 
-<div id="110-scaffold"><ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">CarTopBar</span><span class="p">(</span></ins>
-<ins>                <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span></ins>
-<ins>                <span class="n">carLatLng</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>                <span class="n">onSetCarLocation</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onClearCarLocation</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onWalkToCar</span> <span class="p">=</span> <span class="p">{</span> <span class="n">TODO</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>                <span class="n">onGoToCurrentLocation</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">curr</span> <span class="p">-&gt;</span></ins>
-<ins>                        <span class="n">scope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">cameraPositionState</span><span class="p">.</span><span class="n">animate</span><span class="p">(</span></ins>
-<ins>                                <span class="n">CameraUpdateFactory</span><span class="p">.</span><span class="n">newLatLngZoom</span><span class="p">(</span></ins>
-<ins>                                    <span class="n">LatLng</span><span class="p">(</span><span class="n">curr</span><span class="p">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">curr</span><span class="p">.</span><span class="n">longitude</span><span class="p">),</span></ins>
-<ins>                                    <span class="m">16f</span></ins>
-<ins>                                <span class="p">),</span> <span class="m">1000</span></ins>
-<ins>                            <span class="p">)</span></ins>
-<ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">}</span> <span class="o">?:</span> <span class="n">Toast</span><span class="p">.</span><span class="n">makeText</span><span class="p">(</span></ins>
-<ins>                        <span class="n">context</span><span class="p">,</span></ins>
-<ins>                        <span class="s">&quot;No current location available&quot;</span><span class="p">,</span></ins>
-<ins>                        <span class="n">Toast</span><span class="p">.</span><span class="n">LENGTH_LONG</span></ins>
-<ins>                    <span class="p">).</span><span class="n">show</span><span class="p">()</span></ins>
-<ins>                <span class="p">},</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">content</span> <span class="p">=</span> <span class="p">{</span> <span class="n">paddingValues</span> <span class="p">-&gt;</span></ins>
-            <span class="n">Box</span><span class="p">(</span>
-<del><span class="c1">//      <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></span></del>
-<ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">paddingValues</span><span class="p">),</span></ins>
+        <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">AnimatedVisibility</span><span class="p">(</span>
+                <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>
+                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+                <span class="n">enter</span> <span class="p">=</span> <span class="n">EnterTransition</span><span class="p">.</span><span class="n">None</span><span class="p">,</span>
+                <span class="n">exit</span> <span class="p">=</span> <span class="n">fadeOut</span><span class="p">()</span>
             <span class="p">)</span> <span class="p">{</span>
-</div>                <span class="n">Column</span><span class="p">(</span>
-                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
-                <span class="p">)</span> <span class="p">{</span>
-                    <span class="n">MapTypeSelector</span><span class="p">(</span>
-                        <span class="n">currentValue</span> <span class="p">=</span> <span class="n">currentMapType</span><span class="p">,</span>
-                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span>
-                    <span class="p">)</span> <span class="p">{</span>
-                        <span class="n">mapProperties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">.</span><span class="n">copy</span><span class="p">(</span><span class="n">mapType</span> <span class="p">=</span> <span class="n">it</span><span class="p">)</span>
-                        <span class="n">currentMapType</span> <span class="p">=</span> <span class="n">it</span>
-                    <span class="p">}</span>
-                    <span class="n">GoogleMap</span><span class="p">(</span>
-                        <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-                        <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span>
-                            <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
-                            <span class="n">scope</span><span class="p">.</span><span class="n">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
-                                <span class="n">currentLocationIcon</span> <span class="p">=</span>
-                                    <span class="n">context</span><span class="p">.</span><span class="n">loadBitmapDescriptor</span><span class="p">(</span>
-                                        <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">ic_current_location</span>
-                                    <span class="p">)</span>
-                            <span class="p">}</span>
-                        <span class="p">},</span>
-                        <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span>
-                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
-                            <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span>
-                            <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span>
-                    <span class="p">)</span> <span class="p">{</span>
-                        <span class="n">currentLocationState</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
-                            <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
-                                <span class="n">state</span> <span class="p">=</span> <span class="n">it</span><span class="p">,</span>
-                                <span class="n">icon</span> <span class="p">=</span> <span class="n">currentLocationIcon</span><span class="p">,</span>
-                                <span class="n">anchor</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0.5f</span><span class="p">,</span> <span class="m">0.5f</span><span class="p">),</span>
-                                <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span>
-                                    <span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">current_location</span>
-                                <span class="p">),</span>
-                            <span class="p">)</span>
-                        <span class="p">}</span>
-                    <span class="p">}</span>
-                <span class="p">}</span>
-
-                <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
-                    <span class="n">AnimatedVisibility</span><span class="p">(</span>
-                        <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>
-                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
-                        <span class="n">enter</span> <span class="p">=</span> <span class="n">EnterTransition</span><span class="p">.</span><span class="n">None</span><span class="p">,</span>
-                        <span class="n">exit</span> <span class="p">=</span> <span class="n">fadeOut</span><span class="p">()</span>
-                    <span class="p">)</span> <span class="p">{</span>
-                        <span class="n">CircularProgressIndicator</span><span class="p">(</span>
-                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
-                                <span class="p">.</span><span class="n">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">background</span><span class="p">)</span>
-                                <span class="p">.</span><span class="n">wrapContentSize</span><span class="p">()</span>
-                        <span class="p">)</span>
-                    <span class="p">}</span>
-                <span class="p">}</span>
+                <span class="n">CircularProgressIndicator</span><span class="p">(</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                        <span class="p">.</span><span class="n">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">background</span><span class="p">)</span>
+                        <span class="p">.</span><span class="n">wrapContentSize</span><span class="p">()</span>
+                <span class="p">)</span>
             <span class="p">}</span>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
+        <span class="p">}</span>
+    <span class="p">}</span>
 <span class="p">}</span>
 </pre>
 </div>
 </div>
 </details>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
+<ins><span class="k">import</span> <span class="nn">android.Manifest</span></ins>
 <span class="k">import</span> <span class="nn">android.annotation.SuppressLint</span>
-<span class="k">import</span> <span class="nn">android.app.AlertDialog</span>
 <span class="k">import</span> <span class="nn">android.content.Intent</span>
 <span class="k">import</span> <span class="nn">android.content.pm.PackageManager</span>
-<span class="k">import</span> <span class="nn">android.net.Uri</span>
+<ins><span class="k">import</span> <span class="nn">android.location.Location</span></ins>
 <span class="k">import</span> <span class="nn">android.os.Bundle</span>
 <span class="k">import</span> <span class="nn">android.os.Looper</span>
 <span class="k">import</span> <span class="nn">android.provider.Settings</span>
-<span class="k">import</span> <span class="nn">android.widget.Toast</span>
 <span class="k">import</span> <span class="nn">androidx.activity.ComponentActivity</span>
 <span class="k">import</span> <span class="nn">androidx.activity.compose.setContent</span>
 <span class="k">import</span> <span class="nn">androidx.activity.enableEdgeToEdge</span>
 <span class="k">import</span> <span class="nn">androidx.activity.result.contract.ActivityResultContracts</span>
 <span class="k">import</span> <span class="nn">androidx.activity.viewModels</span>
+<span class="k">import</span> <span class="nn">androidx.compose.animation.AnimatedVisibility</span>
+<span class="k">import</span> <span class="nn">androidx.compose.animation.EnterTransition</span>
+<span class="k">import</span> <span class="nn">androidx.compose.animation.fadeOut</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.background</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.wrapContentSize</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.CircularProgressIndicator</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span>
 <span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span>
-<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
+<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span></ins>
+<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
+<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span></ins>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
-<span class="k">import</span> <span class="nn">androidx.compose.ui.tooling.preview.Preview</span>
 <span class="k">import</span> <span class="nn">androidx.core.app.ActivityCompat</span>
+<span class="k">import</span> <span class="nn">androidx.core.net.toUri</span>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.compose.collectAsStateWithLifecycle</span>
-<span class="k">import</span> <span class="nn">com.androidbyexample.compose.google.google.maps.ui.theme.GoogleMapsTheme</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.google.maps.ui.theme.GooglemapsTheme</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.common.GoogleApiAvailability</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.location.FusedLocationProviderClient</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.location.LocationCallback</span>
@@ -6217,7 +6119,6 @@ will animate back to the current location over one second.</p>
 <span class="k">import</span> <span class="nn">com.google.android.gms.location.Priority</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.CameraPosition</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberCameraPositionState</span>
 
 <span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">ComponentActivity</span><span class="p">()</span> <span class="p">{</span>
@@ -6230,49 +6131,152 @@ will animate back to the current location over one second.</p>
         <span class="p">}</span>
     <span class="p">}</span>
 
+    <span class="k">private</span> <span class="k">val</span> <span class="py">locationPermissions</span> <span class="p">=</span> <span class="n">arrayOf</span><span class="p">(</span>
+<del><span class="c1">//      <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_FINE_LOCATION</span><span class="p">,</span></span></del>
+<del><span class="c1">//      <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_COARSE_LOCATION</span><span class="p">,</span></span></del>
+<ins>        <span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_FINE_LOCATION</span><span class="p">,</span></ins>
+<ins>        <span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_COARSE_LOCATION</span><span class="p">,</span></ins>
+    <span class="p">)</span>
+
+    <span class="k">private</span> <span class="k">val</span> <span class="py">quitOption</span> <span class="p">=</span> <span class="n">DialogOption</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">quit</span><span class="p">)</span> <span class="p">{</span> <span class="n">finish</span><span class="p">()</span> <span class="p">}</span>
+
     <span class="k">private</span> <span class="k">val</span> <span class="py">getLocationPermission</span> <span class="p">=</span>
         <span class="n">registerForActivityResult</span><span class="p">(</span>
             <span class="n">ActivityResultContracts</span><span class="p">.</span><span class="n">RequestMultiplePermissions</span><span class="p">()</span>
         <span class="p">)</span> <span class="p">{</span> <span class="n">isGranted</span> <span class="p">-&gt;</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">isGranted</span><span class="p">.</span><span class="n">values</span><span class="p">.</span><span class="n">any</span> <span class="p">{</span> <span class="n">it</span> <span class="p">})</span> <span class="p">{</span>
-                <span class="n">startLocationAndMap</span><span class="p">()</span>
-            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-                <span class="c1">// if the user denied permissions, tell them they</span>
-                <span class="c1">//   cannot use the app without them. In general,</span>
-                <span class="c1">//   you should try to just reduce function and let the</span>
-                <span class="c1">//   user continue, but location is a key part of this</span>
-                <span class="c1">//   application.</span>
-                <span class="c1">//   (Note that a real version of this application</span>
-                <span class="c1">//   might allow the user to manually click on the map</span>
-                <span class="c1">//   to set their current location, and we wouldn&#39;t</span>
-                <span class="c1">//   show this dialog, or perhaps only show it once)</span>
-                <span class="c1">// NOTE: This is a normal Android-View-based dialog, not a compose one!</span>
-                <span class="n">AlertDialog</span><span class="p">.</span><span class="n">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
-                    <span class="p">.</span><span class="n">setTitle</span><span class="p">(</span><span class="s">&quot;Permissions Needed&quot;</span><span class="p">)</span>
-                    <span class="p">.</span><span class="n">setMessage</span><span class="p">(</span>
-                        <span class="s">&quot;We need coarse-location or fine-location permission &quot;</span> <span class="p">+</span>
-                                <span class="s">&quot;to locate a car (fine location is highly &quot;</span> <span class="p">+</span>
-                                <span class="s">&quot;recommended for accurate car locating). &quot;</span> <span class="p">+</span>
-                                <span class="s">&quot;Please allow these permissions via App Info &quot;</span> <span class="p">+</span>
-                                <span class="s">&quot;settings&quot;</span><span class="p">)</span>
-                    <span class="p">.</span><span class="n">setCancelable</span><span class="p">(</span><span class="k">false</span><span class="p">)</span>
-                    <span class="p">.</span><span class="n">setNegativeButton</span><span class="p">(</span><span class="s">&quot;Quit&quot;</span><span class="p">)</span> <span class="p">{</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="p">-&gt;</span> <span class="n">finish</span><span class="p">()</span> <span class="p">}</span>
-                    <span class="p">.</span><span class="n">setPositiveButton</span><span class="p">(</span><span class="s">&quot;App Info&quot;</span><span class="p">)</span> <span class="p">{</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="p">-&gt;</span>
-                        <span class="n">startActivity</span><span class="p">(</span>
-                            <span class="n">Intent</span><span class="p">(</span>
-                                <span class="n">Settings</span><span class="p">.</span><span class="n">ACTION_APPLICATION_DETAILS_SETTINGS</span>
-                            <span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
-                                <span class="k">data</span> <span class="p">=</span> <span class="n">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s">&quot;package:$packageName&quot;</span><span class="p">)</span>
-                            <span class="p">}</span>
-                        <span class="p">)</span>
-                        <span class="n">finish</span><span class="p">()</span>
-                    <span class="p">}</span>
-                    <span class="p">.</span><span class="n">show</span><span class="p">()</span>
-            <span class="p">}</span>
+            <span class="n">viewModel</span><span class="p">.</span><span class="n">updateAppState</span><span class="p">(</span>
+                <span class="k">when</span> <span class="p">{</span>
+                    <span class="n">isGranted</span><span class="p">.</span><span class="n">values</span><span class="p">.</span><span class="n">any</span> <span class="p">{</span> <span class="n">it</span> <span class="p">}</span> <span class="p">-&gt;</span> <span class="n">PermissionsGranted</span>
+                    <span class="k">else</span> <span class="p">-&gt;</span> <span class="n">RequestPermission</span> <span class="c1">// ask again</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
         <span class="p">}</span>
 
+    <span class="c1">// helper to make the checks more readable in onCreate</span>
+    <span class="k">private</span> <span class="k">fun</span> <span class="nf">locationPermissionsGranted</span><span class="p">()</span> <span class="p">=</span>
+        <span class="n">locationPermissions</span><span class="p">.</span><span class="n">any</span> <span class="p">{</span> <span class="n">permission</span> <span class="p">-&gt;</span>
+            <span class="n">ActivityCompat</span><span class="p">.</span><span class="n">checkSelfPermission</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">permission</span><span class="p">)</span> <span class="p">==</span>
+                    <span class="n">PackageManager</span><span class="p">.</span><span class="n">PERMISSION_GRANTED</span>
+        <span class="p">}</span>
+
+    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
+        <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+
+        <span class="n">checkPlayServices</span><span class="p">()</span>
+
+        <span class="n">enableEdgeToEdge</span><span class="p">()</span>
+        <span class="n">setContent</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">appState</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">appState</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">Startup</span><span class="p">)</span>
+<div id="110-current-location"><ins>            <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span></ins>
+<ins>                <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span></ins>
+<ins>            <span class="p">)</span></ins>
+<ins>            <span class="k">var</span> <span class="py">animateToCurrentLocation</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span></ins>
+</div><ins></ins>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
+<del><span class="c1">//              <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></span></del>
+<ins>                <span class="n">Scaffold</span><span class="p">(</span></ins>
+<div id="110-add-top-bar"><ins>                    <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>                        <span class="n">CarTopBar</span><span class="p">(</span></ins>
+<ins>                            <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span></ins>
+<ins>                            <span class="n">carLatLng</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
+<ins>                            <span class="n">onSetCarLocation</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                            <span class="n">onGoToCurrentLocation</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>                                <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="k">true</span></ins>
+<ins>                            <span class="p">},</span></ins>
+<ins>                            <span class="n">onClearCarLocation</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                            <span class="n">onWalkToCar</span> <span class="p">=</span> <span class="p">{},</span></ins>
+<ins>                        <span class="p">)</span></ins>
+<ins>                    <span class="p">},</span></ins>
+</div><ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span></ins>
+<ins>                <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></ins>
+                    <span class="k">val</span> <span class="py">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+                    <span class="k">when</span> <span class="p">(</span><span class="n">appState</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">Startup</span> <span class="p">-&gt;</span> <span class="n">Loading</span><span class="p">(</span><span class="n">modifier</span><span class="p">)</span>
+                        <span class="n">PlayServicesOk</span> <span class="p">-&gt;</span> <span class="p">{</span>
+                            <span class="n">viewModel</span><span class="p">.</span><span class="n">updateAppState</span><span class="p">(</span>
+                                <span class="k">when</span> <span class="p">{</span>
+                                    <span class="n">locationPermissionsGranted</span><span class="p">()</span> <span class="p">-&gt;</span> <span class="n">PermissionsGranted</span>
+                                    <span class="k">else</span> <span class="p">-&gt;</span> <span class="n">RequestPermission</span>
+                                <span class="p">}</span>
+                            <span class="p">)</span>
+                        <span class="p">}</span>
+                        <span class="n">PermissionsGranted</span> <span class="p">-&gt;</span> <span class="p">{</span>
+                            <span class="n">startLocation</span><span class="p">()</span>
+                            <span class="n">viewModel</span><span class="p">.</span><span class="n">updateAppState</span><span class="p">(</span><span class="n">ShowMap</span><span class="p">)</span>
+                        <span class="p">}</span>
+<del><span class="c1">//                      <span class="n">ShowMap</span> <span class="p">-&gt;</span> <span class="n">ShowMap</span><span class="p">(</span><span class="n">modifier</span><span class="p">)</span></span></del>
+<ins>                        <span class="n">ShowMap</span> <span class="p">-&gt;</span></ins>
+<ins>                            <span class="n">ShowMap</span><span class="p">(</span></ins>
+<ins>                                <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span></ins>
+<ins>                                <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="n">animateToCurrentLocation</span><span class="p">,</span></ins>
+<ins>                                <span class="n">onAnimatedToCurrentLocation</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>                                    <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="k">false</span></ins>
+<ins>                                <span class="p">},</span></ins>
+<ins>                                <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span></ins>
+<ins>                            <span class="p">)</span></ins>
+                        <span class="n">RequestPermission</span> <span class="p">-&gt;</span> <span class="n">ExplainPermission</span><span class="p">()</span>
+                        <span class="n">PlayServicesRequired</span> <span class="p">-&gt;</span> <span class="n">PlayServicesRequired</span><span class="p">()</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">fun</span> <span class="nf">checkPlayServices</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">GoogleApiAvailability</span><span class="p">.</span><span class="n">getInstance</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">makeGooglePlayServicesAvailable</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+            <span class="p">.</span><span class="n">addOnSuccessListener</span> <span class="p">{</span>
+                <span class="n">viewModel</span><span class="p">.</span><span class="n">updateAppState</span><span class="p">(</span><span class="n">PlayServicesOk</span><span class="p">)</span>
+            <span class="p">}.</span><span class="n">addOnFailureListener</span><span class="p">(</span><span class="k">this</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">viewModel</span><span class="p">.</span><span class="n">updateAppState</span><span class="p">(</span><span class="n">PlayServicesRequired</span><span class="p">)</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">@Composable</span>
+    <span class="k">fun</span> <span class="nf">ExplainPermission</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">ThreeButtonDialog</span><span class="p">(</span>
+            <span class="n">titleId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">permissions_needed</span><span class="p">,</span>
+            <span class="n">text</span> <span class="p">=</span>
+                <span class="c1">// Note - I&#39;m including the text as a literal so it&#39;s easier to understand</span>
+                <span class="c1">//        the example on the web page. Text like this should always be defined</span>
+                <span class="c1">//        in strings.xml</span>
+                <span class="s">&quot;This application requires location permissions to save and locate &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;the position of your car. Please grant &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;&#39;Precise Location&#39; permission.\n\n&quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;Press Ok for permission request.\n\n&quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;If Ok does nothing, this means you &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;have previously permanently denied the request. In this case, press &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;&#39;App Info&#39; to change the permissions and restart the app.&quot;</span><span class="p">,</span>
+            <span class="n">DialogOption</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">app_info</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">startActivity</span><span class="p">(</span>
+                    <span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="n">ACTION_APPLICATION_DETAILS_SETTINGS</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
+                        <span class="k">data</span> <span class="p">=</span> <span class="s">&quot;package:$packageName&quot;</span><span class="p">.</span><span class="n">toUri</span><span class="p">()</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+                <span class="n">finish</span><span class="p">()</span>
+            <span class="p">},</span>
+            <span class="n">DialogOption</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">quit</span><span class="p">)</span> <span class="p">{</span> <span class="n">finish</span><span class="p">()</span> <span class="p">},</span>
+            <span class="n">DialogOption</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">ok</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">getLocationPermission</span><span class="p">.</span><span class="n">launch</span><span class="p">(</span><span class="n">locationPermissions</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="n">@Composable</span>
+    <span class="k">fun</span> <span class="nf">PlayServicesRequired</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">ThreeButtonDialog</span><span class="p">(</span>
+            <span class="n">titleId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">play_services_required</span><span class="p">,</span>
+            <span class="n">text</span> <span class="p">=</span>
+                <span class="c1">// Note - I&#39;m including the text as a literal so it&#39;s easier to understand</span>
+                <span class="c1">//        the example on the web page. Text like this should always be defined</span>
+                <span class="c1">//        in strings.xml</span>
+                <span class="s">&quot;Google Play services required (or upgrade required)&quot;</span><span class="p">,</span>
+            <span class="n">quitOption</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+
     <span class="n">@SuppressLint</span><span class="p">(</span><span class="s">&quot;MissingPermission&quot;</span><span class="p">)</span>
-    <span class="k">fun</span> <span class="nf">startLocationAndMap</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">startLocation</span><span class="p">()</span> <span class="p">{</span>
         <span class="k">val</span> <span class="py">locationRequest</span> <span class="p">=</span>
             <span class="n">LocationRequest</span><span class="p">.</span><span class="n">Builder</span><span class="p">(</span><span class="n">Priority</span><span class="p">.</span><span class="n">PRIORITY_HIGH_ACCURACY</span><span class="p">,</span> <span class="m">5000</span><span class="p">)</span>
                 <span class="p">.</span><span class="n">setWaitForAccurateLocation</span><span class="p">(</span><span class="k">false</span><span class="p">)</span>
@@ -6286,72 +6290,122 @@ will animate back to the current location over one second.</p>
             <span class="n">locationCallback</span><span class="p">,</span>
             <span class="n">Looper</span><span class="p">.</span><span class="n">getMainLooper</span><span class="p">()</span>
         <span class="p">)</span>
+    <span class="p">}</span>
 
-        <span class="n">enableEdgeToEdge</span><span class="p">()</span>
-<div id="110-remove-main-activity-scaffold">        <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
-<del><span class="c1">//              <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></span></del>
-                <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
+<div id="110-show-map">    <span class="n">@Composable</span>
+    <span class="k">fun</span> <span class="nf">ShowMap</span><span class="p">(</span>
+<ins>        <span class="n">animateToCurrentLocation</span><span class="p">:</span> <span class="n">Boolean</span><span class="p">,</span></ins>
+<ins>        <span class="n">onAnimatedToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+        <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<ins>        <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span></ins>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
 
-                <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span>
+        <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span>
 
-                <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span>
-                    <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span>
-                <span class="p">}</span>
+        <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span>
+            <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span>
+        <span class="p">}</span>
 
-                <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span>
-                    <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span>
-                <span class="p">)</span>
-
-                <span class="n">GoogleMapDisplay</span><span class="p">(</span>
-                    <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span>
-                    <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-<del><span class="c1">//                      <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">).</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-                <span class="p">)</span>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<del><span class="c1">//              <span class="p">}</span></span></del>
-<del><span class="c1">//          <span class="p">}</span></span></del>
-<del><span class="c1">//      <span class="p">}</span></span></del>
+<del><span class="c1">//      <span class="k">val</span> <span class="py">currentLocation</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">currentLocation</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span></span></del>
+<del><span class="c1">//          <span class="n">initialValue</span> <span class="p">=</span> <span class="k">null</span></span></del>
+<del><span class="c1">//      <span class="p">)</span></span></del>
 <del><span class="c1">//</span></del>
-</div>    <span class="p">}</span>
-
-    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
-        <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
-
-        <span class="n">GoogleApiAvailability</span><span class="p">.</span><span class="n">getInstance</span><span class="p">()</span>
-            <span class="p">.</span><span class="n">makeGooglePlayServicesAvailable</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
-            <span class="p">.</span><span class="n">addOnSuccessListener</span> <span class="p">{</span>
-                <span class="k">if</span> <span class="p">(</span><span class="n">ActivityCompat</span><span class="p">.</span><span class="n">checkSelfPermission</span><span class="p">(</span>
-                        <span class="k">this</span><span class="p">,</span>
-                        <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_FINE_LOCATION</span>
-                    <span class="p">)</span> <span class="p">!=</span> <span class="n">PackageManager</span><span class="p">.</span><span class="n">PERMISSION_GRANTED</span> <span class="p">&amp;&amp;</span>
-                    <span class="n">ActivityCompat</span><span class="p">.</span><span class="n">checkSelfPermission</span><span class="p">(</span>
-                        <span class="k">this</span><span class="p">,</span>
-                        <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_COARSE_LOCATION</span>
-                    <span class="p">)</span> <span class="p">!=</span> <span class="n">PackageManager</span><span class="p">.</span><span class="n">PERMISSION_GRANTED</span>
-                <span class="p">)</span> <span class="p">{</span>
-                    <span class="n">getLocationPermission</span><span class="p">.</span><span class="n">launch</span><span class="p">(</span>
-                        <span class="n">arrayOf</span><span class="p">(</span>
-                            <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_FINE_LOCATION</span><span class="p">,</span>
-                            <span class="n">android</span><span class="p">.</span><span class="n">Manifest</span><span class="p">.</span><span class="n">permission</span><span class="p">.</span><span class="n">ACCESS_COARSE_LOCATION</span><span class="p">,</span>
-                        <span class="p">)</span>
-                    <span class="p">)</span>
-                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-                    <span class="n">startLocationAndMap</span><span class="p">()</span>
-                <span class="p">}</span>
-            <span class="p">}.</span><span class="n">addOnFailureListener</span><span class="p">(</span><span class="k">this</span><span class="p">)</span> <span class="p">{</span>
-                <span class="n">Toast</span><span class="p">.</span><span class="n">makeText</span><span class="p">(</span>
-                    <span class="k">this</span><span class="p">,</span>
-                    <span class="s">&quot;Google Play services required (or upgrade required)&quot;</span><span class="p">,</span>
-                    <span class="n">Toast</span><span class="p">.</span><span class="n">LENGTH_SHORT</span>
-                <span class="p">).</span><span class="n">show</span><span class="p">()</span>
-                <span class="n">finish</span><span class="p">()</span>
-            <span class="p">}</span>
-<del><span class="c1">//</span></del>
+        <span class="n">GoogleMapDisplay</span><span class="p">(</span>
+            <span class="n">currentLocation</span> <span class="p">=</span> <span class="n">currentLocation</span><span class="p">,</span>
+            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
+<ins>            <span class="n">animateToCurrentLocation</span> <span class="p">=</span> <span class="n">animateToCurrentLocation</span><span class="p">,</span></ins>
+<ins>            <span class="n">onAnimatedToCurrentLocation</span> <span class="p">=</span> <span class="n">onAnimatedToCurrentLocation</span><span class="p">,</span></ins>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+</div>
+    <span class="n">@Composable</span>
+    <span class="k">fun</span> <span class="nf">Loading</span><span class="p">(</span>
+        <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">AnimatedVisibility</span><span class="p">(</span>
+            <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+            <span class="n">enter</span> <span class="p">=</span> <span class="n">EnterTransition</span><span class="p">.</span><span class="n">None</span><span class="p">,</span>
+            <span class="n">exit</span> <span class="p">=</span> <span class="n">fadeOut</span><span class="p">()</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">CircularProgressIndicator</span><span class="p">(</span>
+                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                    <span class="p">.</span><span class="n">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">background</span><span class="p">)</span>
+                    <span class="p">.</span><span class="n">wrapContentSize</span><span class="p">()</span>
+            <span class="p">)</span>
+        <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
+</pre>
+</div>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/res/drawable/delete_24dp.xml</summary>
+<div class="sas1-code-block">
+<div class="highlight">
+<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
+<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
+<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
+<ins>  <span class="nt">&lt;path</span></ins>
+<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M280,840q-33,0 -56.5,-23.5T200,760v-520h-40v-80h200v-40h240v40h200v80h-40v520q0,33 -23.5,56.5T680,840L280,840ZM680,240L280,240v520h400v-520ZM360,680h80v-360h-80v360ZM520,680h80v-360h-80v360ZM280,240v520,-520Z&quot;</span></ins>
+<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
+<ins><span class="nt">&lt;/vector&gt;</span></ins>
+</pre>
+</div>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/res/drawable/directions_walk_24dp.xml</summary>
+<div class="sas1-code-block">
+<div class="highlight">
+<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
+<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
+<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
+<ins>  <span class="nt">&lt;path</span></ins>
+<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m280,920 l112,-564 -72,28v136h-80v-188l202,-86q14,-6 29.5,-7t29.5,4q14,5 26.5,14t20.5,23l40,64q26,42 70.5,69T760,440v80q-70,0 -125,-29t-94,-74l-25,123 84,80v300h-80v-260l-84,-64 -72,324h-84ZM483.5,196.5Q460,173 460,140t23.5,-56.5Q507,60 540,60t56.5,23.5Q620,107 620,140t-23.5,56.5Q573,220 540,220t-56.5,-23.5Z&quot;</span></ins>
+<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
+<ins><span class="nt">&lt;/vector&gt;</span></ins>
+</pre>
+</div>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/res/drawable/my_location_24dp.xml</summary>
+<div class="sas1-code-block">
+<div class="highlight">
+<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
+<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
+<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
+<ins>  <span class="nt">&lt;path</span></ins>
+<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M440,918v-80q-125,-14 -214.5,-103.5T122,520L42,520v-80h80q14,-125 103.5,-214.5T440,122v-80h80v80q125,14 214.5,103.5T838,440h80v80h-80q-14,125 -103.5,214.5T520,838v80h-80ZM678,678q82,-82 82,-198t-82,-198q-82,-82 -198,-82t-198,82q-82,82 -82,198t82,198q82,82 198,82t198,-82ZM367,593q-47,-47 -47,-113t47,-113q47,-47 113,-47t113,47q47,47 47,113t-47,113q-47,47 -113,47t-113,-47ZM536.5,536.5Q560,513 560,480t-23.5,-56.5Q513,400 480,400t-56.5,23.5Q400,447 400,480t23.5,56.5Q447,560 480,560t56.5,-23.5ZM480,480Z&quot;</span></ins>
+<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
+<ins><span class="nt">&lt;/vector&gt;</span></ins>
+</pre>
+</div>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/res/drawable/star_24dp.xml</summary>
+<div class="sas1-code-block">
+<div class="highlight">
+<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
+<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
+<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
+<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
+<ins>  <span class="nt">&lt;path</span></ins>
+<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m354,673 l126,-76 126,77 -33,-144 111,-96 -146,-13 -58,-136 -58,135 -146,13 111,97 -33,143ZM233,840l65,-281L80,370l288,-25 112,-265 112,265 288,25 -218,189 65,281 -247,-149 -247,149ZM480,490Z&quot;</span></ins>
+<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
+<ins><span class="nt">&lt;/vector&gt;</span></ins>
 </pre>
 </div>
 </div>
@@ -6361,67 +6415,21 @@ will animate back to the current location over one second.</p>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
-    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Google Maps<span class="nt">&lt;/string&gt;</span>
+<del><span class="c1">//  <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>google-maps<span class="nt">&lt;/string&gt;</span></span></del>
+<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Google Map<span class="nt">&lt;/string&gt;</span></ins>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;map_type&quot;</span><span class="nt">&gt;</span>Map Type<span class="nt">&lt;/string&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;current_location&quot;</span><span class="nt">&gt;</span>Current Location<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;permissions_needed&quot;</span><span class="nt">&gt;</span>Permissions Needed<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_info&quot;</span><span class="nt">&gt;</span>App Info<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;quit&quot;</span><span class="nt">&gt;</span>Quit<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;ok&quot;</span><span class="nt">&gt;</span>Ok<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;play_services_required&quot;</span><span class="nt">&gt;</span>Play Services Required<span class="nt">&lt;/string&gt;</span>
 <ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;go_to_current_location&quot;</span><span class="nt">&gt;</span>Go to current location<span class="nt">&lt;/string&gt;</span></ins>
-<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;remember_location&quot;</span><span class="nt">&gt;</span>Remember Location<span class="nt">&lt;/string&gt;</span></ins>
-<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;navigate&quot;</span><span class="nt">&gt;</span>Walk to Car<span class="nt">&lt;/string&gt;</span></ins>
-<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;forget_location&quot;</span><span class="nt">&gt;</span>Forget Location<span class="nt">&lt;/string&gt;</span></ins>
+<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;remember_location&quot;</span><span class="nt">&gt;</span>Remember location<span class="nt">&lt;/string&gt;</span></ins>
+<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;navigate&quot;</span><span class="nt">&gt;</span>Navigate<span class="nt">&lt;/string&gt;</span></ins>
+<ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;forget_location&quot;</span><span class="nt">&gt;</span>Forget location<span class="nt">&lt;/string&gt;</span></ins>
 <span class="nt">&lt;/resources&gt;</span>
 </pre>
-</div>
-</div>
-</details>
-<details class="example" open>
-<summary>CHANGED: gradle/libs.versions.toml</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span></span><span class="k">[versions]</span>
-<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;8.7.3&quot;</span>
-<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.0.21&quot;</span>
-<span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.15.0&quot;</span>
-<span class="n">junit</span> <span class="o">=</span> <span class="s">&quot;4.13.2&quot;</span>
-<span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.2.1&quot;</span>
-<span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.6.1&quot;</span>
-<span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.8.7&quot;</span>
-<span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.9.3&quot;</span>
-<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2024.12.01&quot;</span>
-<div id="040-secrets-version-vc"><span class="n">secrets</span> <span class="o">=</span> <span class="s">&quot;2.0.1&quot;</span>
-</div><div id="040-map-vc"><span class="n">maps-compose</span> <span class="o">=</span> <span class="s">&quot;6.2.1&quot;</span>
-<div id="090-add-location-deps-vc"><span class="n">location-services</span> <span class="o">=</span> <span class="s">&quot;21.3.0&quot;</span>
-<span class="n">lifecycle-runtime-compose</span> <span class="o">=</span> <span class="s">&quot;2.8.7&quot;</span>
-<div id="100-dokka-version"><span class="n">dokka</span> <span class="o">=</span> <span class="s">&quot;1.9.20&quot;</span>
-</div><div id="110-icons-extended-vc"><ins><span class="n">icons-extended</span> <span class="o">=</span> <span class="s">&quot;1.7.5&quot;</span></ins>
-
-<span class="k">[libraries]</span>
-<ins><span class="n">icons-extended</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.material&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;material-icons-extended&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;icons-extended&quot;</span> <span class="p">}</span></ins>
-</div><span class="n">location-services</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;com.google.android.gms&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;play-services-location&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;location-services&quot;</span> <span class="p">}</span>
-<span class="n">lifecycle-runtime-compose</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.lifecycle&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;lifecycle-runtime-compose&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;lifecycle-runtime-compose&quot;</span> <span class="p">}</span>
-</div><span class="n">maps-compose</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;com.google.maps.android&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;maps-compose&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;maps-compose&quot;</span> <span class="p">}</span>
-<span class="n">maps-compose-utils</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;com.google.maps.android&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;maps-compose-utils&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;maps-compose&quot;</span> <span class="p">}</span>
-</div><span class="n">androidx-core-ktx</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.core&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;core-ktx&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;coreKtx&quot;</span> <span class="p">}</span>
-<span class="n">junit</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;junit&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;junit&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;junit&quot;</span> <span class="p">}</span>
-<span class="n">androidx-junit</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.test.ext&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;junit&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;junitVersion&quot;</span> <span class="p">}</span>
-<span class="n">androidx-espresso-core</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.test.espresso&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;espresso-core&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;espressoCore&quot;</span> <span class="p">}</span>
-<span class="n">androidx-lifecycle-runtime-ktx</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.lifecycle&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;lifecycle-runtime-ktx&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;lifecycleRuntimeKtx&quot;</span> <span class="p">}</span>
-<span class="n">androidx-activity-compose</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.activity&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;activity-compose&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;activityCompose&quot;</span> <span class="p">}</span>
-<span class="n">androidx-compose-bom</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;compose-bom&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;composeBom&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui-graphics</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui-graphics&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui-tooling</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui-tooling&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui-tooling-preview</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui-tooling-preview&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui-test-manifest</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui-test-manifest&quot;</span> <span class="p">}</span>
-<span class="n">androidx-ui-test-junit4</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.ui&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;ui-test-junit4&quot;</span> <span class="p">}</span>
-<span class="n">androidx-material3</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.compose.material3&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;material3&quot;</span> <span class="p">}</span>
-
-<span class="k">[plugins]</span>
-<span class="n">android-application</span> <span class="o">=</span> <span class="p">{</span> <span class="n">id</span> <span class="o">=</span> <span class="s">&quot;com.android.application&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;agp&quot;</span> <span class="p">}</span>
-<span class="n">kotlin-android</span> <span class="o">=</span> <span class="p">{</span> <span class="n">id</span> <span class="o">=</span> <span class="s">&quot;org.jetbrains.kotlin.android&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;kotlin&quot;</span> <span class="p">}</span>
-<span class="n">kotlin-compose</span> <span class="o">=</span> <span class="p">{</span> <span class="n">id</span> <span class="o">=</span> <span class="s">&quot;org.jetbrains.kotlin.plugin.compose&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;kotlin&quot;</span> <span class="p">}</span>
-<div id="040-secrets-plugin-vc"><span class="n">secrets</span> <span class="o">=</span> <span class="p">{</span> <span class="n">id</span> <span class="o">=</span> <span class="s">&quot;com.google.android.libraries.mapsplatform.secrets-gradle-plugin&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;secrets&quot;</span> <span class="p">}</span>
-</div><div id="100-dokka-plugin"><span class="n">dokka</span> <span class="o">=</span> <span class="p">{</span> <span class="n">id</span> <span class="o">=</span> <span class="s">&quot;org.jetbrains.dokka&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;dokka&quot;</span> <span class="p">}</span>
-</div></pre>
 </div>
 </div>
 </details>

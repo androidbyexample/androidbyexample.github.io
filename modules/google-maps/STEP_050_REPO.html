@@ -3467,34 +3467,6 @@
   
   
     <li class="md-nav__item">
-      <a href="STEP_120_REPO.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Copy Icons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="STEP_130_REPO.html" class="md-nav__link">
         
   
@@ -5626,11 +5598,11 @@
 <p>Our <code>GoogleMap</code> call is going to get more complex over the next several steps. By 
 Creating a new @Composable to hold the map, we can set up parameters</p>
 <details class="success" open>
-<summary><a class="find-button" href="#050-new-map-composable">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#050-new-map-composable">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
 
 <ins><span class="n">@Composable</span></ins>
 <ins><span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span></ins>
@@ -5639,7 +5611,7 @@ Creating a new @Composable to hold the map, we can set up parameters</p>
 <ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
 <ins><span class="p">)</span> <span class="p">{</span></ins>
 <ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
-<ins>        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
+<ins>        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
 <ins></ins>
 <ins>    <span class="n">GoogleMap</span><span class="p">(</span></ins>
 <ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
@@ -5658,9 +5630,16 @@ Creating a new @Composable to hold the map, we can set up parameters</p>
 </div>
 </details>
 
-<p>and Simplify the Caller (passing in a place)</p>
+<p>Our new @Composable takes a <code>LatLng</code> for the place to display the marker, a <code>String</code> description
+of the marker, and a <code>Modifier</code>.</p>
+<p>We set up the data for the Marker using <code>rememberUpdatedMarkerState()</code>. This creates a
+slot in the Compose UI tree to hold a <code>MarkerState</code> instance. This instance will be updated
+whenever we recompose, similar to <code>rememberUpdatedState()</code>.</p>
+<p>Once we have data, we can Create the actual <code>Marker</code> in the <code>GoogleMap</code> content using
+<code>MarkerInfoWindowContent()</code>.</p>
+<p>We simplify the Caller (passing in a place)</p>
 <details class="example" open>
-<summary><a class="find-button" href="#050-factor-map">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary><a class="find-button" href="#050-factor-map">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5668,7 +5647,7 @@ Creating a new @Composable to hold the map, we can set up parameters</p>
     <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="c1">// ...</span>
         <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
                 <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
 <del><span class="c1">//                  <span class="n">GoogleMap</span><span class="p">(</span></span></del>
 <ins>                    <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span></ins>
@@ -5690,72 +5669,6 @@ Creating a new @Composable to hold the map, we can set up parameters</p>
 </div>
 </details>
 
-<p>Our new @Composable takes a <code>LatLng</code> for the place to display the marker, a <code>String</code> description
-of the marker, and a <code>Modifier</code>. It's a great habit to pass <code>Modifiers</code> into your Composable
-functions; this allows the caller more control over how the called Composable is placed. You'll
-want to Pass the Modifier}} to the top-level Composable that your function calls, or use it as a
-base modifier (rather than passing <code>Modifier.xxx()</code>, you'll pass <code>modifier.xxx()</code> to start with
-the passed-in <code>Modifier</code>).</p>
-<details class="success" open>
-<summary><a class="find-button" href="#050-map-modifier">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-
-    <span class="n">GoogleMap</span><span class="p">(</span>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
-            <span class="c1">// ...</span>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
-<p>Now for the marker. We need to set up the data for the Marker - we use rememberMarkerState to
-create and <code>remember</code> a <code>MarkerState</code> instance. This instance will be re-created whenever the
-<code>key</code> passed to it is changed. In this example, we want to change the position whenever the
-<code>LatLng</code> changes. <code>rememberMarkerState</code> takes a <code>String</code> as a key, so we just convert the
-<code>LatLng</code> to a <code>String</code>.</p>
-<p>Once we have data, we can Create the Marker in the <code>GoogleMap</code> content.</p>
-<details class="success" open>
-<summary><a class="find-button" href="#050-marker-state-holder">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
-<span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
-<ins>        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
-
-    <span class="n">GoogleMap</span><span class="p">(</span>
-        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
-    <span class="p">)</span> <span class="p">{</span>
-<ins>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span></ins>
-<ins>            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span></ins>
-<ins>            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span></ins>
-<ins>                <span class="k">true</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">)</span></ins>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
 <p>Running the application is a bit disappointing; we're still centered at 0.0, 0.0. If we pan over
 we'll see the marker:</p>
 <p><img alt="We have a Marker!" src="screenshots/marker-1.png" width="400" /></p>
@@ -5766,17 +5679,17 @@ we'll see the marker:</p>
 <hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>ADDED: app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span></ins>
+<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
 <ins></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span></ins>
+<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span></ins>
 <ins></ins>
 <div id="050-new-map-composable"><ins><span class="n">@Composable</span></ins>
 <ins><span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span></ins>
@@ -5784,13 +5697,13 @@ we'll see the marker:</p>
 <ins>    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
 <ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
 <ins><span class="p">)</span> <span class="p">{</span></ins>
-<div id="050-marker-state-holder"><ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
-<ins>        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
-</div><ins></ins>
+<ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
+<ins>        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
+<ins></ins>
 <ins>    <span class="n">GoogleMap</span><span class="p">(</span></ins>
-<div id="050-map-modifier"><ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-</div><ins>    <span class="p">)</span> <span class="p">{</span></ins>
-<div id="050-marker"><ins>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span></ins>
+<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
+<ins>    <span class="p">)</span> <span class="p">{</span></ins>
+<ins>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span></ins>
 <ins>            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span></ins>
 <ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span></ins>
 <ins>            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
@@ -5798,17 +5711,17 @@ we'll see the marker:</p>
 <ins>                <span class="k">true</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>        <span class="p">)</span></ins>
-</div><ins>    <span class="p">}</span></ins>
+<ins>    <span class="p">}</span></ins>
 <ins><span class="p">}</span></ins>
 </div></pre>
 </div>
 </div>
 </details>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <span class="k">import</span> <span class="nn">android.os.Bundle</span>
 <span class="k">import</span> <span class="nn">androidx.activity.ComponentActivity</span>
@@ -5817,20 +5730,17 @@ we'll see the marker:</p>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
 <span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span>
-<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
-<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
-<span class="k">import</span> <span class="nn">androidx.compose.ui.tooling.preview.Preview</span>
-<span class="k">import</span> <span class="nn">com.androidbyexample.compose.google.google.maps.ui.theme.GoogleMapsTheme</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.google.maps.ui.theme.GooglemapsTheme</span>
+<del><span class="c1">//<span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span></span></del>
 <ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span></ins>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
 
 <span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">ComponentActivity</span><span class="p">()</span> <span class="p">{</span>
     <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
         <span class="n">enableEdgeToEdge</span><span class="p">()</span>
         <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
                 <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
 <div id="050-factor-map"><del><span class="c1">//                  <span class="n">GoogleMap</span><span class="p">(</span></span></del>
 <ins>                    <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span></ins>

@@ -3467,34 +3467,6 @@
   
   
     <li class="md-nav__item">
-      <a href="STEP_120_REPO.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Copy Icons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="STEP_130_REPO.html" class="md-nav__link">
         
   
@@ -5632,36 +5604,45 @@ We do this using a <code>Box</code>.</p>
 <code>MutableState</code> will do the trick.</p>
 <p>This drives the display of the <code>CircularProgressIndicator</code></p>
 <details class="example" open>
-<summary><a class="find-button" href="#070-box">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#070-spinner">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
+    <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
+    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
 <ins>    <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span></ins>
-
+<ins></ins>
     <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
-        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
 
+<del><span class="c1">//  <span class="n">GoogleMap</span><span class="p">(</span></span></del>
+<del><span class="c1">//      <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></span></del>
 <ins>    <span class="n">Box</span><span class="p">(</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
-        <span class="n">GoogleMap</span><span class="p">(</span>
-            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+<ins>        <span class="n">GoogleMap</span><span class="p">(</span></ins>
+<ins>            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></ins>
 <ins>            <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span></ins>
 <ins>                <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span></ins>
 <ins>            <span class="p">},</span></ins>
-<del><span class="c1">//      <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></span></del>
 <ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-        <span class="p">)</span> <span class="p">{</span>
+<ins>        <span class="p">)</span> <span class="p">{</span></ins>
             <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
-                <span class="c1">// ...</span>
+                <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
+                <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
+                <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                    <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span>
+                    <span class="k">true</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
         <span class="p">}</span>
-
+<ins></ins>
 <ins>        <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">AnimatedVisibility</span><span class="p">(</span></ins>
 <ins>                <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span></ins>
@@ -5676,7 +5657,7 @@ We do this using a <code>Box</code>.</p>
 <ins>                <span class="p">)</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>        <span class="p">}</span></ins>
-    <span class="p">}</span>
+<ins>    <span class="p">}</span></ins>
 <span class="p">}</span></pre>
 </div>
 </div>
@@ -5696,79 +5677,17 @@ a dialog) won't have a parameter like <code>visible</code>.</p>
 composition. Because it's <em>after</em> the <code>GoogleMap</code> in the <code>Box</code>, it appears on top of it. The solid
 background prevents any part of the map from being visible before it's completely loaded.</p>
 <p>When the map tells us it's loaded, we set <code>mapLoaded</code>. When its value changes, recomposition is
-triggered and changes whether or not we include the progress indicator in the composition tree.</p>
-<details class="example" open>
-<summary><a class="find-button" href="#070-set-mapLoaded">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-    <span class="n">Box</span><span class="p">(</span>
-        <span class="c1">// ...</span>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="n">GoogleMap</span><span class="p">(</span>
-            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-<ins>            <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span></ins>
-<ins>            <span class="p">},</span></ins>
-        <span class="c1">// ...</span>
-            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
-        <span class="p">)</span> <span class="p">{</span>
-            <span class="c1">// ...</span>
-        <span class="p">}</span>
-        <span class="c1">// ...</span>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
+triggered and changes whether we include the progress indicator in the composition tree.</p>
 <p>Did you notice how we changed where the passed-in <code>Modifier</code> is used? We moved it from the
 <code>GoogleMap</code> to the to the <code>Box</code>. This function declares the parent of the <code>GoogleMap</code> (the <code>Box</code>),
 so we have full control over its <code>Modifiers</code>.</p>
-<details class="example" open>
-<summary><a class="find-button" href="#070-map-modifier-change">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-
-    <span class="n">Box</span><span class="p">(</span>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="n">GoogleMap</span><span class="p">(</span>
-            <span class="c1">// ...</span>
-                <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
-            <span class="p">},</span>
-<del><span class="c1">//      <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></span></del>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-        <span class="p">)</span> <span class="p">{</span>
-            <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
-                <span class="c1">// ...</span>
-        <span class="p">}</span>
-        <span class="c1">// ...</span>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <ins><span class="k">import</span> <span class="nn">androidx.compose.animation.AnimatedVisibility</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.animation.EnterTransition</span></ins>
@@ -5789,32 +5708,33 @@ so we have full control over its <code>Modifiers</code>.</p>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.CameraPositionState</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
 
-<div id="050-new-map-composable"><span class="n">@Composable</span>
+<div id="070-spinner"><span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
     <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
     <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
-<div id="060-use-camera-position-state">    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span>
+    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<div id="070-map-loaded"><ins>    <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="050-marker-state-holder">    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
-        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
-</div>
-<div id="070-box"><ins>    <span class="n">Box</span><span class="p">(</span></ins>
-<div id="070-top-level-modifier"><ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-</div><ins>    <span class="p">)</span> <span class="p">{</span></ins>
-        <span class="n">GoogleMap</span><span class="p">(</span>
-            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-<div id="070-set-mapLoaded"><ins>            <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span></ins>
+<ins>    <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span></ins>
+<ins></ins>
+    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+
+<del><span class="c1">//  <span class="n">GoogleMap</span><span class="p">(</span></span></del>
+<del><span class="c1">//      <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></span></del>
+<ins>    <span class="n">Box</span><span class="p">(</span></ins>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+<ins>        <span class="n">GoogleMap</span><span class="p">(</span></ins>
+<ins>            <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></ins>
+<ins>            <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span></ins>
 <ins>                <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span></ins>
 <ins>            <span class="p">},</span></ins>
-</div><div id="050-map-modifier"><div id="070-map-modifier-change"><del><span class="c1">//      <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></span></del>
 <ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-</div></div>        <span class="p">)</span> <span class="p">{</span>
-</div><div id="050-marker">            <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
+<ins>        <span class="p">)</span> <span class="p">{</span></ins>
+            <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
                 <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
                 <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
                 <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
@@ -5822,9 +5742,9 @@ so we have full control over its <code>Modifiers</code>.</p>
                     <span class="k">true</span>
                 <span class="p">}</span>
             <span class="p">)</span>
-</div>        <span class="p">}</span>
+        <span class="p">}</span>
 <ins></ins>
-<div id="070-progress-spinner"><ins>        <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>        <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">AnimatedVisibility</span><span class="p">(</span></ins>
 <ins>                <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span></ins>
 <ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
@@ -5838,8 +5758,8 @@ so we have full control over its <code>Modifiers</code>.</p>
 <ins>                <span class="p">)</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>        <span class="p">}</span></ins>
-</div><ins>    <span class="p">}</span></ins>
-</div><span class="p">}</span>
+<ins>    <span class="p">}</span></ins>
+<span class="p">}</span>
 </div></pre>
 </div>
 </div>

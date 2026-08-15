@@ -3467,34 +3467,6 @@
   
   
     <li class="md-nav__item">
-      <a href="STEP_120_REPO.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Copy Icons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="STEP_130_REPO.html" class="md-nav__link">
         
   
@@ -5626,10 +5598,10 @@
 as a literal camera, pointing to a LatLng from a specific bearing and tilt, zoomed in/out to a
 certain factor.</p>
 <p>We define a <code>CameraPositionState</code> similar to our <code>MarkerState</code> to hold the data for the map camera.
-It's position is initialized to our <code>defaultCameraPosition</code>, but as the user interacts with the map
+Its position is initialized to our <code>defaultCameraPosition</code>, but as the user interacts with the map
 (panning, zooming, rotating, etc) this state will be updated.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#060-add-initial-position">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary><a class="find-button" href="#060-add-initial-position">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5637,15 +5609,16 @@ It's position is initialized to our <code>defaultCameraPosition</code>, but as t
     <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="c1">// ...</span>
         <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
                 <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
                     <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
 
 <ins>                    <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span></ins>
-
+<ins></ins>
 <ins>                    <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span></ins>
 <ins>                        <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span></ins>
 <ins>                    <span class="p">}</span></ins>
+<ins></ins>
                     <span class="n">GoogleMapDisplay</span><span class="p">(</span>
                         <span class="n">place</span> <span class="p">=</span> <span class="n">googleHQ</span><span class="p">,</span>
                         <span class="n">placeDescription</span> <span class="p">=</span> <span class="s">&quot;Google HQ&quot;</span><span class="p">,</span>
@@ -5669,7 +5642,7 @@ an <code>onCameraChange</code> function that could be used to send out changed c
 <p>Pulling state up out of functions like this is called "State Hoisting".</p>
 <p>We use that state inside the <code>GoogleMap</code> call</p>
 <details class="example" open>
-<summary><a class="find-button" href="#060-use-camera-position-state">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#060-use-camera-position-state">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5682,7 +5655,7 @@ an <code>onCameraChange</code> function that could be used to send out changed c
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
-        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
 
     <span class="n">GoogleMap</span><span class="p">(</span>
 <ins>        <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></ins>
@@ -5699,10 +5672,10 @@ an <code>onCameraChange</code> function that could be used to send out changed c
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
@@ -5710,23 +5683,23 @@ an <code>onCameraChange</code> function that could be used to send out changed c
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.CameraPositionState</span></ins>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
 
-<div id="050-new-map-composable"><span class="n">@Composable</span>
+<div id="060-use-camera-position-state"><span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
     <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
     <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
-<div id="060-use-camera-position-state"><ins>    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span></ins>
+<ins>    <span class="n">cameraPositionState</span><span class="p">:</span> <span class="n">CameraPositionState</span><span class="p">,</span></ins>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<div id="050-marker-state-holder">    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
-        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
-</div>
+    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+
     <span class="n">GoogleMap</span><span class="p">(</span>
 <ins>        <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></ins>
-<div id="050-map-modifier">        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
-</div>    <span class="p">)</span> <span class="p">{</span>
-</div><div id="050-marker">        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+</div>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
             <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
             <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
             <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
@@ -5734,17 +5707,17 @@ an <code>onCameraChange</code> function that could be used to send out changed c
                 <span class="k">true</span>
             <span class="p">}</span>
         <span class="p">)</span>
-</div>    <span class="p">}</span>
+    <span class="p">}</span>
 <span class="p">}</span>
-</div></pre>
+</pre>
 </div>
 </div>
 </details>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <span class="k">import</span> <span class="nn">android.os.Bundle</span>
 <span class="k">import</span> <span class="nn">androidx.activity.ComponentActivity</span>
@@ -5753,14 +5726,10 @@ an <code>onCameraChange</code> function that could be used to send out changed c
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 <span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
 <span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span>
-<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
-<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
-<span class="k">import</span> <span class="nn">androidx.compose.ui.tooling.preview.Preview</span>
-<span class="k">import</span> <span class="nn">com.androidbyexample.compose.google.google.maps.ui.theme.GoogleMapsTheme</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.google.maps.ui.theme.GooglemapsTheme</span>
 <ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.CameraPosition</span></ins>
 <span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberCameraPositionState</span></ins>
 
 <span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">ComponentActivity</span><span class="p">()</span> <span class="p">{</span>
@@ -5768,22 +5737,23 @@ an <code>onCameraChange</code> function that could be used to send out changed c
         <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
         <span class="n">enableEdgeToEdge</span><span class="p">()</span>
         <span class="n">setContent</span> <span class="p">{</span>
-            <span class="n">GoogleMapsTheme</span> <span class="p">{</span>
+            <span class="n">GooglemapsTheme</span> <span class="p">{</span>
                 <span class="n">Scaffold</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">())</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
-<div id="050-factor-map">                    <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
+                    <span class="k">val</span> <span class="py">googleHQ</span> <span class="p">=</span> <span class="n">LatLng</span><span class="p">(</span><span class="m">37.42423291057923</span><span class="p">,</span> <span class="p">-</span><span class="m">122.08811454627153</span><span class="p">)</span>
 
 <div id="060-add-initial-position"><ins>                    <span class="k">val</span> <span class="py">defaultCameraPosition</span> <span class="p">=</span> <span class="n">CameraPosition</span><span class="p">.</span><span class="n">fromLatLngZoom</span><span class="p">(</span><span class="n">googleHQ</span><span class="p">,</span> <span class="m">11f</span><span class="p">)</span></ins>
-</div><ins></ins>
-<div id="060-camera-position-state"><ins>                    <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span></ins>
+<ins></ins>
+<ins>                    <span class="k">val</span> <span class="py">cameraPositionState</span> <span class="p">=</span> <span class="n">rememberCameraPositionState</span> <span class="p">{</span></ins>
 <ins>                        <span class="n">position</span> <span class="p">=</span> <span class="n">defaultCameraPosition</span></ins>
 <ins>                    <span class="p">}</span></ins>
+<ins></ins>
                     <span class="n">GoogleMapDisplay</span><span class="p">(</span>
                         <span class="n">place</span> <span class="p">=</span> <span class="n">googleHQ</span><span class="p">,</span>
                         <span class="n">placeDescription</span> <span class="p">=</span> <span class="s">&quot;Google HQ&quot;</span><span class="p">,</span>
 <ins>                        <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span></ins>
                         <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">).</span><span class="n">fillMaxSize</span><span class="p">(),</span>
                     <span class="p">)</span>
-</div></div>                <span class="p">}</span>
+</div>                <span class="p">}</span>
             <span class="p">}</span>
         <span class="p">}</span>
     <span class="p">}</span>

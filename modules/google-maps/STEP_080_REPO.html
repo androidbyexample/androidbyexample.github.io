@@ -3467,34 +3467,6 @@
   
   
     <li class="md-nav__item">
-      <a href="STEP_120_REPO.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Copy Icons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="STEP_130_REPO.html" class="md-nav__link">
         
   
@@ -5633,13 +5605,12 @@
 <p>We create a new file to host the map-type selector. Not that because we're using the experimental
 <code>ExposedDropdownMenuBox</code>, so we need to declare we're ok with using experimental API.</p>
 <details class="success" open>
-<summary><a class="find-button" href="#080-map-type-selector">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MapTypeSelector.kt</summary>
+<summary><a class="find-button" href="#080-map-type-selector">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MapTypeSelector.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <ins><span class="n">@Composable</span></ins>
 <ins><span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span></ins>
 <ins>    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span></ins>
@@ -5657,7 +5628,7 @@
 <ins>        <span class="n">TextField</span><span class="p">(</span></ins>
 <ins>            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
 <ins>            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
+<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
 <ins>            <span class="p">},</span></ins>
 <ins>            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span></ins>
 <ins>            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span></ins>
@@ -5665,7 +5636,12 @@
 <ins>                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span></ins>
 <ins>            <span class="p">},</span></ins>
 <ins>            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">menuAnchor</span><span class="p">().</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
+<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
+<ins>                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span></ins>
+<ins>                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span></ins>
+<ins>                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span></ins>
+<ins>                <span class="p">)</span></ins>
+<ins>                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
 <ins>        <span class="p">)</span></ins>
 <ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
 <ins>            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
@@ -5700,7 +5676,7 @@ again visible, as we need to declare expansion state and manage it in the call t
 <code>ExposedDropdownMenuBox</code>. The expansion state is not needed outside of <code>MapTypeSelector</code> so we
 keep it defined locally.</p>
 <details class="success" open>
-<summary><a class="find-button" href="#080-expanded-state-local">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MapTypeSelector.kt</summary>
+<summary><a class="find-button" href="#080-dropdown">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/MapTypeSelector.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5714,12 +5690,14 @@ keep it defined locally.</p>
 <ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
 <ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span></ins>
 <ins>    <span class="p">}</span></ins>
-    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
+<ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
 <ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
 <ins>        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span></ins>
-        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="c1">// ...</span>
+<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
+<ins>    <span class="p">)</span> <span class="p">{</span></ins>
+        <span class="n">TextField</span><span class="p">(</span>
+            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="c1">// ...</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
 </div>
@@ -5729,94 +5707,16 @@ keep it defined locally.</p>
 <p>We're using a read-only <code>TextField</code> to display the current map type. This gives us the nice little
 label at the top while showing the current value in a larger font. Note the use of the
 <code>trailingIcon</code> parameter to add the expansion indicator for the drop-down list.</p>
-<details class="success" open>
-<summary><a class="find-button" href="#080-text-field">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MapTypeSelector.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
-        <span class="c1">// ...</span>
-        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
-    <span class="p">)</span> <span class="p">{</span>
-<ins>        <span class="n">TextField</span><span class="p">(</span></ins>
-<ins>            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span></ins>
-<ins>            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span></ins>
-<ins>            <span class="n">trailingIcon</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">menuAnchor</span><span class="p">().</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
-<ins>        <span class="p">)</span></ins>
-        <span class="n">ExposedDropdownMenu</span><span class="p">(</span>
-            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
-            <span class="c1">// ...</span>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
-<p>Setting the up the expansion menu should start to look similar to other controls. We tell it if
+<p>Setting up the expansion menu should start to look similar to other controls. We tell it if
 it's <code>expanded</code> or not, and it tells us if the user wanted to change the expansion state.
 Inside, we loop through the possible values of <code>MapType</code> (it's an enumeration), creating each
 drop-down item.</p>
-<details class="success" open>
-<summary><a class="find-button" href="#080-menu">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/MapTypeSelector.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
-        <span class="c1">// ...</span>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="c1">// ...</span>
-            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">menuAnchor</span><span class="p">().</span><span class="n">fillMaxWidth</span><span class="p">()</span>
-        <span class="p">)</span>
-<ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
-<ins>            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">MapType</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span></ins>
-<ins>                <span class="n">DropdownMenuItem</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">it</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">},</span></ins>
-<ins>                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">onMapTypeClick</span><span class="p">(</span><span class="n">it</span><span class="p">)</span></ins>
-<ins>                        <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">contentPadding</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">ItemContentPadding</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
 <p>When the user clicks an item, we tell the caller which <code>MapType</code> was clicked and close the
 drop-down menu.</p>
 <p>Back in our <code>GoogleMapDisplay</code>, we keep track of the <code>MapType</code>. We need to share that <code>MapType</code>
 between the <code>GoogleMap</code> and the <code>MapTypeSelector</code>; defining it here makes it available to both.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#080-current-map-type">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#080-current-map-type">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5842,7 +5742,7 @@ between the <code>GoogleMap</code> and the <code>MapTypeSelector</code>; definin
 <p>For our layout, we'll wrap the <code>GoogleMap</code> and <code>MapTypeSelector</code> in a <code>Column</code>. The
 <code>MapTypeSelector</code> stays a fixed size,</p>
 <details class="example" open>
-<summary><a class="find-button" href="#080-column">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#080-column">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5867,40 +5767,9 @@ between the <code>GoogleMap</code> and the <code>MapTypeSelector</code>; definin
 <ins>            <span class="p">}</span></ins>
             <span class="n">GoogleMap</span><span class="p">(</span>
                 <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-                <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span>
-                    <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
-                <span class="p">},</span>
-<ins>                <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span></ins>
-<del><span class="c1">//          <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
-<ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                    <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
-<ins>                    <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span></ins>
-            <span class="p">)</span> <span class="p">{</span>
-                <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
-                    <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
-                    <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
-                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
-                        <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span>
-                        <span class="k">true</span>
-                    <span class="p">}</span>
-                <span class="p">)</span>
-<ins>            <span class="p">}</span></ins>
+                <span class="c1">// ...</span>
         <span class="p">}</span>
-
-        <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">AnimatedVisibility</span><span class="p">(</span>
-                <span class="n">visible</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>
-                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
-                <span class="n">enter</span> <span class="p">=</span> <span class="n">EnterTransition</span><span class="p">.</span><span class="n">None</span><span class="p">,</span>
-                <span class="n">exit</span> <span class="p">=</span> <span class="n">fadeOut</span><span class="p">()</span>
-            <span class="p">)</span> <span class="p">{</span>
-                <span class="n">CircularProgressIndicator</span><span class="p">(</span>
-                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
-                        <span class="p">.</span><span class="n">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">background</span><span class="p">)</span>
-                        <span class="p">.</span><span class="n">wrapContentSize</span><span class="p">()</span>
-                <span class="p">)</span>
-            <span class="p">}</span>
-        <span class="p">}</span>
+        <span class="c1">// ...</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
 </div>
@@ -5910,7 +5779,7 @@ between the <code>GoogleMap</code> and the <code>MapTypeSelector</code>; definin
 <p>while we set the <code>GoogleMap</code> weight to fill the remaining height (and tell it to fill the
 available width).</p>
 <details class="example" open>
-<summary><a class="find-button" href="#080-map-weight">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary><a class="find-button" href="#080-map-weight">show in full file</a>  app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span class="c1">// ...</span>
@@ -5929,11 +5798,8 @@ available width).</p>
             <span class="c1">// ...</span>
             <span class="n">GoogleMap</span><span class="p">(</span>
                 <span class="c1">// ...</span>
-                <span class="p">},</span>
-                <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span>
-<del><span class="c1">//          <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
-<ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                    <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
+                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
 <ins>                    <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span></ins>
             <span class="p">)</span> <span class="p">{</span>
                 <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
@@ -5949,44 +5815,6 @@ available width).</p>
 
 <p>The <code>GoogleMap</code> uses a <code>MapProperties</code> state holder to track the map type (among other options).
 We'll initialize it with the "normal" (streets-only) map type, and pass it to the <code>GoogleMap</code>.</p>
-<details class="example" open>
-<summary><a class="find-button" href="#080-pass-properties">show in full file</a>  app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
-<div class="sas1-code-block">
-<div class="highlight">
-<pre><span class="c1">// ...</span>
-
-<span class="n">@Composable</span>
-<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
-    <span class="c1">// ...</span>
-<span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// ...</span>
-    <span class="n">Box</span><span class="p">(</span>
-        <span class="c1">// ...</span>
-    <span class="p">)</span> <span class="p">{</span>
-        <span class="n">Column</span><span class="p">(</span>
-            <span class="c1">// ...</span>
-        <span class="p">)</span> <span class="p">{</span>
-            <span class="c1">// ...</span>
-            <span class="n">GoogleMap</span><span class="p">(</span>
-                <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
-                <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span>
-                    <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
-                <span class="p">},</span>
-<ins>                <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span></ins>
-            <span class="c1">// ...</span>
-                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
-                    <span class="c1">// ...</span>
-            <span class="p">)</span> <span class="p">{</span>
-                <span class="c1">// ...</span>
-            <span class="p">}</span>
-        <span class="p">}</span>
-        <span class="c1">// ...</span>
-    <span class="p">}</span>
-<span class="p">}</span></pre>
-</div>
-</div>
-</details>
-
 <p>The resulting application now looks like this (when "Normal" map type is selected)</p>
 <p><img alt="Normal Map Type" src="screenshots/map-type-1.png" width="400" /></p>
 <p>and this (when "Satellite" map type is selected)</p>
@@ -5994,10 +5822,10 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/google/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
 <span class="k">import</span> <span class="nn">androidx.compose.animation.AnimatedVisibility</span>
 <span class="k">import</span> <span class="nn">androidx.compose.animation.EnterTransition</span>
@@ -6022,9 +5850,9 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapProperties</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span></ins>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span>
-<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberMarkerState</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
 
-<span class="n">@Composable</span>
+<div id="070-spinner"><span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
     <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
     <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
@@ -6032,14 +5860,14 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="k">var</span> <span class="py">mapLoaded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span> <span class="p">}</span>
-<ins></ins>
+
 <div id="080-current-map-type"><ins>    <span class="k">var</span> <span class="py">currentMapType</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">(</span><span class="n">MapType</span><span class="p">.</span><span class="n">NORMAL</span><span class="p">)</span> <span class="p">}</span></ins>
 <ins>    <span class="k">var</span> <span class="py">mapProperties</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
 <ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="n">MapProperties</span><span class="p">(</span><span class="n">mapType</span> <span class="p">=</span> <span class="n">MapType</span><span class="p">.</span><span class="n">NORMAL</span><span class="p">))</span></ins>
 <ins>    <span class="p">}</span></ins>
-</div>
+</div><ins></ins>
     <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
-        <span class="n">rememberMarkerState</span><span class="p">(</span><span class="n">key</span> <span class="p">=</span> <span class="n">place</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span> <span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
 
     <span class="n">Box</span><span class="p">(</span>
         <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
@@ -6054,16 +5882,16 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <ins>                <span class="n">mapProperties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">.</span><span class="n">copy</span><span class="p">(</span><span class="n">mapType</span> <span class="p">=</span> <span class="n">it</span><span class="p">)</span></ins>
 <ins>                <span class="n">currentMapType</span> <span class="p">=</span> <span class="n">it</span></ins>
 <ins>            <span class="p">}</span></ins>
-<div id="080-pass-properties">            <span class="n">GoogleMap</span><span class="p">(</span>
+</div>            <span class="n">GoogleMap</span><span class="p">(</span>
                 <span class="n">cameraPositionState</span> <span class="p">=</span> <span class="n">cameraPositionState</span><span class="p">,</span>
                 <span class="n">onMapLoaded</span> <span class="p">=</span> <span class="p">{</span>
                     <span class="n">mapLoaded</span> <span class="p">=</span> <span class="k">true</span>
                 <span class="p">},</span>
+<del><span class="c1">//          <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
 <ins>                <span class="n">properties</span> <span class="p">=</span> <span class="n">mapProperties</span><span class="p">,</span></ins>
-</div><div id="080-map-weight"><del><span class="c1">//          <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></span></del>
 <ins>                <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                    <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
-<ins>                    <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span></ins>
+<ins>                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span></ins>
+<div id="080-map-weight"><ins>                    <span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span></ins>
 </div>            <span class="p">)</span> <span class="p">{</span>
                 <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
                     <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
@@ -6073,8 +5901,8 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
                         <span class="k">true</span>
                     <span class="p">}</span>
                 <span class="p">)</span>
-<ins>            <span class="p">}</span></ins>
-        <span class="p">}</span>
+            <span class="p">}</span>
+<ins>        <span class="p">}</span></ins>
 
         <span class="k">if</span> <span class="p">(!</span><span class="n">mapLoaded</span><span class="p">)</span> <span class="p">{</span>
             <span class="n">AnimatedVisibility</span><span class="p">(</span>
@@ -6091,20 +5919,21 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
             <span class="p">}</span>
         <span class="p">}</span>
     <span class="p">}</span>
-</div><span class="p">}</span>
-</pre>
+<span class="p">}</span>
+</div></pre>
 </div>
 </div>
 </details>
 <details class="success" open>
-<summary>ADDED: app/src/main/java/com/androidbyexample/compose/google/google/maps/MapTypeSelector.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/MapTypeSelector.kt</summary>
 <div class="sas1-code-block">
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.google.google.maps</span></ins>
+<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
 <ins></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.DropdownMenuItem</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
+<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuAnchorType</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuBox</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuDefaults</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
@@ -6118,25 +5947,25 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span></ins>
 <ins></ins>
-<div id="080-map-type-selector"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
+<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
+<div id="080-map-type-selector"><ins><span class="n">@Composable</span></ins>
 <ins><span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span></ins>
 <ins>    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span></ins>
 <ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
 <ins>    <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 <ins><span class="p">)</span> <span class="p">{</span></ins>
-<div id="080-expanded-state-local"><ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
+<div id="080-dropdown"><ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
 <ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span></ins>
 <ins>    <span class="p">}</span></ins>
-</div><ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
-<div id="080-dropdown"><ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
+<ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
+<ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
 <ins>        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span></ins>
-</div><ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
+<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
 <ins>    <span class="p">)</span> <span class="p">{</span></ins>
-<div id="080-text-field"><ins>        <span class="n">TextField</span><span class="p">(</span></ins>
+</div><ins>        <span class="n">TextField</span><span class="p">(</span></ins>
 <ins>            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
 <ins>            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
+<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
 <ins>            <span class="p">},</span></ins>
 <ins>            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span></ins>
 <ins>            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span></ins>
@@ -6144,9 +5973,14 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <ins>                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span></ins>
 <ins>            <span class="p">},</span></ins>
 <ins>            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">menuAnchor</span><span class="p">().</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
+<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
+<ins>                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span></ins>
+<ins>                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span></ins>
+<ins>                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span></ins>
+<ins>                <span class="p">)</span></ins>
+<ins>                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
 <ins>        <span class="p">)</span></ins>
-</div><div id="080-menu"><ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
+<ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
 <ins>            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
 <ins>            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span></ins>
 <ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span></ins>
@@ -6162,7 +5996,7 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <ins>                <span class="p">)</span></ins>
 <ins>            <span class="p">}</span></ins>
 <ins>        <span class="p">}</span></ins>
-</div><ins>    <span class="p">}</span></ins>
+<ins>    <span class="p">}</span></ins>
 <ins><span class="p">}</span></ins>
 </div></pre>
 </div>
@@ -6173,7 +6007,7 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <div class="sas1-code-block">
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
-    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Google Maps<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>google-maps<span class="nt">&lt;/string&gt;</span>
 <ins>    <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;map_type&quot;</span><span class="nt">&gt;</span>Map Type<span class="nt">&lt;/string&gt;</span></ins>
 <span class="nt">&lt;/resources&gt;</span>
 </pre>
