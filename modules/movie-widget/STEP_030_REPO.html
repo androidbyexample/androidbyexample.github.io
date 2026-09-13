@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6065,18 +6065,18 @@ our repository to get the movie list.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
 
-<ins><span class="k">class</span> <span class="nc">MovieDataStore</span><span class="p">(</span></ins>
-<ins>    <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins><span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">repository</span> <span class="p">=</span> <span class="n">MovieDatabaseRepository</span><span class="p">.</span><span class="n">create</span><span class="p">(</span><span class="n">context</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">data</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">repository</span><span class="p">.</span><span class="n">moviesFlow</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">updateData</span><span class="p">(</span></ins>
-<ins>        <span class="n">transform</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span></ins>
-<ins>    <span class="p">):</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span> <span class="p">{</span></ins>
-<ins>        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">class</span> <span class="nc">MovieDataStore</span><span class="p">(</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+<span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">repository</span> <span class="p">=</span> <span class="n">MovieDatabaseRepository</span><span class="p">.</span><span class="n">create</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">data</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span>
+        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">repository</span><span class="p">.</span><span class="n">moviesFlow</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">updateData</span><span class="p">(</span>
+        <span class="n">transform</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span>
+    <span class="p">):</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6089,19 +6089,19 @@ returns a <code>File</code> indicating where the data is stored)</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">java.io.File</span>
 
-<ins><span class="k">class</span> <span class="nc">MovieGlanceStateDefinition</span><span class="p">:</span> <span class="n">GlanceStateDefinition</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getDataStore</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins>        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">=</span> <span class="n">MovieDataStore</span><span class="p">(</span><span class="n">context</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="k">override</span> <span class="k">fun</span> <span class="nf">getLocation</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins>        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="p">):</span> <span class="n">File</span> <span class="p">{</span></ins>
-<ins>        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">class</span> <span class="nc">MovieGlanceStateDefinition</span><span class="p">:</span> <span class="n">GlanceStateDefinition</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getDataStore</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span>
+    <span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">=</span> <span class="n">MovieDataStore</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+    <span class="k">override</span> <span class="k">fun</span> <span class="nf">getLocation</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span>
+    <span class="p">):</span> <span class="n">File</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6179,7 +6179,7 @@ contains a map of data called "extras", so we define in <code>MainActivity</code
 <ins>                                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
 <ins>                                <span class="p">.</span><span class="n">clickable</span><span class="p">(</span></ins>
 <ins>                                    <span class="n">actionStartActivity</span><span class="p">&lt;</span><span class="n">MainActivity</span><span class="p">&gt;(</span></ins>
-<ins>                                        <span class="n">actionParametersOf</span><span class="p">(</span><span class="n">movieIdKey</span> <span class="n">to</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
+<ins>                                        <span class="n">actionParametersOf</span><span class="p">(</span><span class="n">movieIdKey</span> <span class="n">to</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">value</span><span class="p">)</span></ins>
 <ins>                                    <span class="p">)</span></ins>
 <ins>                                <span class="p">),</span></ins>
 <ins>                            <span class="n">style</span> <span class="p">=</span> <span class="n">TextStyle</span><span class="p">(</span></ins>
@@ -6385,7 +6385,7 @@ the back stack.</p>
 <ins>        <span class="n">initialValue</span> <span class="p">=</span> <span class="n">loadingOnly</span></ins>
     <span class="p">)</span>
 
-<ins>    <span class="k">fun</span> <span class="nf">setInitialScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">?)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">setInitialScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">?)</span> <span class="p">{</span></ins>
 <ins>        <span class="c1">// only change the back stack on start if there wasn&#39;t a hibernated value</span></ins>
 <ins>        <span class="k">if</span> <span class="p">(</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">value</span> <span class="p">==</span> <span class="n">loadingOnly</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">backStackFlow</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span></ins>
@@ -6395,7 +6395,7 @@ the back stack.</p>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
 <ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">setTargetScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">?)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">setTargetScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">?)</span> <span class="p">{</span></ins>
 <ins>        <span class="c1">// always change if we have a target screen</span></ins>
 <ins>        <span class="c1">// (will only happen when onNewIntent is called)</span></ins>
 <ins>        <span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">id</span> <span class="p">-&gt;</span></ins>
@@ -6423,7 +6423,7 @@ the back stack.</p>
     <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
 
-<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setInitialScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="p">)</span></ins>
+<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setInitialScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="p">})</span></ins>
 
         <span class="n">enableEdgeToEdge</span><span class="p">()</span>
         <span class="c1">// ...</span>
@@ -6431,7 +6431,7 @@ the back stack.</p>
 
 <ins>    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span> <span class="n">Intent</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>        <span class="k">super</span><span class="p">.</span><span class="n">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span></ins>
-<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setTargetScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="p">)</span></ins>
+<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setTargetScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="p">})</span></ins>
 <ins>    <span class="p">}</span></ins>
 <span class="p">}</span></pre>
 </div>
@@ -6476,10 +6476,13 @@ only ever have one instance of the activity.</p>
 <span class="nt">&lt;/manifest&gt;</span></pre>
 </div>
 </details>
+
+<hr/>
+<hr/>
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/AndroidManifest.xml</summary>
+<summary>CHANGED: app/src/main/AndroidManifest.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
 <span class="nt">&lt;manifest</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span>
@@ -6523,7 +6526,7 @@ only ever have one instance of the activity.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6533,6 +6536,7 @@ only ever have one instance of the activity.</p>
 <span class="k">import</span> <span class="nn">androidx.activity.compose.setContent</span>
 <span class="k">import</span> <span class="nn">androidx.activity.enableEdgeToEdge</span>
 <span class="k">import</span> <span class="nn">androidx.activity.viewModels</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.Ui</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.ui.theme.MoviesTheme</span>
 
@@ -6547,7 +6551,7 @@ only ever have one instance of the activity.</p>
     <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
         <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
 <ins></ins>
-<div id="030-on-create"><ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setInitialScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="p">)</span></ins>
+<div id="030-on-create"><ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setInitialScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="p">})</span></ins>
 </div><ins></ins>
         <span class="n">enableEdgeToEdge</span><span class="p">()</span>
         <span class="n">setContent</span> <span class="p">{</span>
@@ -6559,14 +6563,14 @@ only ever have one instance of the activity.</p>
 <ins></ins>
 <div id="030-on-new-intent"><ins>    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span> <span class="n">Intent</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>        <span class="k">super</span><span class="p">.</span><span class="n">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span></ins>
-<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setTargetScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="p">)</span></ins>
+<ins>        <span class="n">viewModel</span><span class="p">.</span><span class="n">setTargetScreens</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="p">})</span></ins>
 <ins>    <span class="p">}</span></ins>
 </div><span class="p">}</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6582,10 +6586,13 @@ only ever have one instance of the activity.</p>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewmodel.viewModelFactory</span>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.glance.MovieAppWidget</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDatabaseRepository</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieRepository</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.ListScreen</span>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.MovieDisplay</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.MovieList</span>
@@ -6626,7 +6633,7 @@ only ever have one instance of the activity.</p>
 <ins>        <span class="n">initialValue</span> <span class="p">=</span> <span class="n">loadingOnly</span></ins>
     <span class="p">)</span>
 
-<ins>    <span class="k">fun</span> <span class="nf">setInitialScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">?)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">setInitialScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">?)</span> <span class="p">{</span></ins>
 <ins>        <span class="c1">// only change the back stack on start if there wasn&#39;t a hibernated value</span></ins>
 <ins>        <span class="k">if</span> <span class="p">(</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">value</span> <span class="p">==</span> <span class="n">loadingOnly</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">backStackFlow</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span></ins>
@@ -6636,7 +6643,7 @@ only ever have one instance of the activity.</p>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
 <ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">setTargetScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">?)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">setTargetScreens</span><span class="p">(</span><span class="n">movieId</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">?)</span> <span class="p">{</span></ins>
 <ins>        <span class="c1">// always change if we have a target screen</span></ins>
 <ins>        <span class="c1">// (will only happen when onNewIntent is called)</span></ins>
 <ins>        <span class="n">movieId</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">id</span> <span class="p">-&gt;</span></ins>
@@ -6658,17 +6665,17 @@ only ever have one instance of the activity.</p>
         <span class="p">}</span>
     <span class="p">}</span>
 
-    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
     <span class="p">}</span>
-    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
     <span class="p">}</span>
-    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
@@ -6709,7 +6716,7 @@ only ever have one instance of the activity.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/glance/MovieAppWidget.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/glance/MovieAppWidget.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.glance</span>
 
@@ -6770,7 +6777,7 @@ only ever have one instance of the activity.</p>
 <ins>                                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
 <ins>                                <span class="p">.</span><span class="n">clickable</span><span class="p">(</span></ins>
 <ins>                                    <span class="n">actionStartActivity</span><span class="p">&lt;</span><span class="n">MainActivity</span><span class="p">&gt;(</span></ins>
-<ins>                                        <span class="n">actionParametersOf</span><span class="p">(</span><span class="n">movieIdKey</span> <span class="n">to</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
+<ins>                                        <span class="n">actionParametersOf</span><span class="p">(</span><span class="n">movieIdKey</span> <span class="n">to</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">value</span><span class="p">)</span></ins>
 <ins>                                    <span class="p">)</span></ins>
 <ins>                                <span class="p">),</span></ins>
 <ins>                            <span class="n">style</span> <span class="p">=</span> <span class="n">TextStyle</span><span class="p">(</span></ins>
@@ -6788,60 +6795,60 @@ only ever have one instance of the activity.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/glance/MovieDataStore.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/glance/MovieDataStore.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.glance</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.content.Context</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.datastore.core.DataStore</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDatabaseRepository</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span></ins>
-<ins></ins>
-<div id="030-data-store"><ins><span class="k">class</span> <span class="nc">MovieDataStore</span><span class="p">(</span></ins>
-<ins>    <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins><span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">repository</span> <span class="p">=</span> <span class="n">MovieDatabaseRepository</span><span class="p">.</span><span class="n">create</span><span class="p">(</span><span class="n">context</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">data</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">repository</span><span class="p">.</span><span class="n">moviesFlow</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">updateData</span><span class="p">(</span></ins>
-<ins>        <span class="n">transform</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span></ins>
-<ins>    <span class="p">):</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span> <span class="p">{</span></ins>
-<ins>        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.glance</span>
+
+<span class="k">import</span> <span class="nn">android.content.Context</span>
+<span class="k">import</span> <span class="nn">androidx.datastore.core.DataStore</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDatabaseRepository</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
+
+<div id="030-data-store"><span class="k">class</span> <span class="nc">MovieDataStore</span><span class="p">(</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+<span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">repository</span> <span class="p">=</span> <span class="n">MovieDatabaseRepository</span><span class="p">.</span><span class="n">create</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">data</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span>
+        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">repository</span><span class="p">.</span><span class="n">moviesFlow</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">updateData</span><span class="p">(</span>
+        <span class="n">transform</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span>
+    <span class="p">):</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/glance/MovieGlanceStateDefinition.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/glance/MovieGlanceStateDefinition.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.glance</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.content.Context</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.datastore.core.DataStore</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.glance.state.GlanceStateDefinition</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span></ins>
-<ins><span class="k">import</span> <span class="nn">java.io.File</span></ins>
-<ins></ins>
-<div id="030-state-def"><ins><span class="k">class</span> <span class="nc">MovieGlanceStateDefinition</span><span class="p">:</span> <span class="n">GlanceStateDefinition</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getDataStore</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins>        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">=</span> <span class="n">MovieDataStore</span><span class="p">(</span><span class="n">context</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="k">override</span> <span class="k">fun</span> <span class="nf">getLocation</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span></ins>
-<ins>        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="p">):</span> <span class="n">File</span> <span class="p">{</span></ins>
-<ins>        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.glance</span>
+
+<span class="k">import</span> <span class="nn">android.content.Context</span>
+<span class="k">import</span> <span class="nn">androidx.datastore.core.DataStore</span>
+<span class="k">import</span> <span class="nn">androidx.glance.state.GlanceStateDefinition</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<span class="k">import</span> <span class="nn">java.io.File</span>
+
+<div id="030-state-def"><span class="k">class</span> <span class="nc">MovieGlanceStateDefinition</span><span class="p">:</span> <span class="n">GlanceStateDefinition</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getDataStore</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span>
+    <span class="p">):</span> <span class="n">DataStore</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span> <span class="p">=</span> <span class="n">MovieDataStore</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+    <span class="k">override</span> <span class="k">fun</span> <span class="nf">getLocation</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">,</span>
+        <span class="n">fileKey</span><span class="p">:</span> <span class="n">String</span>
+    <span class="p">):</span> <span class="n">File</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="n">NotImplementedError</span><span class="p">(</span><span class="s">&quot;not used&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6849,6 +6856,9 @@ only ever have one instance of the activity.</p>
 <span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span>
 <span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
 <span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span>
@@ -6880,23 +6890,23 @@ only ever have one instance of the activity.</p>
 <span class="p">)</span>
 
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">Screen</span>
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">Screen</span>
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">Screen</span>
 
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">Screen</span>
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">Screen</span>
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEdit</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">Screen</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -7126,7 +7136,7 @@ only ever have one instance of the activity.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/xml/movies_app_widget_info.xml</summary>
+<summary>CHANGED: app/src/main/res/xml/movies_app_widget_info.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
 <div id="020-create-widget-info"><div id="030-update-widget-info"><span class="nt">&lt;appwidget-provider</span>

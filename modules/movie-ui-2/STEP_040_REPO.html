@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5939,9 +5939,9 @@ so it will be aware of changes and recompose automatically</p>
     <span class="c1">// ...</span>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></ins>
+<ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;()}</span></ins>
 <ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></ins>
 <ins>        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
@@ -6139,9 +6139,11 @@ bar.</p>
 <p>This gives us a movie list that allows us to select movies!</p>
 <p><img alt="Selectable movies" src="screenshots/selection-1.png" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6174,6 +6176,7 @@ bar.</p>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span></ins>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
@@ -6183,9 +6186,9 @@ bar.</p>
     <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<div id="040-selection-data"><ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></ins>
+<div id="040-selection-data"><ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;()}</span></ins>
 <ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
 <ins>            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></ins>
 <ins>        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>

@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6111,12 +6111,12 @@ it'll need to update the current location (by calling <code>updateLocation</code
     <span class="c1">// ...</span>
     <span class="p">}</span>
 
-<ins>    <span class="k">val</span> <span class="py">currentLocation</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;</span></ins>
-<ins>        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">updateLocation</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n">Location</span><span class="p">?)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">currentLocation</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">location</span></ins>
-<ins>    <span class="p">}</span></ins>
+    <span class="k">val</span> <span class="py">currentLocation</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;</span>
+        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span>
+
+    <span class="k">fun</span> <span class="nf">updateLocation</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n">Location</span><span class="p">?)</span> <span class="p">{</span>
+        <span class="n">currentLocation</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">location</span>
+    <span class="p">}</span>
 <span class="p">}</span></pre>
 </div>
 </details>
@@ -6154,11 +6154,11 @@ exposed as a flow in the view model</p>
 <pre><span class="c1">// ...</span>
 
 <span class="k">class</span> <span class="nc">CarViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">:</span> <span class="n">Application</span><span class="p">)</span> <span class="p">:</span> <span class="n">AndroidViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="k">val</span> <span class="py">appState</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;</span></ins>
-<ins>        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;(</span><span class="n">Startup</span><span class="p">)</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">updateAppState</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AppState</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">appState</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">state</span></ins>
-<ins>    <span class="p">}</span></ins>
+    <span class="k">val</span> <span class="py">appState</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;</span>
+        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;(</span><span class="n">Startup</span><span class="p">)</span>
+    <span class="k">fun</span> <span class="nf">updateAppState</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AppState</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">appState</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">state</span>
+    <span class="p">}</span>
 
     <span class="k">val</span> <span class="py">currentLocation</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;</span>
         <span class="c1">// ...</span>
@@ -6172,33 +6172,33 @@ exposed as a flow in the view model</p>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
-<ins><span class="c1">// app state machine</span></ins>
-<ins><span class="k">sealed</span> <span class="k">interface</span> <span class="nc">AppState</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">Startup</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// check play services</span></ins>
-<ins>    <span class="c1">//    if not available -&gt; PlayServicesRequired</span></ins>
-<ins>    <span class="c1">//    else -&gt; PlayServicesOk</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesRequired</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// report play services required and force user to exit app</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesOk</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// if coarse or fine permission already granted -&gt; Granted</span></ins>
-<ins>    <span class="c1">// else -&gt; RequestPermission</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PermissionsGranted</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// start current-location request</span></ins>
-<ins>    <span class="c1">// -&gt; ShowMap</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">RequestPermission</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// show dialog explaining necessary permission</span></ins>
-<ins>    <span class="c1">// user presses quit -&gt; (finish activity)</span></ins>
-<ins>    <span class="c1">// user presses App Info -&gt; launch system app info to change permissions</span></ins>
-<ins>    <span class="c1">// user presses Ok -&gt; launch system app info to request permissions, (finish activity)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">ShowMap</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// show the map</span></ins>
+<span class="c1">// app state machine</span>
+<span class="k">sealed</span> <span class="k">interface</span> <span class="nc">AppState</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">Startup</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// check play services</span>
+    <span class="c1">//    if not available -&gt; PlayServicesRequired</span>
+    <span class="c1">//    else -&gt; PlayServicesOk</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesRequired</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// report play services required and force user to exit app</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesOk</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// if coarse or fine permission already granted -&gt; Granted</span>
+    <span class="c1">// else -&gt; RequestPermission</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PermissionsGranted</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// start current-location request</span>
+    <span class="c1">// -&gt; ShowMap</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">RequestPermission</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// show dialog explaining necessary permission</span>
+    <span class="c1">// user presses quit -&gt; (finish activity)</span>
+    <span class="c1">// user presses App Info -&gt; launch system app info to change permissions</span>
+    <span class="c1">// user presses Ok -&gt; launch system app info to request permissions, (finish activity)</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">ShowMap</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// show the map</span>
 </pre>
 </div>
 </details>
@@ -6512,36 +6512,36 @@ allows two buttons)</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
 
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">DialogOption</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="k">val</span> <span class="py">textId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">action</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ThreeButtonDialog</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">titleId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">text</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">vararg</span> <span class="n">actions</span><span class="p">:</span> <span class="n">DialogOption</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">AlertDialog</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">titleId</span><span class="p">))</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">},</span></ins>
-<ins>        <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="p">},</span> <span class="c1">// user must choose</span></ins>
-<ins>        <span class="n">confirmButton</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Row</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                <span class="c1">// third action should be left justified</span></ins>
-<ins>                <span class="n">actions</span><span class="p">.</span><span class="n">forEachIndexed</span> <span class="p">{</span> <span class="n">index</span><span class="p">,</span> <span class="n">option</span> <span class="p">-&gt;</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">modifier</span> <span class="p">=</span></ins>
-<ins>                        <span class="k">if</span> <span class="p">(</span><span class="n">index</span> <span class="p">==</span> <span class="m">0</span> <span class="p">&amp;&amp;</span> <span class="n">actions</span><span class="p">.</span><span class="n">size</span> <span class="p">==</span> <span class="m">3</span><span class="p">)</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">)</span> <span class="k">else</span> <span class="n">Modifier</span></ins>
-<ins>                    <span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">option</span><span class="p">.</span><span class="n">action</span><span class="p">,</span> <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">option</span><span class="p">.</span><span class="n">textId</span><span class="p">))</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">DialogOption</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="k">val</span> <span class="py">textId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">action</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ThreeButtonDialog</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="n">titleId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">vararg</span> <span class="n">actions</span><span class="p">:</span> <span class="n">DialogOption</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">AlertDialog</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">titleId</span><span class="p">))</span>
+        <span class="p">},</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">},</span>
+        <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="p">},</span> <span class="c1">// user must choose</span>
+        <span class="n">confirmButton</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">Row</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">())</span> <span class="p">{</span>
+                <span class="c1">// third action should be left justified</span>
+                <span class="n">actions</span><span class="p">.</span><span class="n">forEachIndexed</span> <span class="p">{</span> <span class="n">index</span><span class="p">,</span> <span class="n">option</span> <span class="p">-&gt;</span>
+                    <span class="k">val</span> <span class="py">modifier</span> <span class="p">=</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">index</span> <span class="p">==</span> <span class="m">0</span> <span class="p">&amp;&amp;</span> <span class="n">actions</span><span class="p">.</span><span class="n">size</span> <span class="p">==</span> <span class="m">3</span><span class="p">)</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">)</span> <span class="k">else</span> <span class="n">Modifier</span>
+                    <span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">option</span><span class="p">.</span><span class="n">action</span><span class="p">,</span> <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">option</span><span class="p">.</span><span class="n">textId</span><span class="p">))</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6787,9 +6787,11 @@ at that location, change the location to simulate walking away from the car, the
 navigate to see how to get back to the car.</p>
 </div>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/build.gradle.kts</summary>
+<summary>CHANGED: app/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
@@ -6857,7 +6859,7 @@ navigate to see how to get back to the car.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/AndroidManifest.xml</summary>
+<summary>CHANGED: app/src/main/AndroidManifest.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
 <span class="nt">&lt;manifest</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span>
@@ -6898,71 +6900,71 @@ navigate to see how to get back to the car.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/AppState.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/AppState.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<div id="090-app-state"><ins><span class="c1">// app state machine</span></ins>
-<ins><span class="k">sealed</span> <span class="k">interface</span> <span class="nc">AppState</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">Startup</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// check play services</span></ins>
-<ins>    <span class="c1">//    if not available -&gt; PlayServicesRequired</span></ins>
-<ins>    <span class="c1">//    else -&gt; PlayServicesOk</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesRequired</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// report play services required and force user to exit app</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesOk</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// if coarse or fine permission already granted -&gt; Granted</span></ins>
-<ins>    <span class="c1">// else -&gt; RequestPermission</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">PermissionsGranted</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// start current-location request</span></ins>
-<ins>    <span class="c1">// -&gt; ShowMap</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">RequestPermission</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// show dialog explaining necessary permission</span></ins>
-<ins>    <span class="c1">// user presses quit -&gt; (finish activity)</span></ins>
-<ins>    <span class="c1">// user presses App Info -&gt; launch system app info to change permissions</span></ins>
-<ins>    <span class="c1">// user presses Ok -&gt; launch system app info to request permissions, (finish activity)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">ShowMap</span><span class="p">:</span> <span class="n">AppState</span></ins>
-<ins>    <span class="c1">// show the map</span></ins>
-<ins></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<div id="090-app-state"><span class="c1">// app state machine</span>
+<span class="k">sealed</span> <span class="k">interface</span> <span class="nc">AppState</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">Startup</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// check play services</span>
+    <span class="c1">//    if not available -&gt; PlayServicesRequired</span>
+    <span class="c1">//    else -&gt; PlayServicesOk</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesRequired</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// report play services required and force user to exit app</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PlayServicesOk</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// if coarse or fine permission already granted -&gt; Granted</span>
+    <span class="c1">// else -&gt; RequestPermission</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">PermissionsGranted</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// start current-location request</span>
+    <span class="c1">// -&gt; ShowMap</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">RequestPermission</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// show dialog explaining necessary permission</span>
+    <span class="c1">// user presses quit -&gt; (finish activity)</span>
+    <span class="c1">// user presses App Info -&gt; launch system app info to change permissions</span>
+    <span class="c1">// user presses Ok -&gt; launch system app info to request permissions, (finish activity)</span>
+
+<span class="k">data</span> <span class="k">object</span> <span class="nc">ShowMap</span><span class="p">:</span> <span class="n">AppState</span>
+    <span class="c1">// show the map</span>
+
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/CarViewModel.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/CarViewModel.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.app.Application</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.location.Location</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.lifecycle.AndroidViewModel</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.MutableStateFlow</span></ins>
-<ins></ins>
-<ins><span class="k">class</span> <span class="nc">CarViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">:</span> <span class="n">Application</span><span class="p">)</span> <span class="p">:</span> <span class="n">AndroidViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">)</span> <span class="p">{</span></ins>
-<div id="090-vm-app-state"><ins>    <span class="k">val</span> <span class="py">appState</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;</span></ins>
-<ins>        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;(</span><span class="n">Startup</span><span class="p">)</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">updateAppState</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AppState</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">appState</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">state</span></ins>
-<ins>    <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="090-vm-location"><ins>    <span class="k">val</span> <span class="py">currentLocation</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;</span></ins>
-<ins>        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">updateLocation</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n">Location</span><span class="p">?)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">currentLocation</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">location</span></ins>
-<ins>    <span class="p">}</span></ins>
-</div><ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="k">import</span> <span class="nn">android.app.Application</span>
+<span class="k">import</span> <span class="nn">android.location.Location</span>
+<span class="k">import</span> <span class="nn">androidx.lifecycle.AndroidViewModel</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.MutableStateFlow</span>
+
+<span class="k">class</span> <span class="nc">CarViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">:</span> <span class="n">Application</span><span class="p">)</span> <span class="p">:</span> <span class="n">AndroidViewModel</span><span class="p">(</span><span class="n">application</span><span class="p">)</span> <span class="p">{</span>
+<div id="090-vm-app-state">    <span class="k">val</span> <span class="py">appState</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;</span>
+        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">AppState</span><span class="p">&gt;(</span><span class="n">Startup</span><span class="p">)</span>
+    <span class="k">fun</span> <span class="nf">updateAppState</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AppState</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">appState</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">state</span>
+    <span class="p">}</span>
+</div>
+<div id="090-vm-location">    <span class="k">val</span> <span class="py">currentLocation</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;</span>
+        <span class="n">field</span> <span class="p">=</span> <span class="n">MutableStateFlow</span><span class="p">&lt;</span><span class="n">Location</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span>
+
+    <span class="k">fun</span> <span class="nf">updateLocation</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="n">Location</span><span class="p">?)</span> <span class="p">{</span>
+        <span class="n">currentLocation</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="n">location</span>
+    <span class="p">}</span>
+</div><span class="p">}</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -7083,7 +7085,7 @@ navigate to see how to get back to the car.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -7318,55 +7320,55 @@ navigate to see how to get back to the car.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/ThreeButtonDialog.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/ThreeButtonDialog.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Row</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.AlertDialog</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TextButton</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins></ins>
-<div id="090-dialog"><ins><span class="k">data</span> <span class="k">class</span> <span class="nc">DialogOption</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="k">val</span> <span class="py">textId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">action</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ThreeButtonDialog</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">titleId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">text</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">vararg</span> <span class="n">actions</span><span class="p">:</span> <span class="n">DialogOption</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">AlertDialog</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">titleId</span><span class="p">))</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">},</span></ins>
-<ins>        <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="p">},</span> <span class="c1">// user must choose</span></ins>
-<ins>        <span class="n">confirmButton</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Row</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                <span class="c1">// third action should be left justified</span></ins>
-<ins>                <span class="n">actions</span><span class="p">.</span><span class="n">forEachIndexed</span> <span class="p">{</span> <span class="n">index</span><span class="p">,</span> <span class="n">option</span> <span class="p">-&gt;</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">modifier</span> <span class="p">=</span></ins>
-<ins>                        <span class="k">if</span> <span class="p">(</span><span class="n">index</span> <span class="p">==</span> <span class="m">0</span> <span class="p">&amp;&amp;</span> <span class="n">actions</span><span class="p">.</span><span class="n">size</span> <span class="p">==</span> <span class="m">3</span><span class="p">)</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">)</span> <span class="k">else</span> <span class="n">Modifier</span></ins>
-<ins>                    <span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">option</span><span class="p">.</span><span class="n">action</span><span class="p">,</span> <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">option</span><span class="p">.</span><span class="n">textId</span><span class="p">))</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Row</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.AlertDialog</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TextButton</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+
+<div id="090-dialog"><span class="k">data</span> <span class="k">class</span> <span class="nc">DialogOption</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="k">val</span> <span class="py">textId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">action</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ThreeButtonDialog</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="n">titleId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">vararg</span> <span class="n">actions</span><span class="p">:</span> <span class="n">DialogOption</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">AlertDialog</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">titleId</span><span class="p">))</span>
+        <span class="p">},</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">},</span>
+        <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="p">},</span> <span class="c1">// user must choose</span>
+        <span class="n">confirmButton</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">Row</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">())</span> <span class="p">{</span>
+                <span class="c1">// third action should be left justified</span>
+                <span class="n">actions</span><span class="p">.</span><span class="n">forEachIndexed</span> <span class="p">{</span> <span class="n">index</span><span class="p">,</span> <span class="n">option</span> <span class="p">-&gt;</span>
+                    <span class="k">val</span> <span class="py">modifier</span> <span class="p">=</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">index</span> <span class="p">==</span> <span class="m">0</span> <span class="p">&amp;&amp;</span> <span class="n">actions</span><span class="p">.</span><span class="n">size</span> <span class="p">==</span> <span class="m">3</span><span class="p">)</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">)</span> <span class="k">else</span> <span class="n">Modifier</span>
+                    <span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">option</span><span class="p">.</span><span class="n">action</span><span class="p">,</span> <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">option</span><span class="p">.</span><span class="n">textId</span><span class="p">))</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>google-maps<span class="nt">&lt;/string&gt;</span>
@@ -7382,7 +7384,7 @@ navigate to see how to get back to the car.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/libs.versions.toml</summary>
+<summary>CHANGED: gradle/libs.versions.toml</summary>
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
 <span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.3.1&quot;</span>

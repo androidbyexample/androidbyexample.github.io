@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5915,19 +5915,19 @@
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlin.math.min</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">AnalogClock</span><span class="p">(</span></ins>
-<ins>    <span class="n">hour</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">minute</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Gray</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>    <span class="n">minuteHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">LightGray</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourTickColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourTickLength</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">16.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">AnalogClock</span><span class="p">(</span>
+    <span class="n">hour</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">minute</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Gray</span><span class="p">,</span>
+    <span class="n">hourHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+    <span class="n">minuteHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">LightGray</span><span class="p">,</span>
+    <span class="n">hourTickColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">hourTickLength</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">16.</span><span class="n">dp</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
     <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span>
         <span class="c1">// ...</span>
@@ -5955,9 +5955,9 @@
     <span class="c1">// ...</span>
     <span class="n">hourTickLength</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">16.</span><span class="n">dp</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>        <span class="k">val</span> <span class="py">hourTickLengthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">hourTickLength</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span></ins>
+    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span>
+        <span class="k">val</span> <span class="py">hourTickLengthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">hourTickLength</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span>
 
         <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// this == DrawScope</span>
             <span class="c1">// ...</span>
@@ -5980,21 +5980,21 @@
         <span class="c1">// ...</span>
 
         <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// this == DrawScope</span>
-<ins>            <span class="k">val</span> <span class="py">diameter</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">)</span> <span class="p">*</span> <span class="m">0.8f</span></ins>
-<ins>            <span class="k">val</span> <span class="py">radius</span> <span class="p">=</span> <span class="n">diameter</span><span class="p">/</span><span class="m">2</span></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span></ins>
-<ins>                <span class="c1">// center = this.center -- default uses center of DrawScope</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span></ins>
-<ins>                <span class="c1">// center = this.center -- default uses center of DrawScope</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span><span class="n">outlineWidthPx</span><span class="p">),</span></ins>
-<ins>            <span class="p">)</span></ins>
+            <span class="k">val</span> <span class="py">diameter</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">)</span> <span class="p">*</span> <span class="m">0.8f</span>
+            <span class="k">val</span> <span class="py">radius</span> <span class="p">=</span> <span class="n">diameter</span><span class="p">/</span><span class="m">2</span>
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span>
+                <span class="c1">// center = this.center -- default uses center of DrawScope</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span>
+                <span class="c1">// center = this.center -- default uses center of DrawScope</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span><span class="n">outlineWidthPx</span><span class="p">),</span>
+            <span class="p">)</span>
 
             <span class="n">repeat</span><span class="p">(</span><span class="m">12</span><span class="p">)</span> <span class="p">{</span> <span class="n">hourTick</span> <span class="p">-&gt;</span>
                 <span class="c1">// ...</span>
@@ -6058,18 +6058,18 @@
             <span class="c1">// ...</span>
             <span class="p">)</span>
 
-<ins>            <span class="n">repeat</span><span class="p">(</span><span class="m">12</span><span class="p">)</span> <span class="p">{</span> <span class="n">hourTick</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">rotate</span><span class="p">(</span><span class="n">hourTick</span> <span class="p">*</span> <span class="m">30f</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">end</span> <span class="p">=</span> <span class="n">start</span> <span class="p">+</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">hourTickLengthPx</span><span class="p">)</span></ins>
-<ins>                    <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                        <span class="n">color</span> <span class="p">=</span> <span class="n">hourTickColor</span><span class="p">,</span></ins>
-<ins>                        <span class="n">start</span> <span class="p">=</span> <span class="n">start</span><span class="p">,</span></ins>
-<ins>                        <span class="n">end</span> <span class="p">=</span> <span class="n">end</span><span class="p">,</span></ins>
-<ins>                        <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
+            <span class="n">repeat</span><span class="p">(</span><span class="m">12</span><span class="p">)</span> <span class="p">{</span> <span class="n">hourTick</span> <span class="p">-&gt;</span>
+                <span class="n">rotate</span><span class="p">(</span><span class="n">hourTick</span> <span class="p">*</span> <span class="m">30f</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="k">val</span> <span class="py">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span>
+                    <span class="k">val</span> <span class="py">end</span> <span class="p">=</span> <span class="n">start</span> <span class="p">+</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">hourTickLengthPx</span><span class="p">)</span>
+                    <span class="n">drawLine</span><span class="p">(</span>
+                        <span class="n">color</span> <span class="p">=</span> <span class="n">hourTickColor</span><span class="p">,</span>
+                        <span class="n">start</span> <span class="p">=</span> <span class="n">start</span><span class="p">,</span>
+                        <span class="n">end</span> <span class="p">=</span> <span class="n">end</span><span class="p">,</span>
+                        <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
 
             <span class="k">val</span> <span class="py">minuteRatio</span> <span class="p">=</span> <span class="n">minute</span><span class="p">/</span><span class="m">60f</span>
             <span class="c1">// ...</span>
@@ -6097,26 +6097,26 @@
             <span class="c1">// ...</span>
             <span class="p">}</span>
 
-<ins>            <span class="k">val</span> <span class="py">minuteRatio</span> <span class="p">=</span> <span class="n">minute</span><span class="p">/</span><span class="m">60f</span></ins>
-<ins>            <span class="k">val</span> <span class="py">hourRatio</span> <span class="p">=</span> <span class="p">(</span><span class="n">hour</span> <span class="p">+</span> <span class="n">minuteRatio</span><span class="p">)</span> <span class="p">/</span> <span class="m">12f</span></ins>
-<ins></ins>
-<ins>            <span class="c1">// draw minute hand first in case it overlaps the smaller hour hand</span></ins>
-<ins>            <span class="n">rotate</span><span class="p">(</span><span class="n">minuteRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">minuteHandColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.9f</span><span class="p">),</span></ins>
-<ins>                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span></ins>
-<ins>                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">rotate</span><span class="p">(</span><span class="n">hourRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.6f</span><span class="p">),</span></ins>
-<ins>                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span></ins>
-<ins>                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
+            <span class="k">val</span> <span class="py">minuteRatio</span> <span class="p">=</span> <span class="n">minute</span><span class="p">/</span><span class="m">60f</span>
+            <span class="k">val</span> <span class="py">hourRatio</span> <span class="p">=</span> <span class="p">(</span><span class="n">hour</span> <span class="p">+</span> <span class="n">minuteRatio</span><span class="p">)</span> <span class="p">/</span> <span class="m">12f</span>
+
+            <span class="c1">// draw minute hand first in case it overlaps the smaller hour hand</span>
+            <span class="n">rotate</span><span class="p">(</span><span class="n">minuteRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawLine</span><span class="p">(</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">minuteHandColor</span><span class="p">,</span>
+                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.9f</span><span class="p">),</span>
+                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span>
+                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">rotate</span><span class="p">(</span><span class="n">hourRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawLine</span><span class="p">(</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span>
+                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.6f</span><span class="p">),</span>
+                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span>
+                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
 
             <span class="c1">// give the hour hand a pin to look nicer</span>
             <span class="c1">// ...</span>
@@ -6143,12 +6143,12 @@
             <span class="c1">// ...</span>
             <span class="p">}</span>
 
-<ins>            <span class="c1">// give the hour hand a pin to look nicer</span></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
+            <span class="c1">// give the hour hand a pin to look nicer</span>
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
@@ -6210,108 +6210,110 @@
 
 <p><img alt="Clock animated" src="images/clock-animated.gif" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/composeclock/Clock.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/composeclock/Clock.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.composeclock</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.rotate</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlin.math.min</span></ins>
-<ins></ins>
-<div id="020-parameters"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">AnalogClock</span><span class="p">(</span></ins>
-<ins>    <span class="n">hour</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">minute</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Gray</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>    <span class="n">minuteHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">LightGray</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourTickColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">hourTickLength</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">16.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-</div><div id="020-convert-to-px"><ins>    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>        <span class="k">val</span> <span class="py">hourTickLengthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">hourTickLength</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span></ins>
-</div><ins></ins>
-<ins>        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// this == DrawScope</span></ins>
-<div id="020-draw-circles"><ins>            <span class="k">val</span> <span class="py">diameter</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">)</span> <span class="p">*</span> <span class="m">0.8f</span></ins>
-<ins>            <span class="k">val</span> <span class="py">radius</span> <span class="p">=</span> <span class="n">diameter</span><span class="p">/</span><span class="m">2</span></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span></ins>
-<ins>                <span class="c1">// center = this.center -- default uses center of DrawScope</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span></ins>
-<ins>                <span class="c1">// center = this.center -- default uses center of DrawScope</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span><span class="n">outlineWidthPx</span><span class="p">),</span></ins>
-<ins>            <span class="p">)</span></ins>
-</div><ins></ins>
-<div id="020-draw-hour-ticks"><ins>            <span class="n">repeat</span><span class="p">(</span><span class="m">12</span><span class="p">)</span> <span class="p">{</span> <span class="n">hourTick</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">rotate</span><span class="p">(</span><span class="n">hourTick</span> <span class="p">*</span> <span class="m">30f</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span></ins>
-<ins>                    <span class="k">val</span> <span class="py">end</span> <span class="p">=</span> <span class="n">start</span> <span class="p">+</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">hourTickLengthPx</span><span class="p">)</span></ins>
-<ins>                    <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                        <span class="n">color</span> <span class="p">=</span> <span class="n">hourTickColor</span><span class="p">,</span></ins>
-<ins>                        <span class="n">start</span> <span class="p">=</span> <span class="n">start</span><span class="p">,</span></ins>
-<ins>                        <span class="n">end</span> <span class="p">=</span> <span class="n">end</span><span class="p">,</span></ins>
-<ins>                        <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="020-draw-hands"><ins>            <span class="k">val</span> <span class="py">minuteRatio</span> <span class="p">=</span> <span class="n">minute</span><span class="p">/</span><span class="m">60f</span></ins>
-<ins>            <span class="k">val</span> <span class="py">hourRatio</span> <span class="p">=</span> <span class="p">(</span><span class="n">hour</span> <span class="p">+</span> <span class="n">minuteRatio</span><span class="p">)</span> <span class="p">/</span> <span class="m">12f</span></ins>
-<ins></ins>
-<ins>            <span class="c1">// draw minute hand first in case it overlaps the smaller hour hand</span></ins>
-<ins>            <span class="n">rotate</span><span class="p">(</span><span class="n">minuteRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">minuteHandColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.9f</span><span class="p">),</span></ins>
-<ins>                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span></ins>
-<ins>                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">rotate</span><span class="p">(</span><span class="n">hourRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.6f</span><span class="p">),</span></ins>
-<ins>                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span></ins>
-<ins>                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="020-hour-hand-pin"><ins>            <span class="c1">// give the hour hand a pin to look nicer</span></ins>
-<ins>            <span class="n">drawCircle</span><span class="p">(</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span></ins>
-<ins>                <span class="n">radius</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-</div><ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.composeclock</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.rotate</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span> <span class="nn">kotlin.math.min</span>
+
+<div id="020-parameters"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">AnalogClock</span><span class="p">(</span>
+    <span class="n">hour</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">minute</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Gray</span><span class="p">,</span>
+    <span class="n">hourHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+    <span class="n">minuteHandColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">LightGray</span><span class="p">,</span>
+    <span class="n">hourTickColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">hourTickLength</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">16.</span><span class="n">dp</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+</div><div id="020-convert-to-px">    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span>
+        <span class="k">val</span> <span class="py">hourTickLengthPx</span> <span class="p">=</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">hourTickLength</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span> <span class="p">}</span>
+</div>
+        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// this == DrawScope</span>
+<div id="020-draw-circles">            <span class="k">val</span> <span class="py">diameter</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">)</span> <span class="p">*</span> <span class="m">0.8f</span>
+            <span class="k">val</span> <span class="py">radius</span> <span class="p">=</span> <span class="n">diameter</span><span class="p">/</span><span class="m">2</span>
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span>
+                <span class="c1">// center = this.center -- default uses center of DrawScope</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">radius</span><span class="p">,</span>
+                <span class="c1">// center = this.center -- default uses center of DrawScope</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span><span class="n">outlineWidthPx</span><span class="p">),</span>
+            <span class="p">)</span>
+</div>
+<div id="020-draw-hour-ticks">            <span class="n">repeat</span><span class="p">(</span><span class="m">12</span><span class="p">)</span> <span class="p">{</span> <span class="n">hourTick</span> <span class="p">-&gt;</span>
+                <span class="n">rotate</span><span class="p">(</span><span class="n">hourTick</span> <span class="p">*</span> <span class="m">30f</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="k">val</span> <span class="py">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span>
+                    <span class="k">val</span> <span class="py">end</span> <span class="p">=</span> <span class="n">start</span> <span class="p">+</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">hourTickLengthPx</span><span class="p">)</span>
+                    <span class="n">drawLine</span><span class="p">(</span>
+                        <span class="n">color</span> <span class="p">=</span> <span class="n">hourTickColor</span><span class="p">,</span>
+                        <span class="n">start</span> <span class="p">=</span> <span class="n">start</span><span class="p">,</span>
+                        <span class="n">end</span> <span class="p">=</span> <span class="n">end</span><span class="p">,</span>
+                        <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+</div>
+<div id="020-draw-hands">            <span class="k">val</span> <span class="py">minuteRatio</span> <span class="p">=</span> <span class="n">minute</span><span class="p">/</span><span class="m">60f</span>
+            <span class="k">val</span> <span class="py">hourRatio</span> <span class="p">=</span> <span class="p">(</span><span class="n">hour</span> <span class="p">+</span> <span class="n">minuteRatio</span><span class="p">)</span> <span class="p">/</span> <span class="m">12f</span>
+
+            <span class="c1">// draw minute hand first in case it overlaps the smaller hour hand</span>
+            <span class="n">rotate</span><span class="p">(</span><span class="n">minuteRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawLine</span><span class="p">(</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">minuteHandColor</span><span class="p">,</span>
+                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.9f</span><span class="p">),</span>
+                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span>
+                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">rotate</span><span class="p">(</span><span class="n">hourRatio</span> <span class="p">*</span> <span class="m">360</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawLine</span><span class="p">(</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span>
+                    <span class="n">start</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">radius</span><span class="p">*</span><span class="m">0.6f</span><span class="p">),</span>
+                    <span class="n">end</span> <span class="p">=</span> <span class="n">center</span><span class="p">,</span>
+                    <span class="n">strokeWidth</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+</div>
+<div id="020-hour-hand-pin">            <span class="c1">// give the hour hand a pin to look nicer</span>
+            <span class="n">drawCircle</span><span class="p">(</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">hourHandColor</span><span class="p">,</span>
+                <span class="n">radius</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+                <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+            <span class="p">)</span>
+</div>        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/composeclock/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/composeclock/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.composeclock</span>
 

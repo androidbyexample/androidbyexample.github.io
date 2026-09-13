@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5924,56 +5924,56 @@
 <pre><span class="c1">// ...</span>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span></ins>
-<ins>    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
-<ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
-<ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">TextField</span><span class="p">(</span></ins>
-<ins>            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span></ins>
-<ins>            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span></ins>
-<ins>            <span class="n">trailingIcon</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span></ins>
-<ins>                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span></ins>
-<ins>                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
-<ins>            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">MapType</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span></ins>
-<ins>                <span class="n">DropdownMenuItem</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">it</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">},</span></ins>
-<ins>                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">onMapTypeClick</span><span class="p">(</span><span class="n">it</span><span class="p">)</span></ins>
-<ins>                        <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">contentPadding</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">ItemContentPadding</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span>
+    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span>
+        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
+        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
+        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">TextField</span><span class="p">(</span>
+            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span>
+            <span class="p">},</span>
+            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span>
+            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span>
+            <span class="n">trailingIcon</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span>
+                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span>
+                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span>
+                <span class="p">)</span>
+                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">ExposedDropdownMenu</span><span class="p">(</span>
+            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
+            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">MapType</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span>
+                <span class="n">DropdownMenuItem</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">it</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">},</span>
+                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">onMapTypeClick</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+                        <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span>
+                    <span class="p">},</span>
+                    <span class="n">contentPadding</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">ItemContentPadding</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -5998,14 +5998,14 @@ keep it defined locally.</p>
     <span class="c1">// ...</span>
     <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
-<ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
-<ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
+    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span>
+        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
+        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
+        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
         <span class="n">TextField</span><span class="p">(</span>
             <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
             <span class="c1">// ...</span>
@@ -6124,9 +6124,11 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 <p>and this (when "Satellite" map type is selected)</p>
 <p><img alt="Satellite Map Type" src="screenshots/map-type-2.png" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -6227,83 +6229,83 @@ We'll initialize it with the "normal" (streets-only) map type, and pass it to th
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/MapTypeSelector.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/MapTypeSelector.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.DropdownMenuItem</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuAnchorType</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuBox</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuDefaults</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TextField</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span></ins>
-<ins></ins>
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<div id="080-map-type-selector"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span></ins>
-<ins>    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<div id="080-dropdown"><ins>    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span></ins>
-<ins>        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins>    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span></ins>
-<ins>        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
-</div><ins>        <span class="n">TextField</span><span class="p">(</span></ins>
-<ins>            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span></ins>
-<ins>            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span></ins>
-<ins>            <span class="n">trailingIcon</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span></ins>
-<ins>                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span></ins>
-<ins>                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">ExposedDropdownMenu</span><span class="p">(</span></ins>
-<ins>            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">MapType</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span></ins>
-<ins>                <span class="n">DropdownMenuItem</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">it</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">},</span></ins>
-<ins>                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">onMapTypeClick</span><span class="p">(</span><span class="n">it</span><span class="p">)</span></ins>
-<ins>                        <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">contentPadding</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">ItemContentPadding</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.DropdownMenuItem</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuAnchorType</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuBox</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExposedDropdownMenuDefaults</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TextField</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.MapType</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<div id="080-map-type-selector"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MapTypeSelector</span><span class="p">(</span>
+    <span class="n">currentValue</span><span class="p">:</span> <span class="n">MapType</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onMapTypeClick</span><span class="p">:</span> <span class="p">(</span><span class="n">MapType</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+<div id="080-dropdown">    <span class="k">var</span> <span class="py">expanded</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span>
+        <span class="n">mutableStateOf</span><span class="p">(</span><span class="k">false</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">ExposedDropdownMenuBox</span><span class="p">(</span>
+        <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
+        <span class="n">onExpandedChange</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="p">!</span><span class="n">expanded</span> <span class="p">},</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+</div>        <span class="n">TextField</span><span class="p">(</span>
+            <span class="n">value</span> <span class="p">=</span> <span class="n">currentValue</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">label</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">map_type</span><span class="p">))</span>
+            <span class="p">},</span>
+            <span class="n">readOnly</span> <span class="p">=</span> <span class="k">true</span><span class="p">,</span>    <span class="c1">// don&#39;t allow user to type</span>
+            <span class="n">onValueChange</span> <span class="p">=</span> <span class="p">{},</span> <span class="c1">// unused</span>
+            <span class="n">trailingIcon</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">TrailingIcon</span><span class="p">(</span><span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">colors</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">textFieldColors</span><span class="p">(),</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                <span class="p">.</span><span class="n">menuAnchor</span><span class="p">(</span>
+                    <span class="n">type</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuAnchorType</span><span class="p">.</span><span class="n">PrimaryNotEditable</span><span class="p">,</span>
+                    <span class="n">enabled</span> <span class="p">=</span> <span class="k">true</span>
+                <span class="p">)</span>
+                <span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">ExposedDropdownMenu</span><span class="p">(</span>
+            <span class="n">expanded</span> <span class="p">=</span> <span class="n">expanded</span><span class="p">,</span>
+            <span class="n">onDismissRequest</span> <span class="p">=</span> <span class="p">{</span> <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span> <span class="p">},</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">fillMaxWidth</span><span class="p">(),</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">MapType</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span>
+                <span class="n">DropdownMenuItem</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">it</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">},</span>
+                    <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">onMapTypeClick</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+                        <span class="n">expanded</span> <span class="p">=</span> <span class="k">false</span>
+                    <span class="p">},</span>
+                    <span class="n">contentPadding</span> <span class="p">=</span> <span class="n">ExposedDropdownMenuDefaults</span><span class="p">.</span><span class="n">ItemContentPadding</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>google-maps<span class="nt">&lt;/string&gt;</span>

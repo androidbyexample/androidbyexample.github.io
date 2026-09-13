@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5916,10 +5916,10 @@ finger to the end shape. </p>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
 
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">Line</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">start</span><span class="p">:</span> <span class="n">Shape</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">end</span><span class="p">:</span> <span class="n">Shape</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins></pre>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">Line</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">start</span><span class="p">:</span> <span class="n">Shape</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">end</span><span class="p">:</span> <span class="n">Shape</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6161,9 +6161,11 @@ we <em>create a new copies of it</em>. The initial, stale instance, is still ref
 so the line draws its endpoint from that stale instance.</p>
 <p>We'll fix this in the next step.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/graph/Graph.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/graph/Graph.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
 
@@ -6508,7 +6510,7 @@ so the line draws its endpoint from that stale instance.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/graph/GraphViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/graph/GraphViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
 
@@ -6617,19 +6619,19 @@ so the line draws its endpoint from that stale instance.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/graph/Line.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/graph/Line.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span></ins>
-<ins></ins>
-<div id="060-line"><ins><span class="k">data</span> <span class="k">class</span> <span class="nc">Line</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">start</span><span class="p">:</span> <span class="n">Shape</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">end</span><span class="p">:</span> <span class="n">Shape</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
+
+<div id="060-line"><span class="k">data</span> <span class="k">class</span> <span class="nc">Line</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">start</span><span class="p">:</span> <span class="n">Shape</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">end</span><span class="p">:</span> <span class="n">Shape</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+<span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/graph/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/graph/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
 

@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5962,11 +5962,11 @@ as well as (or instead of) <code>Parcelable</code>. </p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
-<ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">Movie</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">):</span> <span class="n">Parcelable</span></ins></pre>
+<span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">Movie</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">):</span> <span class="n">Parcelable</span></pre>
 </div>
 </details>
 
@@ -5980,14 +5980,14 @@ the data, but we'll change that in the database module.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
 
-<ins><span class="k">class</span> <span class="nc">MovieViewModel</span><span class="p">:</span> <span class="n">ViewModel</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">),</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">class</span> <span class="nc">MovieViewModel</span><span class="p">:</span> <span class="n">ViewModel</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -5998,17 +5998,17 @@ the data, but we'll change that in the database module.</p>
 of the specified view model (if it doesn't exist), or fetch an existing one for the
 activity. This allows us to keep data across configuration changes, when the activity is
 destroyed and recreated.</p>
-<pre><code>!!! note
-
-    Property delegates are crazy cool. They're an object that defines a `getValue()` (and
-    `setValue()`, if the property is settable). When you use the `by` keyword, the
-    property that you're defining sends any get/set requests to the delegate object after
-    `by`. In this case, the delegate created by the `viewModels` function checks to see if
-    a view model instance already exists for the activity. If so, it delegates to it. If not,
-    it creates and registers the view model (in case the activity is destroyed/recreated,
-    typically in a configuration change like device rotation between portrait/landscape
-    orientation).
-</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Property delegates are crazy cool. They're an object that defines a <code>getValue()</code> (and
+<code>setValue()</code>, if the property is settable). When you use the <code>by</code> keyword, the
+property that you're defining sends any get/set requests to the delegate object after
+<code>by</code>. In this case, the delegate created by the <code>viewModels</code> function checks to see if
+a view model instance already exists for the activity. If so, it delegates to it. If not,
+it creates and registers the view model (in case the activity is destroyed/recreated,
+typically in a configuration change like device rotation between portrait/landscape
+orientation).</p>
+</div>
 <p>When adding the <code>viewModels</code> function, it'll show in red. Place your cursor on the word
 <code>viewModels</code> and press <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> to see your options. It'll show you an option to import
 the <code>viewModels</code> extension function. Selecting it will add an <code>import</code> at the top of the file
@@ -6027,10 +6027,13 @@ and the error will go away.</p>
 <span class="c1">// ...</span></pre>
 </div>
 </details>
+
+<hr/>
+<hr/>
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/build.gradle.kts</summary>
+<summary>CHANGED: app/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
@@ -6041,17 +6044,13 @@ and the error will go away.</p>
 <span class="n">android</span> <span class="p">{</span>
     <span class="n">namespace</span> <span class="p">=</span> <span class="s">&quot;com.androidbyexample.movies&quot;</span>
     <span class="n">compileSdk</span> <span class="p">{</span>
-<del><span class="c1">//      <span class="n">version</span> <span class="p">=</span> <span class="n">release</span><span class="p">(</span><span class="m">36</span><span class="p">)</span> <span class="p">{</span></span></del>
-<del><span class="c1">//          <span class="n">minorApiLevel</span> <span class="p">=</span> <span class="m">1</span></span></del>
-<del><span class="c1">//      <span class="p">}</span></span></del>
-<ins>        <span class="n">version</span> <span class="p">=</span> <span class="n">release</span><span class="p">(</span><span class="m">37</span><span class="p">)</span></ins>
+        <span class="n">version</span> <span class="p">=</span> <span class="n">release</span><span class="p">(</span><span class="m">37</span><span class="p">)</span>
     <span class="p">}</span>
 
     <span class="n">defaultConfig</span> <span class="p">{</span>
         <span class="n">applicationId</span> <span class="p">=</span> <span class="s">&quot;com.androidbyexample.movies&quot;</span>
         <span class="n">minSdk</span> <span class="p">=</span> <span class="m">24</span>
-<del><span class="c1">//      <span class="n">targetSdk</span> <span class="p">=</span> <span class="m">36</span></span></del>
-<ins>        <span class="n">targetSdk</span> <span class="p">=</span> <span class="m">37</span></ins>
+        <span class="n">targetSdk</span> <span class="p">=</span> <span class="m">37</span>
         <span class="n">versionCode</span> <span class="p">=</span> <span class="m">1</span>
         <span class="n">versionName</span> <span class="p">=</span> <span class="s">&quot;1.0&quot;</span>
 
@@ -6095,7 +6094,7 @@ and the error will go away.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6151,60 +6150,53 @@ and the error will go away.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.lifecycle.ViewModel</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span></ins>
-<ins></ins>
-<div id="020-create-view-model"><ins><span class="k">class</span> <span class="nc">MovieViewModel</span><span class="p">:</span> <span class="n">ViewModel</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">),</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
+
+<span class="k">import</span> <span class="nn">androidx.lifecycle.ViewModel</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
+
+<div id="020-create-view-model"><span class="k">class</span> <span class="nc">MovieViewModel</span><span class="p">:</span> <span class="n">ViewModel</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">),</span>
+        <span class="n">Movie</span><span class="p">(</span><span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/data/Movie.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/data/Movie.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
-<ins></ins>
-<div id="020-create-movie"><ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">Movie</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">android.os.Parcelable</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<div id="020-create-movie"><span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">Movie</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">):</span> <span class="n">Parcelable</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/libs.versions.toml</summary>
+<summary>CHANGED: gradle/libs.versions.toml</summary>
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
-<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.2.1&quot;</span>
-<del><span class="c1">//<span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.10.1&quot;</span></span></del>
-<ins><span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.19.0&quot;</span></ins>
+<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.4.0&quot;</span>
+<span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.19.0&quot;</span>
 <span class="n">junit</span> <span class="o">=</span> <span class="s">&quot;4.13.2&quot;</span>
-<del><span class="c1">//<span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.1.5&quot;</span></span></del>
-<del><span class="c1">//<span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.5.1&quot;</span></span></del>
-<del><span class="c1">//<span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.6.1&quot;</span></span></del>
-<del><span class="c1">//<span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.8.0&quot;</span></span></del>
-<del><span class="c1">//<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.2.10&quot;</span></span></del>
-<del><span class="c1">//<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.02.01&quot;</span></span></del>
-<ins><span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span></ins>
-<ins><span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.7.0&quot;</span></ins>
-<ins><span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.11.0&quot;</span></ins>
-<ins><span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.13.0&quot;</span></ins>
-<ins><span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.0&quot;</span></ins>
-<ins><span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.06.01&quot;</span></ins>
+<span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span>
+<span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.7.0&quot;</span>
+<span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.11.0&quot;</span>
+<span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.13.0&quot;</span>
+<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.10&quot;</span>
+<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.08.00&quot;</span>
 
 <span class="k">[libraries]</span>
 <span class="n">androidx-core-ktx</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.core&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;core-ktx&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;coreKtx&quot;</span> <span class="p">}</span>
@@ -6230,23 +6222,7 @@ and the error will go away.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/wrapper/gradle-wrapper.properties</summary>
-<div class="highlight">
-<pre><del><span class="c1">//#Sat Jul 11 18:04:19 EDT 2026</span></del>
-<ins>#Thu Jul 02 16:00:52 EDT 2026</ins>
-distributionBase=GRADLE_USER_HOME
-distributionPath=wrapper/dists
-<del><span class="c1">//distributionUrl=https\://services.gradle.org/distributions/gradle-9.4.1-bin.zip</span></del>
-<ins>distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.1-bin.zip</ins>
-networkTimeout=10000
-validateDistributionUrl=true
-zipStoreBase=GRADLE_USER_HOME
-zipStorePath=wrapper/dists
-</pre>
-</div>
-</details>
-<details class="example" open>
-<summary>$CHANGED: settings.gradle.kts</summary>
+<summary>CHANGED: settings.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">pluginManagement</span> <span class="p">{</span>
     <span class="n">repositories</span> <span class="p">{</span>

@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -2247,6 +2247,17 @@
     <span class="md-ellipsis">
       
         Naming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ids
       
     </span>
   </a>
@@ -6080,6 +6091,63 @@
     leak the underlying implementation details to the user-interface layer. We'll use the suffix
     "Dto" for these.</li>
 </ul>
+<h2 id="ids">Ids</h2>
+<p>Let's talk for a moment about Ids. These are strings that uniquely identify an entity. Over the
+years I've used this example (with many, many, updates) and presented it live, one issue always
+comes up. A good bit of code is similar, and we cut/paste it to create the screens we use to
+display the movie, actor and rating displays. There are many small places that need tweaks
+when passing data around, and sometimes we miss a spot...</p>
+<p>Because the Ids are strings, we have no type safety to help us out. Fortunately, Kotlin has a
+really cool feature called <em>value classes</em> that we can use to make an imaginary class around
+a single value. We can use these classes to provide unique Id types for each of our entities,
+making it impossible to accidentally pass the wrong Ids.</p>
+<p>A value class in Kotlin looks like</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@JvmInline</span><span class="w"> </span><span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MovieId</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">value</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+</code></pre></div>
+<p>The <code>@JvmInline</code> annotation tells the Kotlin compiler to make the class disappear when compiled
+for the Java Virtual Machine. It inlines all references, using just the value and inlining any
+functions defined on the type. (Java doesn't support inline value types)</p>
+<p>The name of the parameter property can be anything, but a common choice is <code>value</code>, so we when want
+to see it we can type <code>id.value</code> rather than <code>id.id</code>. If you use a <code>value class</code> for a measurement,
+the parameter is often the default units, such as <code>distance.meters</code>. </p>
+<p>We start by defining these Id <code>value classes</code>:</p>
+<details class="success" open>
+<summary><a class="find-button" href="#050-movie-id">show in full file</a>  data/src/main/java/com/androidbyexample/movies/data/MovieEntityId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span></pre>
+</div>
+</details>
+
+<details class="success" open>
+<summary><a class="find-button" href="#050-actor-id">show in full file</a>  data/src/main/java/com/androidbyexample/movies/data/ActorEntityId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span></pre>
+</div>
+</details>
+
+<details class="success" open>
+<summary><a class="find-button" href="#050-rating-id">show in full file</a>  data/src/main/java/com/androidbyexample/movies/data/RatingEntityId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span></pre>
+</div>
+</details>
+
+<p>I've added a default value of a random Universally Unique Identifier (UUID) so our entities
+could be defined locally and still have a unique identifier if uploaded to a central database.</p>
+<p>Using <code>value classes</code> causes a wee bit extra work (as we have to specify <code>MovieEntityId("m1")</code>
+rather than just <code>"m1"</code> for an id and <code>id.value</code> to reference it, rather than just <code>id</code>),
+but the type safety it provides is priceless.</p>
+<p>When we use <code>value classes</code> in our entity definitions, Room automatically treats them as their
+primitive values.</p>
 <h2 id="ratingentity">RatingEntity</h2>
 <p>Represents an MPAA rating (G, PG, PG-13, R, NR)</p>
 <table>
@@ -6114,26 +6182,26 @@ Note that this POKO represents a ONE-TO-MANY relation. </p>
 <summary><a class="find-button" href="#050-rating-entity">show in full file</a>  data/src/main/java/com/androidbyexample/movies/data/RatingEntity.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
-<span class="k">import</span> <span class="nn">java.util.UUID</span>
+<span class="k">import</span> <span class="nn">androidx.room.Relation</span>
 
-<ins><span class="n">@Entity</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// ONE-TO-MANY relationship (Rating -&gt; Movies)</span></ins>
-<ins><span class="c1">// NOTE: THIS IS NOT AN ENTITY!</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMovies</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;ratingId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;</span></ins>
-<ins><span class="p">)</span></ins></pre>
+<span class="n">@Entity</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingEntityId</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// ONE-TO-MANY relationship (Rating -&gt; Movies)</span>
+<span class="c1">// NOTE: THIS IS NOT AN ENTITY!</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMovies</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;ratingId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;</span>
+<span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6173,38 +6241,38 @@ the <code>RoleEntity</code> by treating it as a ONE-TO-MANY relation <strong>and
 <pre><span class="c1">// ...</span>
 
 
-<ins><span class="n">@Entity</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// POKO that groups an Actor with the movies they appear in, and the</span></ins>
-<ins><span class="c1">//   role played in each movie. This is a ONE-TO-MANY relation from the</span></ins>
-<ins><span class="c1">//   ActorEntity to the RoleEntity, where we resolve the RoleEntity&#39;s movieId</span></ins>
-<ins><span class="c1">//   to fetch the actual movie (a MANY-TO-ONE relation). The end result is turning</span></ins>
-<ins><span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span></ins>
-<ins><span class="c1">//   is the RoleEntity.</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmography</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rolesWithMovies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovie</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovie</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins></pre>
+<span class="n">@Entity</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorEntityId</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// POKO that groups an Actor with the movies they appear in, and the</span>
+<span class="c1">//   role played in each movie. This is a ONE-TO-MANY relation from the</span>
+<span class="c1">//   ActorEntity to the RoleEntity, where we resolve the RoleEntity&#39;s movieId</span>
+<span class="c1">//   to fetch the actual movie (a MANY-TO-ONE relation). The end result is turning</span>
+<span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span>
+<span class="c1">//   is the RoleEntity.</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmography</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">rolesWithMovies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovie</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovie</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span>
+<span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6249,55 +6317,55 @@ Note that these POKOs represent a MANY-TO-MANY relation, gathering the associati
 <summary><a class="find-button" href="#050-movie-entity">show in full file</a>  data/src/main/java/com/androidbyexample/movies/data/MovieEntity.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
-<span class="k">import</span> <span class="nn">java.util.UUID</span>
+<span class="k">import</span> <span class="nn">androidx.room.Relation</span>
 
-<ins><span class="n">@Entity</span><span class="p">(</span></ins>
-<ins>    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="n">value</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">])</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">]</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// POKO that groups a Movie with the actors that appear in it, and the</span></ins>
-<ins><span class="c1">//   role played in the movie. This is a ONE-TO-MANY relation from the</span></ins>
-<ins><span class="c1">//   MovieEntity to the RoleEntity, where we resolve the RoleEntity&#39;s actorId</span></ins>
-<ins><span class="c1">//   to fetch the actual actor (a MANY-TO-ONE relation). The end result is turning</span></ins>
-<ins><span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span></ins>
-<ins><span class="c1">//   is the RoleEntity.</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCast</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rolesWithActors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActor</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActor</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins></pre>
+<span class="n">@Entity</span><span class="p">(</span>
+    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">Index</span><span class="p">(</span><span class="n">value</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">])</span>
+    <span class="p">],</span>
+    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieEntityId</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// POKO that groups a Movie with the actors that appear in it, and the</span>
+<span class="c1">//   role played in the movie. This is a ONE-TO-MANY relation from the</span>
+<span class="c1">//   MovieEntity to the RoleEntity, where we resolve the RoleEntity&#39;s actorId</span>
+<span class="c1">//   to fetch the actual actor (a MANY-TO-ONE relation). The end result is turning</span>
+<span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span>
+<span class="c1">//   is the RoleEntity.</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCast</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">rolesWithActors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActor</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActor</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span>
+<span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6345,35 +6413,35 @@ two MANY-TO-ONE relations. See <code>MovieEntity</code> and <code>ActorEntity</c
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.room.Index</span>
 
-<ins><span class="n">@Entity</span><span class="p">(</span></ins>
-<ins>    <span class="n">primaryKeys</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">,</span> <span class="s">&quot;movieId&quot;</span><span class="p">],</span></ins>
-<ins>    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;movieId&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;actorId&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;movieId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">),</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">]</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleEntity</span><span class="p">(</span></ins>
-<ins>    <span class="k">var</span> <span class="py">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">actorId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins></pre>
+<span class="n">@Entity</span><span class="p">(</span>
+    <span class="n">primaryKeys</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">,</span> <span class="s">&quot;movieId&quot;</span><span class="p">],</span>
+    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;movieId&quot;</span><span class="p">),</span>
+        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;actorId&quot;</span><span class="p">)</span>
+    <span class="p">],</span>
+    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;movieId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleEntity</span><span class="p">(</span>
+    <span class="k">var</span> <span class="py">movieId</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">actorId</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6389,79 +6457,79 @@ will re-execute and emit the new data to the previously-returned <code>Flow</cod
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
 
-<ins><span class="n">@Dao</span></ins>
-<ins><span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDao</span> <span class="p">{</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getRatingsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getMoviesFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getActorsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMovies</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmography</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCast</span></ins>
-<ins></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">ratings</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">movies</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">actors</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearMovies</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearActors</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRatings</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RoleEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRoles</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="k">open</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>        <span class="n">clearMovies</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearActors</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearRoles</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearRatings</span><span class="p">()</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r0&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r1&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r2&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r3&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r4&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Dao</span>
+<span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDao</span> <span class="p">{</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getRatingsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingEntity</span><span class="p">&gt;&gt;</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getMoviesFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;&gt;</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getActorsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorEntity</span><span class="p">&gt;&gt;</span>
+
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingEntityId</span><span class="p">):</span> <span class="n">RatingWithMovies</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">):</span> <span class="n">ActorWithFilmography</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">):</span> <span class="n">MovieWithCast</span>
+
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">ratings</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">movies</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">actors</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearMovies</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearActors</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRatings</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RoleEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRoles</span><span class="p">()</span>
+    <span class="n">@Transaction</span>
+    <span class="k">open</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">clearMovies</span><span class="p">()</span>
+        <span class="n">clearActors</span><span class="p">()</span>
+        <span class="n">clearRoles</span><span class="p">()</span>
+        <span class="n">clearRatings</span><span class="p">()</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r0&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r1&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r2&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r3&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r4&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6478,15 +6546,15 @@ we allow data updates from the UI.</p>
     <span class="c1">// ...</span>
     <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getActorsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorEntity</span><span class="p">&gt;&gt;</span>
 
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMovies</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmography</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCast</span></ins>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingEntityId</span><span class="p">):</span> <span class="n">RatingWithMovies</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">):</span> <span class="n">ActorWithFilmography</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">):</span> <span class="n">MovieWithCast</span>
 
     <span class="n">@Insert</span>
     <span class="c1">// ...</span>
@@ -6513,19 +6581,19 @@ initial data.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.room.RoomDatabase</span>
 
-<ins><span class="n">@Database</span><span class="p">(</span></ins>
-<ins>    <span class="n">version</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span></ins>
-<ins>    <span class="n">entities</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">exportSchema</span> <span class="p">=</span> <span class="k">false</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDatabase</span><span class="p">:</span> <span class="n">RoomDatabase</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Database</span><span class="p">(</span>
+    <span class="n">version</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span>
+    <span class="n">entities</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">exportSchema</span> <span class="p">=</span> <span class="k">false</span>
+<span class="p">)</span>
+<span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDatabase</span><span class="p">:</span> <span class="n">RoomDatabase</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">abstract</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6538,20 +6606,20 @@ initial data.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.room.Room</span>
 
-<ins><span class="k">fun</span> <span class="nf">createDao</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="p">=</span></ins>
-<ins>    <span class="n">Room</span><span class="p">.</span><span class="n">databaseBuilder</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">,</span></ins>
-<ins>        <span class="n">MovieDatabase</span><span class="o">::</span><span class="k">class</span><span class="p">.</span><span class="n">java</span><span class="p">,</span></ins>
-<ins>        <span class="s">&quot;MOVIES&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="c1">// uncomment the following to see the SQL queries that are run</span></ins>
-<ins><span class="c1">//        .setQueryCallback(</span></ins>
-<ins><span class="c1">//            { sqlQuery, bindArgs -&gt;</span></ins>
-<ins><span class="c1">//                Log.d(&quot;!!!SQL&quot;, &quot;SQL Query: $sqlQuery SQL Args: $bindArgs&quot;)</span></ins>
-<ins><span class="c1">//            }, Executors.newSingleThreadExecutor()</span></ins>
-<ins><span class="c1">//        )</span></ins>
-<ins>        <span class="p">.</span><span class="n">build</span><span class="p">()</span></ins>
-<ins>        <span class="p">.</span><span class="n">dao</span></ins></pre>
+<span class="k">fun</span> <span class="nf">createDao</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="p">=</span>
+    <span class="n">Room</span><span class="p">.</span><span class="n">databaseBuilder</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">,</span>
+        <span class="n">MovieDatabase</span><span class="o">::</span><span class="k">class</span><span class="p">.</span><span class="n">java</span><span class="p">,</span>
+        <span class="s">&quot;MOVIES&quot;</span>
+    <span class="p">)</span>
+<span class="c1">// uncomment the following to see the SQL queries that are run</span>
+<span class="c1">//        .setQueryCallback(</span>
+<span class="c1">//            { sqlQuery, bindArgs -&gt;</span>
+<span class="c1">//                Log.d(&quot;!!!SQL&quot;, &quot;SQL Query: $sqlQuery SQL Args: $bindArgs&quot;)</span>
+<span class="c1">//            }, Executors.newSingleThreadExecutor()</span>
+<span class="c1">//        )</span>
+        <span class="p">.</span><span class="n">build</span><span class="p">()</span>
+        <span class="p">.</span><span class="n">dao</span></pre>
 </div>
 </details>
 
@@ -6560,323 +6628,355 @@ module depend on Room just to create the database instance.</p>
 <p>Note that if you want to see the SQL queries that are being run, you can uncomment
 the <code>setQueryCallback</code> call and look at the <strong>Logcat</strong> view at the bottom of Android Studio.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/ActorEntity.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/ActorEntity.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Embedded</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Entity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Relation</span></ins>
-<ins><span class="k">import</span> <span class="nn">java.util.UUID</span></ins>
-<ins></ins>
-<div id="050-actor-entity"><ins></ins>
-<ins><span class="n">@Entity</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// POKO that groups an Actor with the movies they appear in, and the</span></ins>
-<ins><span class="c1">//   role played in each movie. This is a ONE-TO-MANY relation from the</span></ins>
-<ins><span class="c1">//   ActorEntity to the RoleEntity, where we resolve the RoleEntity&#39;s movieId</span></ins>
-<ins><span class="c1">//   to fetch the actual movie (a MANY-TO-ONE relation). The end result is turning</span></ins>
-<ins><span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span></ins>
-<ins><span class="c1">//   is the RoleEntity.</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmography</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rolesWithMovies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovie</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovie</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Embedded</span>
+<span class="k">import</span> <span class="nn">androidx.room.Entity</span>
+<span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span>
+<span class="k">import</span> <span class="nn">androidx.room.Relation</span>
+
+<div id="050-actor-entity">
+<span class="n">@Entity</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorEntityId</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// POKO that groups an Actor with the movies they appear in, and the</span>
+<span class="c1">//   role played in each movie. This is a ONE-TO-MANY relation from the</span>
+<span class="c1">//   ActorEntity to the RoleEntity, where we resolve the RoleEntity&#39;s movieId</span>
+<span class="c1">//   to fetch the actual movie (a MANY-TO-ONE relation). The end result is turning</span>
+<span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span>
+<span class="c1">//   is the RoleEntity.</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmography</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">rolesWithMovies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovie</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovie</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span>
+<span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/DatabaseBuilder.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/ActorEntityId.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.content.Context</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Room</span></ins>
-<ins></ins>
-<div id="050-database-builder"><ins><span class="k">fun</span> <span class="nf">createDao</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="p">=</span></ins>
-<ins>    <span class="n">Room</span><span class="p">.</span><span class="n">databaseBuilder</span><span class="p">(</span></ins>
-<ins>        <span class="n">context</span><span class="p">,</span></ins>
-<ins>        <span class="n">MovieDatabase</span><span class="o">::</span><span class="k">class</span><span class="p">.</span><span class="n">java</span><span class="p">,</span></ins>
-<ins>        <span class="s">&quot;MOVIES&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="c1">// uncomment the following to see the SQL queries that are run</span></ins>
-<ins><span class="c1">//        .setQueryCallback(</span></ins>
-<ins><span class="c1">//            { sqlQuery, bindArgs -&gt;</span></ins>
-<ins><span class="c1">//                Log.d(&quot;!!!SQL&quot;, &quot;SQL Query: $sqlQuery SQL Args: $bindArgs&quot;)</span></ins>
-<ins><span class="c1">//            }, Executors.newSingleThreadExecutor()</span></ins>
-<ins><span class="c1">//        )</span></ins>
-<ins>        <span class="p">.</span><span class="n">build</span><span class="p">()</span></ins>
-<ins>        <span class="p">.</span><span class="n">dao</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<div id="050-actor-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieDao.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/DatabaseBuilder.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Dao</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Insert</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Query</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Transaction</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span></ins>
-<ins></ins>
-<div id="050-movie-dao"><ins><span class="n">@Dao</span></ins>
-<ins><span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDao</span> <span class="p">{</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getRatingsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getMoviesFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getActorsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorEntity</span><span class="p">&gt;&gt;</span></ins>
-<ins></ins>
-<div id="050-one-shot"><ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMovies</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmography</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCast</span></ins>
-</div><ins></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">ratings</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">movies</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">actors</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Insert</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearMovies</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearActors</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRatings</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RoleEntity&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRoles</span><span class="p">()</span></ins>
-<ins>    <span class="n">@Transaction</span></ins>
-<ins>    <span class="k">open</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>        <span class="n">clearMovies</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearActors</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearRoles</span><span class="p">()</span></ins>
-<ins>        <span class="n">clearRatings</span><span class="p">()</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r0&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r1&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r2&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r3&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r4&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span></ins>
-<ins>            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>        <span class="n">insert</span><span class="p">(</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span></ins>
-<ins>            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">android.content.Context</span>
+<span class="k">import</span> <span class="nn">androidx.room.Room</span>
+
+<div id="050-database-builder"><span class="k">fun</span> <span class="nf">createDao</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="p">=</span>
+    <span class="n">Room</span><span class="p">.</span><span class="n">databaseBuilder</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">,</span>
+        <span class="n">MovieDatabase</span><span class="o">::</span><span class="k">class</span><span class="p">.</span><span class="n">java</span><span class="p">,</span>
+        <span class="s">&quot;MOVIES&quot;</span>
+    <span class="p">)</span>
+<span class="c1">// uncomment the following to see the SQL queries that are run</span>
+<span class="c1">//        .setQueryCallback(</span>
+<span class="c1">//            { sqlQuery, bindArgs -&gt;</span>
+<span class="c1">//                Log.d(&quot;!!!SQL&quot;, &quot;SQL Query: $sqlQuery SQL Args: $bindArgs&quot;)</span>
+<span class="c1">//            }, Executors.newSingleThreadExecutor()</span>
+<span class="c1">//        )</span>
+        <span class="p">.</span><span class="n">build</span><span class="p">()</span>
+        <span class="p">.</span><span class="n">dao</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieDatabase.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieDao.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Database</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.RoomDatabase</span></ins>
-<ins></ins>
-<div id="050-movie-database"><ins><span class="n">@Database</span><span class="p">(</span></ins>
-<ins>    <span class="n">version</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span></ins>
-<ins>    <span class="n">entities</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">exportSchema</span> <span class="p">=</span> <span class="k">false</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDatabase</span><span class="p">:</span> <span class="n">RoomDatabase</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>    <span class="k">abstract</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Dao</span>
+<span class="k">import</span> <span class="nn">androidx.room.Insert</span>
+<span class="k">import</span> <span class="nn">androidx.room.Query</span>
+<span class="k">import</span> <span class="nn">androidx.room.Transaction</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
+
+<div id="050-movie-dao"><span class="n">@Dao</span>
+<span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDao</span> <span class="p">{</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getRatingsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingEntity</span><span class="p">&gt;&gt;</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getMoviesFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;&gt;</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="k">fun</span> <span class="nf">getActorsFlow</span><span class="p">():</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorEntity</span><span class="p">&gt;&gt;</span>
+
+<div id="050-one-shot">    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingEntityId</span><span class="p">):</span> <span class="n">RatingWithMovies</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">):</span> <span class="n">ActorWithFilmography</span>
+    <span class="n">@Transaction</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">):</span> <span class="n">MovieWithCast</span>
+</div>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">ratings</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">movies</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">actors</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">)</span>
+    <span class="n">@Insert</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearMovies</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearActors</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRatings</span><span class="p">()</span>
+    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RoleEntity&quot;</span><span class="p">)</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearRoles</span><span class="p">()</span>
+    <span class="n">@Transaction</span>
+    <span class="k">open</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">clearMovies</span><span class="p">()</span>
+        <span class="n">clearActors</span><span class="p">()</span>
+        <span class="n">clearRoles</span><span class="p">()</span>
+        <span class="n">clearRatings</span><span class="p">()</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r0&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r1&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r2&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r3&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r4&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">insert</span><span class="p">(</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieEntity.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieDatabase.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Embedded</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Entity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.ForeignKey</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Index</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Relation</span></ins>
-<ins><span class="k">import</span> <span class="nn">java.util.UUID</span></ins>
-<ins></ins>
-<div id="050-movie-entity"><ins><span class="n">@Entity</span><span class="p">(</span></ins>
-<ins>    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="n">value</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">])</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">]</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// POKO that groups a Movie with the actors that appear in it, and the</span></ins>
-<ins><span class="c1">//   role played in the movie. This is a ONE-TO-MANY relation from the</span></ins>
-<ins><span class="c1">//   MovieEntity to the RoleEntity, where we resolve the RoleEntity&#39;s actorId</span></ins>
-<ins><span class="c1">//   to fetch the actual actor (a MANY-TO-ONE relation). The end result is turning</span></ins>
-<ins><span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span></ins>
-<ins><span class="c1">//   is the RoleEntity.</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCast</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rolesWithActors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActor</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActor</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Database</span>
+<span class="k">import</span> <span class="nn">androidx.room.RoomDatabase</span>
+
+<div id="050-movie-database"><span class="n">@Database</span><span class="p">(</span>
+    <span class="n">version</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span>
+    <span class="n">entities</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">exportSchema</span> <span class="p">=</span> <span class="k">false</span>
+<span class="p">)</span>
+<span class="k">abstract</span> <span class="k">class</span> <span class="nc">MovieDatabase</span><span class="p">:</span> <span class="n">RoomDatabase</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">abstract</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/RatingEntity.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieEntity.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Embedded</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Entity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Relation</span></ins>
-<ins><span class="k">import</span> <span class="nn">java.util.UUID</span></ins>
-<ins></ins>
-<div id="050-rating-entity"><ins><span class="n">@Entity</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEntity</span><span class="p">(</span></ins>
-<ins>    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="c1">// ONE-TO-MANY relationship (Rating -&gt; Movies)</span></ins>
-<ins><span class="c1">// NOTE: THIS IS NOT AN ENTITY!</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMovies</span><span class="p">(</span></ins>
-<ins>    <span class="n">@Embedded</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">,</span></ins>
-<ins>    <span class="n">@Relation</span><span class="p">(</span></ins>
-<ins>        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;ratingId&quot;</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;</span></ins>
-<ins><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Embedded</span>
+<span class="k">import</span> <span class="nn">androidx.room.Entity</span>
+<span class="k">import</span> <span class="nn">androidx.room.ForeignKey</span>
+<span class="k">import</span> <span class="nn">androidx.room.Index</span>
+<span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span>
+<span class="k">import</span> <span class="nn">androidx.room.Relation</span>
+
+<div id="050-movie-entity"><span class="n">@Entity</span><span class="p">(</span>
+    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">Index</span><span class="p">(</span><span class="n">value</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">])</span>
+    <span class="p">],</span>
+    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">RatingEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;ratingId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieEntityId</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// POKO that groups a Movie with the actors that appear in it, and the</span>
+<span class="c1">//   role played in the movie. This is a ONE-TO-MANY relation from the</span>
+<span class="c1">//   MovieEntity to the RoleEntity, where we resolve the RoleEntity&#39;s actorId</span>
+<span class="c1">//   to fetch the actual actor (a MANY-TO-ONE relation). The end result is turning</span>
+<span class="c1">//   a MANY-TO-MANY relation into two ONE-TO-MANY relationships, where the MANY part</span>
+<span class="c1">//   is the RoleEntity.</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCast</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">entity</span> <span class="p">=</span> <span class="n">RoleEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;movieId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">rolesWithActors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActor</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActor</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">role</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;actorId&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorEntity</span><span class="p">,</span>
+<span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: data/src/main/java/com/androidbyexample/movies/data/RoleEntity.kt</summary>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/MovieEntityId.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Entity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.ForeignKey</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.room.Index</span></ins>
-<ins></ins>
-<div id="050-role-entity"><ins><span class="n">@Entity</span><span class="p">(</span></ins>
-<ins>    <span class="n">primaryKeys</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">,</span> <span class="s">&quot;movieId&quot;</span><span class="p">],</span></ins>
-<ins>    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;movieId&quot;</span><span class="p">),</span></ins>
-<ins>        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;actorId&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="p">],</span></ins>
-<ins>    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;movieId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">),</span></ins>
-<ins>        <span class="n">ForeignKey</span><span class="p">(</span></ins>
-<ins>            <span class="n">entity</span> <span class="p">=</span> <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span></ins>
-<ins>            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">],</span></ins>
-<ins>            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">]</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleEntity</span><span class="p">(</span></ins>
-<ins>    <span class="k">var</span> <span class="py">movieId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">actorId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">var</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<div id="050-movie-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/RatingEntity.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Embedded</span>
+<span class="k">import</span> <span class="nn">androidx.room.Entity</span>
+<span class="k">import</span> <span class="nn">androidx.room.PrimaryKey</span>
+<span class="k">import</span> <span class="nn">androidx.room.Relation</span>
+
+<div id="050-rating-entity"><span class="n">@Entity</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingEntity</span><span class="p">(</span>
+    <span class="n">@PrimaryKey</span> <span class="k">var</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingEntityId</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(),</span>
+    <span class="k">var</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">// ONE-TO-MANY relationship (Rating -&gt; Movies)</span>
+<span class="c1">// NOTE: THIS IS NOT AN ENTITY!</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMovies</span><span class="p">(</span>
+    <span class="n">@Embedded</span>
+    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">,</span>
+    <span class="n">@Relation</span><span class="p">(</span>
+        <span class="n">parentColumn</span> <span class="p">=</span> <span class="s">&quot;id&quot;</span><span class="p">,</span>
+        <span class="n">entityColumn</span> <span class="p">=</span> <span class="s">&quot;ratingId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieEntity</span><span class="p">&gt;</span>
+<span class="p">)</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/RatingEntityId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">java.util.UUID</span>
+
+<div id="050-rating-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingEntityId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span> <span class="p">=</span> <span class="n">UUID</span><span class="p">.</span><span class="n">randomUUID</span><span class="p">().</span><span class="n">toString</span><span class="p">())</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: data/src/main/java/com/androidbyexample/movies/data/RoleEntity.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
+
+<span class="k">import</span> <span class="nn">androidx.room.Entity</span>
+<span class="k">import</span> <span class="nn">androidx.room.ForeignKey</span>
+<span class="k">import</span> <span class="nn">androidx.room.Index</span>
+
+<div id="050-role-entity"><span class="n">@Entity</span><span class="p">(</span>
+    <span class="n">primaryKeys</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">,</span> <span class="s">&quot;movieId&quot;</span><span class="p">],</span>
+    <span class="n">indices</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;movieId&quot;</span><span class="p">),</span>
+        <span class="n">Index</span><span class="p">(</span><span class="s">&quot;actorId&quot;</span><span class="p">)</span>
+    <span class="p">],</span>
+    <span class="n">foreignKeys</span> <span class="p">=</span> <span class="p">[</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">MovieEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;movieId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">ForeignKey</span><span class="p">(</span>
+            <span class="n">entity</span> <span class="p">=</span> <span class="n">ActorEntity</span><span class="o">::</span><span class="k">class</span><span class="p">,</span>
+            <span class="n">parentColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;id&quot;</span><span class="p">],</span>
+            <span class="n">childColumns</span> <span class="p">=</span> <span class="p">[</span><span class="s">&quot;actorId&quot;</span><span class="p">],</span>
+            <span class="n">onUpdate</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+            <span class="n">onDelete</span> <span class="p">=</span> <span class="n">ForeignKey</span><span class="p">.</span><span class="n">CASCADE</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleEntity</span><span class="p">(</span>
+    <span class="k">var</span> <span class="py">movieId</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">actorId</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">var</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
 </div></pre>
 </div>
 </details>

@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5915,14 +5915,14 @@ on the canvas.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Graph</span><span class="p">(</span></ins>
-<ins>    <span class="n">shapeSizeDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">48.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">shapeOutlineWidthDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">3.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">shapeOutlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">triangleColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Red</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Graph</span><span class="p">(</span>
+    <span class="n">shapeSizeDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">48.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">shapeOutlineWidthDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">3.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">shapeOutlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">triangleColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Red</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
     <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">val</span> <span class="py">shapeSizePx</span> <span class="p">=</span> <span class="n">shapeSizeDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
         <span class="c1">// ...</span>
@@ -5976,9 +5976,9 @@ Your <code>Canvas</code> will need to appear inside the <code>with</code>'s lamb
     <span class="c1">// ...</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<ins>    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">val</span> <span class="py">shapeSizePx</span> <span class="p">=</span> <span class="n">shapeSizeDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
-<ins>        <span class="k">val</span> <span class="py">shapeOutlineWidthPx</span> <span class="p">=</span> <span class="n">shapeOutlineWidthDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
+    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">shapeSizePx</span> <span class="p">=</span> <span class="n">shapeSizeDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
+        <span class="k">val</span> <span class="py">shapeOutlineWidthPx</span> <span class="p">=</span> <span class="n">shapeOutlineWidthDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
 
 
         <span class="c1">// ...</span>
@@ -6005,12 +6005,12 @@ a <code>Path</code> that represents the triangle.</p>
         <span class="c1">// ...</span>
 
 
-<ins>        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span></ins>
-<ins>            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">close</span><span class="p">()</span></ins>
-<ins>        <span class="p">}</span></ins>
+        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">close</span><span class="p">()</span>
+        <span class="p">}</span>
 
         <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span>
             <span class="c1">// ...</span>
@@ -6054,12 +6054,12 @@ of the bounding box containing the triangle)</p>
         <span class="c1">// ...</span>
 
 
-<ins>        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span></ins>
-<ins>            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">close</span><span class="p">()</span></ins>
-<ins>        <span class="p">}</span></ins>
+        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">close</span><span class="p">()</span>
+        <span class="p">}</span>
 
         <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span>
             <span class="c1">// ...</span>
@@ -6093,26 +6093,26 @@ Here we extend <code>DrawScope</code> to have access to those functions.</p>
         <span class="c1">// ...</span>
         <span class="p">}</span>
 
-<ins>        <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Stroke</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins></ins>
-<ins>        <span class="k">fun</span> <span class="nc">DrawScope</span><span class="p">.</span><span class="nf">drawTriangle</span><span class="p">(</span></ins>
-<ins>            <span class="n">offset</span><span class="p">:</span> <span class="n">Offset</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">translate</span><span class="p">(</span><span class="n">offset</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">offset</span><span class="p">.</span><span class="n">y</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawPath</span><span class="p">(</span></ins>
-<ins>                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">triangleColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>                <span class="n">drawPath</span><span class="p">(</span></ins>
-<ins>                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">shapeOutlineColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">style</span> <span class="p">=</span> <span class="n">shapeOutlineStroke</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
+        <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">Stroke</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span>
+        <span class="p">}</span>
+
+        <span class="k">fun</span> <span class="nc">DrawScope</span><span class="p">.</span><span class="nf">drawTriangle</span><span class="p">(</span>
+            <span class="n">offset</span><span class="p">:</span> <span class="n">Offset</span><span class="p">,</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">translate</span><span class="p">(</span><span class="n">offset</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">offset</span><span class="p">.</span><span class="n">y</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawPath</span><span class="p">(</span>
+                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">triangleColor</span><span class="p">,</span>
+                    <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">drawPath</span><span class="p">(</span>
+                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">shapeOutlineColor</span><span class="p">,</span>
+                    <span class="n">style</span> <span class="p">=</span> <span class="n">shapeOutlineStroke</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
 
         <span class="k">val</span> <span class="py">halfShapeOffset</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">)</span>
         <span class="c1">// ...</span>
@@ -6175,22 +6175,22 @@ we can add half the shape size to the offset. </p>
         <span class="c1">// ...</span>
         <span class="p">}</span>
 
-<ins>        <span class="k">val</span> <span class="py">halfShapeOffset</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">offset</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">halfShapeOffset</span></ins>
-<ins>            <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">),</span></ins>
-<ins>                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span></ins>
-<ins>                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">drawTriangle</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
+        <span class="k">val</span> <span class="py">halfShapeOffset</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">)</span>
+
+        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">offset</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">halfShapeOffset</span>
+            <span class="n">drawLine</span><span class="p">(</span>
+                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">),</span>
+                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">drawLine</span><span class="p">(</span>
+                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span>
+                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">drawTriangle</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+        <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
 <span class="c1">// ...</span></pre>
@@ -6200,92 +6200,94 @@ we can add half the shape size to the offset. </p>
 <p><img alt="Triangle is properly centered" src="screenshots/good-triangle-position.png" width="400" /></p>
 <p>Next, we'll add the square and circle shapes.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/graph/Graph.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/graph/Graph.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Path</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.DrawScope</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.translate</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span></ins>
-<ins></ins>
-<div id="020-initial-parameters"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Graph</span><span class="p">(</span></ins>
-<ins>    <span class="n">shapeSizeDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">48.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">shapeOutlineWidthDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">3.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">shapeOutlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span></ins>
-<ins>    <span class="n">triangleColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Red</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-</div><div id="020-convert-dp-to-px"><ins>    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">val</span> <span class="py">shapeSizePx</span> <span class="p">=</span> <span class="n">shapeSizeDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
-<ins>        <span class="k">val</span> <span class="py">shapeOutlineWidthPx</span> <span class="p">=</span> <span class="n">shapeOutlineWidthDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
-</div><ins></ins>
-<ins></ins>
-<div id="020-triangle-path"><ins>        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span></ins>
-<ins>            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span></ins>
-<ins>            <span class="n">close</span><span class="p">()</span></ins>
-<ins>        <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="020-draw-triangle-function"><ins>        <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Stroke</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins></ins>
-<ins>        <span class="k">fun</span> <span class="nc">DrawScope</span><span class="p">.</span><span class="nf">drawTriangle</span><span class="p">(</span></ins>
-<ins>            <span class="n">offset</span><span class="p">:</span> <span class="n">Offset</span><span class="p">,</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">translate</span><span class="p">(</span><span class="n">offset</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">offset</span><span class="p">.</span><span class="n">y</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">drawPath</span><span class="p">(</span></ins>
-<ins>                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">triangleColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>                <span class="n">drawPath</span><span class="p">(</span></ins>
-<ins>                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span></ins>
-<ins>                    <span class="n">color</span> <span class="p">=</span> <span class="n">shapeOutlineColor</span><span class="p">,</span></ins>
-<ins>                    <span class="n">style</span> <span class="p">=</span> <span class="n">shapeOutlineStroke</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-</div><ins></ins>
-<div id="020-canvas"><ins>        <span class="k">val</span> <span class="py">halfShapeOffset</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">offset</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">halfShapeOffset</span></ins>
-<ins>            <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">),</span></ins>
-<ins>                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">drawLine</span><span class="p">(</span></ins>
-<ins>                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span></ins>
-<ins>                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span></ins>
-<ins>                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">drawTriangle</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-</div><ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
-<ins></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Path</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.DrawScope</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.translate</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
+
+<div id="020-initial-parameters"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Graph</span><span class="p">(</span>
+    <span class="n">shapeSizeDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">48.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">shapeOutlineWidthDp</span><span class="p">:</span> <span class="n">Dp</span> <span class="p">=</span> <span class="m">3.</span><span class="n">dp</span><span class="p">,</span>
+    <span class="n">shapeOutlineColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Black</span><span class="p">,</span>
+    <span class="n">triangleColor</span><span class="p">:</span> <span class="n">Color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">Red</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+</div><div id="020-convert-dp-to-px">    <span class="n">with</span><span class="p">(</span><span class="n">LocalDensity</span><span class="p">.</span><span class="n">current</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">val</span> <span class="py">shapeSizePx</span> <span class="p">=</span> <span class="n">shapeSizeDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
+        <span class="k">val</span> <span class="py">shapeOutlineWidthPx</span> <span class="p">=</span> <span class="n">shapeOutlineWidthDp</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
+</div>
+
+<div id="020-triangle-path">        <span class="k">val</span> <span class="py">trianglePath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+            <span class="n">moveTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">)</span>
+            <span class="n">close</span><span class="p">()</span>
+        <span class="p">}</span>
+</div>
+<div id="020-draw-triangle-function">        <span class="k">val</span> <span class="py">shapeOutlineStroke</span> <span class="p">=</span> <span class="n">remember</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">Stroke</span><span class="p">(</span><span class="n">shapeOutlineWidthPx</span><span class="p">)</span>
+        <span class="p">}</span>
+
+        <span class="k">fun</span> <span class="nc">DrawScope</span><span class="p">.</span><span class="nf">drawTriangle</span><span class="p">(</span>
+            <span class="n">offset</span><span class="p">:</span> <span class="n">Offset</span><span class="p">,</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">translate</span><span class="p">(</span><span class="n">offset</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">offset</span><span class="p">.</span><span class="n">y</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">drawPath</span><span class="p">(</span>
+                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">triangleColor</span><span class="p">,</span>
+                    <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">drawPath</span><span class="p">(</span>
+                    <span class="n">path</span> <span class="p">=</span> <span class="n">trianglePath</span><span class="p">,</span>
+                    <span class="n">color</span> <span class="p">=</span> <span class="n">shapeOutlineColor</span><span class="p">,</span>
+                    <span class="n">style</span> <span class="p">=</span> <span class="n">shapeOutlineStroke</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+</div>
+<div id="020-canvas">        <span class="k">val</span> <span class="py">halfShapeOffset</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">shapeSizePx</span><span class="p">/</span><span class="m">2</span><span class="p">)</span>
+
+        <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">offset</span> <span class="p">=</span> <span class="n">center</span> <span class="p">-</span> <span class="n">halfShapeOffset</span>
+            <span class="n">drawLine</span><span class="p">(</span>
+                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="m">0f</span><span class="p">),</span>
+                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">/</span><span class="m">2</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">drawLine</span><span class="p">(</span>
+                <span class="n">start</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span>
+                <span class="n">end</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">/</span><span class="m">2</span><span class="p">),</span>
+                <span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">DarkGray</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">drawTriangle</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+        <span class="p">}</span>
+</div>    <span class="p">}</span>
+<span class="p">}</span>
+
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/graph/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/graph/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.graph</span>
 

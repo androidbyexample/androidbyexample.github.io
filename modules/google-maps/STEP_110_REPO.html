@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5930,54 +5930,54 @@
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">CarTopBar</span><span class="p">(</span></ins>
-<ins>    <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span></ins>
-<ins>    <span class="n">carLatLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">?,</span></ins>
-<ins>    <span class="n">onSetCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onGoToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onClearCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onWalkToCar</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">app_name</span><span class="p">))</span> <span class="p">},</span></ins>
-<ins>        <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">CarTopBar</span><span class="p">(</span>
+    <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span>
+    <span class="n">carLatLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">?,</span>
+    <span class="n">onSetCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onGoToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onClearCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onWalkToCar</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">TopAppBar</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">app_name</span><span class="p">))</span> <span class="p">},</span>
+        <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6140,76 +6140,78 @@ We move its collection to where we set up the top bar and pass it to <code>showM
 <p>If we pan away from the current location and tap the location button on the Top Bar, Google Maps
 will animate back to the current location over one second.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/CarTopBar.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/CarTopBar.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.location.Location</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Icon</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.IconButton</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.painterResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span></ins>
-<ins></ins>
-<div id="110-top-bar"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">CarTopBar</span><span class="p">(</span></ins>
-<ins>    <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span></ins>
-<ins>    <span class="n">carLatLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">?,</span></ins>
-<ins>    <span class="n">onSetCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onGoToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onClearCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onWalkToCar</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">app_name</span><span class="p">))</span> <span class="p">},</span></ins>
-<ins>        <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span></ins>
-<ins>                        <span class="n">contentDescription</span> <span class="p">=</span></ins>
-<ins>                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="k">import</span> <span class="nn">android.location.Location</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Icon</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.IconButton</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.painterResource</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span>
+
+<div id="110-top-bar"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">CarTopBar</span><span class="p">(</span>
+    <span class="n">currentLocation</span><span class="p">:</span> <span class="n">Location</span><span class="p">?,</span>
+    <span class="n">carLatLng</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">?,</span>
+    <span class="n">onSetCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onGoToCurrentLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onClearCarLocation</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onWalkToCar</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">TopAppBar</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="p">{</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">app_name</span><span class="p">))</span> <span class="p">},</span>
+        <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="n">currentLocation</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onGoToCurrentLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">my_location_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">go_to_current_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onSetCarLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">remember_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="n">carLatLng</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onWalkToCar</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">directions_walk_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">navigate</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+                <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onClearCarLocation</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Icon</span><span class="p">(</span>
+                        <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24dp</span><span class="p">),</span>
+                        <span class="n">contentDescription</span> <span class="p">=</span>
+                            <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">forget_location</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -6374,7 +6376,7 @@ will animate back to the current location over one second.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -6643,67 +6645,67 @@ will animate back to the current location over one second.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/delete_24dp.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/delete_24dp.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M280,840q-33,0 -56.5,-23.5T200,760v-520h-40v-80h200v-40h240v40h200v80h-40v520q0,33 -23.5,56.5T680,840L280,840ZM680,240L280,240v520h400v-520ZM360,680h80v-360h-80v360ZM520,680h80v-360h-80v360ZM280,240v520,-520Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;M280,840q-33,0 -56.5,-23.5T200,760v-520h-40v-80h200v-40h240v40h200v80h-40v520q0,33 -23.5,56.5T680,840L280,840ZM680,240L280,240v520h400v-520ZM360,680h80v-360h-80v360ZM520,680h80v-360h-80v360ZM280,240v520,-520Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/directions_walk_24dp.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/directions_walk_24dp.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m280,920 l112,-564 -72,28v136h-80v-188l202,-86q14,-6 29.5,-7t29.5,4q14,5 26.5,14t20.5,23l40,64q26,42 70.5,69T760,440v80q-70,0 -125,-29t-94,-74l-25,123 84,80v300h-80v-260l-84,-64 -72,324h-84ZM483.5,196.5Q460,173 460,140t23.5,-56.5Q507,60 540,60t56.5,23.5Q620,107 620,140t-23.5,56.5Q573,220 540,220t-56.5,-23.5Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;m280,920 l112,-564 -72,28v136h-80v-188l202,-86q14,-6 29.5,-7t29.5,4q14,5 26.5,14t20.5,23l40,64q26,42 70.5,69T760,440v80q-70,0 -125,-29t-94,-74l-25,123 84,80v300h-80v-260l-84,-64 -72,324h-84ZM483.5,196.5Q460,173 460,140t23.5,-56.5Q507,60 540,60t56.5,23.5Q620,107 620,140t-23.5,56.5Q573,220 540,220t-56.5,-23.5Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/my_location_24dp.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/my_location_24dp.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M440,918v-80q-125,-14 -214.5,-103.5T122,520L42,520v-80h80q14,-125 103.5,-214.5T440,122v-80h80v80q125,14 214.5,103.5T838,440h80v80h-80q-14,125 -103.5,214.5T520,838v80h-80ZM678,678q82,-82 82,-198t-82,-198q-82,-82 -198,-82t-198,82q-82,82 -82,198t82,198q82,82 198,82t198,-82ZM367,593q-47,-47 -47,-113t47,-113q47,-47 113,-47t113,47q47,47 47,113t-47,113q-47,47 -113,47t-113,-47ZM536.5,536.5Q560,513 560,480t-23.5,-56.5Q513,400 480,400t-56.5,23.5Q400,447 400,480t23.5,56.5Q447,560 480,560t56.5,-23.5ZM480,480Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;M440,918v-80q-125,-14 -214.5,-103.5T122,520L42,520v-80h80q14,-125 103.5,-214.5T440,122v-80h80v80q125,14 214.5,103.5T838,440h80v80h-80q-14,125 -103.5,214.5T520,838v80h-80ZM678,678q82,-82 82,-198t-82,-198q-82,-82 -198,-82t-198,82q-82,82 -82,198t82,198q82,82 198,82t198,-82ZM367,593q-47,-47 -47,-113t47,-113q47,-47 113,-47t113,47q47,47 47,113t-47,113q-47,47 -113,47t-113,-47ZM536.5,536.5Q560,513 560,480t-23.5,-56.5Q513,400 480,400t-56.5,23.5Q400,447 400,480t23.5,56.5Q447,560 480,560t56.5,-23.5ZM480,480Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/star_24dp.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/star_24dp.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m354,673 l126,-76 126,77 -33,-144 111,-96 -146,-13 -58,-136 -58,135 -146,13 111,97 -33,143ZM233,840l65,-281L80,370l288,-25 112,-265 112,265 288,25 -218,189 65,281 -247,-149 -247,149ZM480,490Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;m354,673 l126,-76 126,77 -33,-144 111,-96 -146,-13 -58,-136 -58,135 -146,13 111,97 -33,143ZM233,840l65,-281L80,370l288,-25 112,-265 112,265 288,25 -218,189 65,281 -247,-149 -247,149ZM480,490Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
 <del><span class="c1">//  <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>google-maps<span class="nt">&lt;/string&gt;</span></span></del>

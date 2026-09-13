@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6000,12 +6000,125 @@ from the <code>MovieListUi</code>. We want to keep all selection management, but
 <p>we have several spots that access the item's <code>id</code>. When the item type was explicitly <code>MovieDto</code>,
 we knew it had an id, but if the item type is a generic parameter <code>T</code>, we can no longer make
 that assumption.</p>
-<p>To fix this, we create a <code>HasId</code> interface in the <code>repository</code> module. (You could create it in
-the <code>data</code> module, but we don't have a need for it that low.)</p>
-<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nc">HasId</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+<p>To fix this, we'll create a <code>HasId</code> interface in the <code>repository</code> module. But before we can
+create that, we need to create the concept of a common id:</p>
+<details class="success" open>
+<summary><a class="find-button" href="#060-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/Id.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">interface</span> <span class="nc">Id</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span>
+<span class="p">}</span></pre>
+</div>
+</details>
+
+<p>All ids have a <code>value</code> string, so as long as we know we have an <code>Id</code>, we can get the raw
+string that represents it.</p>
+<p>So we update our id classes to implement the new <code>Id</code> interface.</p>
+<details class="example" open>
+<summary><a class="find-button" href="#060-add-id-movie">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#060-add-id-actor">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#060-add-id-rating">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<p>Setting up our entities with a <code>HasId</code> interface should be simple, but what happens when (later)
+we display a cast list using <code>RoleWithActorDto</code>? We need unique ids for each of these as well.</p>
+<p>If we have</p>
+<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RoleWithActorDto</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">actor</span><span class="p">:</span><span class="w"> </span><span class="n">ActorDto</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">character</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">orderInCredits</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>We can generate a unique id by appending the <code>orderInCredits</code> to the <code>actor</code>'s id. We can do this
+by defining a <em>derived property</em> for the <code>id</code>. A derived property is one whose value is
+generated from other properties rather than using a backing field to store data.</p>
+<p>Because this is a new type of id, we also need to define a type for it.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@JvmInline</span>
+<span class="nd">@Parcelize</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RoleWithActorId</span><span class="p">(</span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">value</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">Parcelable</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RoleWithActorDto</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">actor</span><span class="p">:</span><span class="w"> </span><span class="n">ActorDto</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">character</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">orderInCredits</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">HasId</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="n">RoleWithActorId</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoleWithActorId</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">actor</span><span class="p">.</span><span class="na">id</span><span class="si">}</span><span class="s">:</span><span class="si">$</span><span class="n">orderInCredits</span><span class="s">&quot;</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>But this will raise another issue further down the line... When we display the cast list, what
+happens when the user clicks on one of those <code>RoleWithActorDto</code>s? The way we've written our
+list will use the <code>id</code> of the item as the "target" we want to visit when the user clicks. This
+won't work with this derived id property, as we really want to go to the <strong>actor</strong> page.</p>
+<p>So we really need a separate property to track the <code>targetId</code>, the id of the item we want to go
+to. Often this will have the same value as the <code>id</code>, so we can define a default implementation
+in the <code>HasId</code> interface.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nc">HasId</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="n">Id</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">targetId</span><span class="p">:</span><span class="w"> </span><span class="n">Id</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The Ids may, or may not be of the same actual type, and it would be really useful for the users
+to know which types they actually are so we can enforce type safety. So we can apply some
+generics here for our final implementation of <code>HasId</code>:</p>
+<details class="success" open>
+<summary><a class="find-button" href="#060-has-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/HasId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">interface</span> <span class="nc">HasId</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span><span class="p">,</span> <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span><span class="p">&gt;</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ID</span>
+    <span class="n">@Suppress</span><span class="p">(</span><span class="s">&quot;UNCHECKED_CAST&quot;</span><span class="p">)</span>
+    <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">TARGET_ID</span>
+        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">id</span> <span class="k">as</span> <span class="n">TARGET_ID</span>
+<span class="p">}</span></pre>
+</div>
+</details>
+
+<p>When a class indicates that it implements <code>HasId</code>, it must specify two type parameters: <code>ID</code> and
+<code>TARGET_ID</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Type parameters are usually specified as a single, upper-case letter. I often prefer to use
+full names so it's easier to see how they're used, especially if the class or interface
+is long.</p>
+</div>
+<p>The <code>ID</code> type indicates what type identifies the object that implements <code>HasId</code>. The <code>TARGET_ID</code>
+type indicates the type of the thing we should navigate to (or delete). They may be the same
+type. Our default implementation of the <code>targetId</code> property returns the <code>id</code>, so we assume
+the types are the same. Note that because there's no relation specified between <code>ID</code> and
+<code>TARGET_ID</code>, we must use an unchecked cast (and I suppress the warning).</p>
+<p>Now we can piece things together...</p>
 <p>The ids defined by our entities are the actual unique IDs in the database. These are simple
 to define:</p>
 <details class="example" open>
@@ -6014,16 +6127,16 @@ to define:</p>
 <pre><span class="c1">// ...</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">,</span> <span class="n">MovieId</span><span class="p">&gt;</span></ins>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6033,14 +6146,14 @@ to define:</p>
 <pre><span class="c1">// ...</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">,</span> <span class="n">ActorId</span><span class="p">&gt;</span></ins>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6050,72 +6163,39 @@ to define:</p>
 <pre><span class="c1">// ...</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">,</span> <span class="n">RatingId</span><span class="p">&gt;</span></ins>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
-<p>But what happens when (later) we display a cast list using <code>RoleWithActorDto</code>?
-We need unique ids for each of these as well.</p>
-<p>If we have</p>
-<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RoleWithActorDto</span><span class="p">(</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">actor</span><span class="p">:</span><span class="w"> </span><span class="n">ActorDto</span><span class="p">,</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">character</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">orderInCredits</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
-<p>We can generate a unique id by appending the <code>orderInCredits</code> to the <code>actor</code>'s id. We do this
-by defining a <em>derived property</em> for the <code>id</code>. A derived property is one whose value is
-generated from other properties rather than using a backing field to store data.</p>
-<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RoleWithActorDto</span><span class="p">(</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">actor</span><span class="p">:</span><span class="w"> </span><span class="n">ActorDto</span><span class="p">,</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">character</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">orderInCredits</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
-<span class="p">):</span><span class="w"> </span><span class="n">HasId</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
-<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">${</span><span class="n">actor</span><span class="p">.</span><span class="na">id</span><span class="si">}</span><span class="s">:</span><span class="si">$</span><span class="n">character</span><span class="s">&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>But this will raise another issue further down the line... When we display the cast list, what
-happens when the user clicks on one of those <code>RoleWithActorDto</code>s? The way we've written our
-list will use the <code>id</code> of the item as the "target" we want to visit when the user clicks. This
-won't work with this derived id property.</p>
-<p>So we really need a separate property to track the <code>targetId</code>. Often this will have the same value
-as the <code>id</code>, so we can define a default implementation in the <code>HasId</code> interface.</p>
-<details class="success" open>
-<summary><a class="find-button" href="#060-has-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/HasId.kt</summary>
-<div class="highlight">
-<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
-
-<ins><span class="k">interface</span> <span class="nc">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">id</span></ins>
-<ins><span class="p">}</span></ins></pre>
-</div>
-</details>
-
-<p>Any implementations that need to can override it with their specific implementation</p>
+<p>When each of these is used in a list, they will be the actual target, so we don't need to override
+the <code>targetId</code> property.</p>
+<p>The compound POKO types must explicitly specify their id and target id types, and override
+the <code>targetId</code> property. We also need to define a unique Id type for them:</p>
 <details class="example" open>
 <summary><a class="find-button" href="#060-role-with-actor-has-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
+<span class="p">)</span>
+
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RoleWithActorId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+<ins></ins>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActorDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="s">&quot;${actor.id}:$character&quot;</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RoleWithActorId</span><span class="p">,</span> <span class="n">ActorId</span><span class="p">&gt;</span> <span class="p">{</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RoleWithActorId</span></ins>
+<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">RoleWithActorId</span><span class="p">(</span><span class="s">&quot;${actor.id}:$character&quot;</span><span class="p">)</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">ActorId</span></ins>
 <ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">id</span></ins>
 <ins><span class="p">}</span></ins>
 
@@ -6128,15 +6208,19 @@ as the <code>id</code>, so we can define a default implementation in the <code>H
 <summary><a class="find-button" href="#060-role-with-movie-has-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
+<span class="p">)</span>
+
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RoleWithMovieId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+<ins></ins>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="s">&quot;${movie.id}:$orderInCredits&quot;</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RoleWithMovieId</span><span class="p">,</span> <span class="n">MovieId</span><span class="p">&gt;</span> <span class="p">{</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RoleWithMovieId</span></ins>
+<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">RoleWithMovieId</span><span class="p">(</span><span class="s">&quot;${movie.id}:$orderInCredits&quot;</span><span class="p">)</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">MovieId</span></ins>
 <ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span></ins>
 <ins><span class="p">}</span></ins>
 
@@ -6151,160 +6235,164 @@ as the <code>id</code>, so we can define a default implementation in the <code>H
 <summary><a class="find-button" href="#060-factor-out-list">show in full file</a>  app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
-<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.HasId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.Id</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span></ins>
-<ins>    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></ins>
-<ins>        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>            <span class="n">selectedIds</span> <span class="p">+=</span> <span class="n">id</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">clearSelectedIds</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>        <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>        <span class="n">BackHandler</span> <span class="p">{</span></ins>
-<ins>            <span class="n">clearSelectedIds</span><span class="p">()</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span></ins>
-<ins>                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span></ins>
-<ins>                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span></ins>
-<ins>                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">title</span><span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">refresh_24</span><span class="p">),</span></ins>
-<ins>                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">reset_database</span><span class="p">),</span></ins>
-<ins>                            <span class="p">)</span></ins>
-<ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                    <span class="n">navigationIcon</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">arrow_back_24</span><span class="p">),</span></ins>
-<ins>                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">clear_selections</span><span class="p">),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="o">::</span><span class="n">clearSelectedIds</span><span class="p">),</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span></ins>
-<ins>                            <span class="n">text</span> <span class="p">=</span> <span class="n">selectedIds</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">IconButton</span><span class="p">(</span></ins>
-<ins>                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">toSet</span><span class="p">())</span></ins>
-<ins>                                <span class="c1">// NOTE - this is a mutable set, and we need to be sure we just</span></ins>
-<ins>                                <span class="c1">//        pass a read-only copy out of here. If we don&#39;t, the</span></ins>
-<ins>                                <span class="c1">//        caller could modify the contents AND we set up a race</span></ins>
-<ins>                                <span class="c1">//        condition between the clear() call below and the read</span></ins>
-<ins>                                <span class="c1">//        of the data in the caller.</span></ins>
-<ins>                                <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span></ins>
-<ins>                            <span class="p">}</span></ins>
-<ins>                        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span></ins>
-<ins>                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">delete_selected_items</span><span class="p">)</span></ins>
-<ins>                            <span class="p">)</span></ins>
-<ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">LazyColumn</span><span class="p">(</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">items</span><span class="p">(</span></ins>
-<ins>                <span class="n">items</span> <span class="p">=</span> <span class="n">items</span><span class="p">,</span></ins>
-<ins>                <span class="n">key</span> <span class="p">=</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">},</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span> <span class="n">item</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="k">val</span> <span class="py">containerColor</span> <span class="p">=</span></ins>
-<ins>                    <span class="k">if</span> <span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primaryContainer</span></ins>
-<ins>                    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surface</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="k">val</span> <span class="py">contentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">contentColorFor</span><span class="p">(</span><span class="n">containerColor</span><span class="p">)</span></ins>
-<ins>                <span class="n">Card</span><span class="p">(</span></ins>
-<ins>                    <span class="n">elevation</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardElevation</span><span class="p">(</span></ins>
-<ins>                        <span class="n">defaultElevation</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>                    <span class="p">),</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardColors</span><span class="p">(</span></ins>
-<ins>                        <span class="n">containerColor</span> <span class="p">=</span> <span class="n">containerColor</span><span class="p">,</span></ins>
-<ins>                        <span class="n">contentColor</span> <span class="p">=</span> <span class="n">contentColor</span><span class="p">,</span></ins>
-<ins>                    <span class="p">),</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                        <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span></ins>
-<ins>                        <span class="p">.</span><span class="n">combinedClickable</span><span class="p">(</span></ins>
-<ins>                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span></ins>
-<ins>                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span></ins>
-<ins>                            <span class="p">},</span></ins>
-<ins>                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">},</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Row</span><span class="p">(</span></ins>
-<ins>                        <span class="n">verticalAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">CenterVertically</span><span class="p">,</span></ins>
-<ins>                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">}</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">&gt;()}</span>
+
+    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ID</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="n">selectedIds</span> <span class="p">+=</span> <span class="n">id</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">fun</span> <span class="nf">clearSelectedIds</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
+        <span class="n">BackHandler</span> <span class="p">{</span>
+            <span class="n">clearSelectedIds</span><span class="p">()</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">Scaffold</span><span class="p">(</span>
+        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span>
+                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span>
+                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span>
+                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                <span class="n">TopAppBar</span><span class="p">(</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">title</span><span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">)</span> <span class="p">{</span>
+                            <span class="n">Icon</span><span class="p">(</span>
+                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">refresh_24</span><span class="p">),</span>
+                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">reset_database</span><span class="p">),</span>
+                            <span class="p">)</span>
+                        <span class="p">}</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="n">TopAppBar</span><span class="p">(</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                    <span class="n">navigationIcon</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Icon</span><span class="p">(</span>
+                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">arrow_back_24</span><span class="p">),</span>
+                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">clear_selections</span><span class="p">),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="o">::</span><span class="n">clearSelectedIds</span><span class="p">),</span>
+                        <span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span>
+                            <span class="n">text</span> <span class="p">=</span> <span class="n">selectedIds</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+                        <span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">IconButton</span><span class="p">(</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="k">val</span> <span class="py">targetIds</span> <span class="p">=</span>
+                                    <span class="n">selectedIds</span>
+                                        <span class="p">.</span><span class="n">asSequence</span><span class="p">()</span>
+                                        <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">selectedId</span> <span class="p">-&gt;</span>
+                                            <span class="n">items</span><span class="p">.</span><span class="n">find</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">==</span> <span class="n">selectedId</span> <span class="p">}</span><span class="o">?.</span><span class="n">targetId</span>
+                                                <span class="o">?:</span> <span class="k">throw</span> <span class="n">IllegalStateException</span><span class="p">(</span><span class="s">&quot;selected item state out of sync&quot;</span><span class="p">)</span>
+                                        <span class="p">}</span>
+                                        <span class="p">.</span><span class="n">toSet</span><span class="p">()</span>
+
+                                <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
+                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">targetIds</span><span class="p">)</span>
+                            <span class="p">}</span>
+                        <span class="p">)</span> <span class="p">{</span>
+                            <span class="n">Icon</span><span class="p">(</span>
+                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span>
+                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">delete_selected_items</span><span class="p">)</span>
+                            <span class="p">)</span>
+                        <span class="p">}</span>
+                    <span class="p">},</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+        <span class="n">LazyColumn</span><span class="p">(</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">items</span><span class="p">(</span>
+                <span class="n">items</span> <span class="p">=</span> <span class="n">items</span><span class="p">,</span>
+                <span class="n">key</span> <span class="p">=</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">},</span>
+            <span class="p">)</span> <span class="p">{</span> <span class="n">item</span> <span class="p">-&gt;</span>
+                <span class="k">val</span> <span class="py">containerColor</span> <span class="p">=</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primaryContainer</span>
+                    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surface</span>
+                    <span class="p">}</span>
+                <span class="k">val</span> <span class="py">contentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">contentColorFor</span><span class="p">(</span><span class="n">containerColor</span><span class="p">)</span>
+                <span class="n">Card</span><span class="p">(</span>
+                    <span class="n">elevation</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardElevation</span><span class="p">(</span>
+                        <span class="n">defaultElevation</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardColors</span><span class="p">(</span>
+                        <span class="n">containerColor</span> <span class="p">=</span> <span class="n">containerColor</span><span class="p">,</span>
+                        <span class="n">contentColor</span> <span class="p">=</span> <span class="n">contentColor</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                        <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+                        <span class="p">.</span><span class="n">combinedClickable</span><span class="p">(</span>
+                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span>
+                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                                <span class="p">}</span>
+                            <span class="p">},</span>
+                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">},</span>
+                        <span class="p">)</span>
+                <span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Row</span><span class="p">(</span>
+                        <span class="n">verticalAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">CenterVertically</span><span class="p">,</span>
+                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+                    <span class="p">)</span> <span class="p">{</span>
+                        <span class="n">Icon</span><span class="p">(</span>
+                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span>
+                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">}</span>
+                        <span class="p">)</span>
+                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6318,18 +6406,18 @@ generic parameter <code>T</code> that implements <code>HasId</code>:</p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<ins><span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span></ins>
-<ins>    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span>
+    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">&gt;()}</span>
     <span class="c1">// ...</span>
 <span class="p">}</span></pre>
 </div>
@@ -6391,7 +6479,7 @@ selection tracking.</p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6410,17 +6498,17 @@ selection tracking.</p>
                     <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
                         <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
                         <span class="p">.</span><span class="n">combinedClickable</span><span class="p">(</span>
-<ins>                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span></ins>
-<ins>                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span></ins>
-<ins>                            <span class="p">},</span></ins>
-<ins>                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">},</span></ins>
+                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span>
+                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                                <span class="p">}</span>
+                            <span class="p">},</span>
+                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">},</span>
                         <span class="p">)</span>
                 <span class="p">)</span> <span class="p">{</span>
                     <span class="c1">// ...</span>
@@ -6440,7 +6528,7 @@ selection tracking.</p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6461,18 +6549,77 @@ selection tracking.</p>
                         <span class="c1">// ...</span>
                         <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
                     <span class="p">)</span> <span class="p">{</span>
-<ins>                        <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">}</span></ins>
-<ins>                        <span class="p">)</span></ins>
+                        <span class="n">Icon</span><span class="p">(</span>
+                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span>
+                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">}</span>
+                        <span class="p">)</span>
                         <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
                     <span class="p">}</span>
                 <span class="p">}</span>
             <span class="p">}</span>
         <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
+</div>
+</details>
+
+<p>Deletion gets a little more interesting. We use <code>selectedIds</code> to track the <code>ID</code> type of the
+items in the list. For some items, such as movies, we could directly ask to delete those
+items. For other items, such as a <code>RoleWithMovieDto</code>, we want to delete the contained
+movie, its <code>targetId</code>. So we map the <code>selectedIds</code> to the target ids.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The way we're doing it here is a little inefficient; we could set up a secondary set of
+<code>selectedTargetIds</code>, but that would be problematic. An actor could play multiple roles in
+a movie!</p>
+</div>
+<details class="success" open>
+<summary><a class="find-button" href="#060-deletion">show in full file</a>  app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
+    <span class="c1">// ...</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="n">Scaffold</span><span class="p">(</span>
+        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="c1">// ...</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                <span class="c1">// ...</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="n">TopAppBar</span><span class="p">(</span>
+                    <span class="c1">// ...</span>
+                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">IconButton</span><span class="p">(</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="k">val</span> <span class="py">targetIds</span> <span class="p">=</span>
+                                    <span class="n">selectedIds</span>
+                                        <span class="p">.</span><span class="n">asSequence</span><span class="p">()</span>
+                                        <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">selectedId</span> <span class="p">-&gt;</span>
+                                            <span class="n">items</span><span class="p">.</span><span class="n">find</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">==</span> <span class="n">selectedId</span> <span class="p">}</span><span class="o">?.</span><span class="n">targetId</span>
+                                                <span class="o">?:</span> <span class="k">throw</span> <span class="n">IllegalStateException</span><span class="p">(</span><span class="s">&quot;selected item state out of sync&quot;</span><span class="p">)</span>
+                                        <span class="p">}</span>
+                                        <span class="p">.</span><span class="n">toSet</span><span class="p">()</span>
+
+                                <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
+                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">targetIds</span><span class="p">)</span>
+                            <span class="p">}</span>
+                        <span class="p">)</span> <span class="p">{</span>
+                            <span class="c1">// ...</span>
+                        <span class="p">}</span>
+                    <span class="p">},</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+        <span class="c1">// ...</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+        <span class="c1">// ...</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
 </div>
@@ -6486,7 +6633,7 @@ selection tracking.</p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6509,7 +6656,7 @@ selection tracking.</p>
                         <span class="c1">// ...</span>
                             <span class="p">}</span>
                         <span class="p">)</span>
-<ins>                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></ins>
+                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
                     <span class="p">}</span>
                 <span class="p">}</span>
             <span class="p">}</span>
@@ -6532,9 +6679,9 @@ selection tracking.</p>
     <span class="c1">// ...</span>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></span></del>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;()}</span></span></del>
 <del><span class="c1">//</span></del>
-<del><span class="c1">//  <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></span></del>
+<del><span class="c1">//  <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">)</span> <span class="p">{</span></span></del>
 <del><span class="c1">//      <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></span></del>
 <del><span class="c1">//          <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></span></del>
 <del><span class="c1">//      <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></span></del>
@@ -6689,7 +6836,7 @@ selection tracking.</p>
 <p>Note that we change the parameter passed to <code>onMovieClicked</code> to be just the <code>id</code> rather than the
 entire object.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#060-change-param-to-string">show in full file</a>  app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary><a class="find-button" href="#060-change-param-to-id">show in full file</a>  app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 
@@ -6699,9 +6846,9 @@ entire object.</p>
     <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 <del><span class="c1">//  <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
-<del><span class="c1">//  <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<del><span class="c1">//  <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
+<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6745,202 +6892,210 @@ entire object.</p>
 <span class="p">}</span></pre>
 </div>
 </details>
+
+<hr/>
+<hr/>
 <hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.helper</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.activity.compose.BackHandler</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.ExperimentalFoundationApi</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.clickable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.combinedClickable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Row</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.lazy.LazyColumn</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.lazy.items</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Card</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.CardDefaults</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Icon</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.IconButton</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBarDefaults</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.contentColorFor</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateSetOf</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.saveable.rememberSaveable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Alignment</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.painterResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.HasId</span></ins>
-<ins></ins>
-<div id="060-factor-out-list"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<div id="060-list-scaffold-params"><ins><span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span></ins>
-<ins>    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-</div><ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></ins>
-<ins>        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>            <span class="n">selectedIds</span> <span class="p">+=</span> <span class="n">id</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="k">fun</span> <span class="nf">clearSelectedIds</span><span class="p">()</span> <span class="p">{</span></ins>
-<ins>        <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>        <span class="n">BackHandler</span> <span class="p">{</span></ins>
-<ins>            <span class="n">clearSelectedIds</span><span class="p">()</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span></ins>
-<ins>                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span></ins>
-<ins>                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span></ins>
-<ins>                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">title</span><span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">refresh_24</span><span class="p">),</span></ins>
-<ins>                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">reset_database</span><span class="p">),</span></ins>
-<ins>                            <span class="p">)</span></ins>
-<ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                    <span class="n">navigationIcon</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">arrow_back_24</span><span class="p">),</span></ins>
-<ins>                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">clear_selections</span><span class="p">),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="o">::</span><span class="n">clearSelectedIds</span><span class="p">),</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">Text</span><span class="p">(</span></ins>
-<ins>                            <span class="n">text</span> <span class="p">=</span> <span class="n">selectedIds</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span></ins>
-<ins>                        <span class="p">)</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">IconButton</span><span class="p">(</span></ins>
-<ins>                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">toSet</span><span class="p">())</span></ins>
-<ins>                                <span class="c1">// NOTE - this is a mutable set, and we need to be sure we just</span></ins>
-<ins>                                <span class="c1">//        pass a read-only copy out of here. If we don&#39;t, the</span></ins>
-<ins>                                <span class="c1">//        caller could modify the contents AND we set up a race</span></ins>
-<ins>                                <span class="c1">//        condition between the clear() call below and the read</span></ins>
-<ins>                                <span class="c1">//        of the data in the caller.</span></ins>
-<ins>                                <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span></ins>
-<ins>                            <span class="p">}</span></ins>
-<ins>                        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                            <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span></ins>
-<ins>                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">delete_selected_items</span><span class="p">)</span></ins>
-<ins>                            <span class="p">)</span></ins>
-<ins>                        <span class="p">}</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">},</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">LazyColumn</span><span class="p">(</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">items</span><span class="p">(</span></ins>
-<ins>                <span class="n">items</span> <span class="p">=</span> <span class="n">items</span><span class="p">,</span></ins>
-<ins>                <span class="n">key</span> <span class="p">=</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">},</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span> <span class="n">item</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="k">val</span> <span class="py">containerColor</span> <span class="p">=</span></ins>
-<ins>                    <span class="k">if</span> <span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primaryContainer</span></ins>
-<ins>                    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surface</span></ins>
-<ins>                    <span class="p">}</span></ins>
-<ins>                <span class="k">val</span> <span class="py">contentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">contentColorFor</span><span class="p">(</span><span class="n">containerColor</span><span class="p">)</span></ins>
-<ins>                <span class="n">Card</span><span class="p">(</span></ins>
-<ins>                    <span class="n">elevation</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardElevation</span><span class="p">(</span></ins>
-<ins>                        <span class="n">defaultElevation</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span></ins>
-<ins>                    <span class="p">),</span></ins>
-<ins>                    <span class="n">colors</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardColors</span><span class="p">(</span></ins>
-<ins>                        <span class="n">containerColor</span> <span class="p">=</span> <span class="n">containerColor</span><span class="p">,</span></ins>
-<ins>                        <span class="n">contentColor</span> <span class="p">=</span> <span class="n">contentColor</span><span class="p">,</span></ins>
-<ins>                    <span class="p">),</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span></ins>
-<ins>                        <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span></ins>
-<ins>                        <span class="p">.</span><span class="n">combinedClickable</span><span class="p">(</span></ins>
-<div id="040-using-has-id"><ins>                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span></ins>
-<ins>                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></ins>
-<ins>                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                                <span class="p">}</span></ins>
-<ins>                            <span class="p">},</span></ins>
-<ins>                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">},</span></ins>
-</div><ins>                        <span class="p">)</span></ins>
-<ins>                <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                    <span class="n">Row</span><span class="p">(</span></ins>
-<ins>                        <span class="n">verticalAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">CenterVertically</span><span class="p">,</span></ins>
-<ins>                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span></ins>
-<ins>                    <span class="p">)</span> <span class="p">{</span></ins>
-<div id="060-icon-toggle"><ins>                        <span class="n">Icon</span><span class="p">(</span></ins>
-<ins>                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span></ins>
-<ins>                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span></ins>
-<ins>                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>                            <span class="p">}</span></ins>
-<ins>                        <span class="p">)</span></ins>
-</div><div id="060-card-content"><ins>                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></ins>
-</div><ins>                    <span class="p">}</span></ins>
-<ins>                <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.helper</span>
+
+<span class="k">import</span> <span class="nn">androidx.activity.compose.BackHandler</span>
+<span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span>
+<span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.ExperimentalFoundationApi</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.clickable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.combinedClickable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Row</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.lazy.LazyColumn</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.lazy.items</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Card</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.CardDefaults</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Icon</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.IconButton</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBarDefaults</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.contentColorFor</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateSetOf</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.saveable.rememberSaveable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.painterResource</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.HasId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.Id</span>
+
+<div id="060-factor-out-list"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<div id="060-list-scaffold-params"><span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+</div><span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">&gt;()}</span>
+
+    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ID</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="n">selectedIds</span> <span class="p">+=</span> <span class="n">id</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">fun</span> <span class="nf">clearSelectedIds</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
+        <span class="n">BackHandler</span> <span class="p">{</span>
+            <span class="n">clearSelectedIds</span><span class="p">()</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">Scaffold</span><span class="p">(</span>
+        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span>
+                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span>
+                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span>
+                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                <span class="n">TopAppBar</span><span class="p">(</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">title</span><span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">)</span> <span class="p">{</span>
+                            <span class="n">Icon</span><span class="p">(</span>
+                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">refresh_24</span><span class="p">),</span>
+                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">reset_database</span><span class="p">),</span>
+                            <span class="p">)</span>
+                        <span class="p">}</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="n">TopAppBar</span><span class="p">(</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                    <span class="n">navigationIcon</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Icon</span><span class="p">(</span>
+                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">arrow_back_24</span><span class="p">),</span>
+                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">clear_selections</span><span class="p">),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span><span class="p">(</span><span class="n">onClick</span> <span class="p">=</span> <span class="o">::</span><span class="n">clearSelectedIds</span><span class="p">),</span>
+                        <span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">title</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">Text</span><span class="p">(</span>
+                            <span class="n">text</span> <span class="p">=</span> <span class="n">selectedIds</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">toString</span><span class="p">(),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+                        <span class="p">)</span>
+                    <span class="p">},</span>
+                    <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
+                        <span class="n">IconButton</span><span class="p">(</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+<div id="060-deletion">                                <span class="k">val</span> <span class="py">targetIds</span> <span class="p">=</span>
+                                    <span class="n">selectedIds</span>
+                                        <span class="p">.</span><span class="n">asSequence</span><span class="p">()</span>
+                                        <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">selectedId</span> <span class="p">-&gt;</span>
+                                            <span class="n">items</span><span class="p">.</span><span class="n">find</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">==</span> <span class="n">selectedId</span> <span class="p">}</span><span class="o">?.</span><span class="n">targetId</span>
+                                                <span class="o">?:</span> <span class="k">throw</span> <span class="n">IllegalStateException</span><span class="p">(</span><span class="s">&quot;selected item state out of sync&quot;</span><span class="p">)</span>
+                                        <span class="p">}</span>
+                                        <span class="p">.</span><span class="n">toSet</span><span class="p">()</span>
+
+                                <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
+                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">targetIds</span><span class="p">)</span>
+</div>                            <span class="p">}</span>
+                        <span class="p">)</span> <span class="p">{</span>
+                            <span class="n">Icon</span><span class="p">(</span>
+                                <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span>
+                                <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">delete_selected_items</span><span class="p">)</span>
+                            <span class="p">)</span>
+                        <span class="p">}</span>
+                    <span class="p">},</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+        <span class="n">LazyColumn</span><span class="p">(</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">items</span><span class="p">(</span>
+                <span class="n">items</span> <span class="p">=</span> <span class="n">items</span><span class="p">,</span>
+                <span class="n">key</span> <span class="p">=</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">},</span>
+            <span class="p">)</span> <span class="p">{</span> <span class="n">item</span> <span class="p">-&gt;</span>
+                <span class="k">val</span> <span class="py">containerColor</span> <span class="p">=</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primaryContainer</span>
+                    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                        <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surface</span>
+                    <span class="p">}</span>
+                <span class="k">val</span> <span class="py">contentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">contentColorFor</span><span class="p">(</span><span class="n">containerColor</span><span class="p">)</span>
+                <span class="n">Card</span><span class="p">(</span>
+                    <span class="n">elevation</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardElevation</span><span class="p">(</span>
+                        <span class="n">defaultElevation</span> <span class="p">=</span> <span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">colors</span> <span class="p">=</span> <span class="n">CardDefaults</span><span class="p">.</span><span class="n">cardColors</span><span class="p">(</span>
+                        <span class="n">containerColor</span> <span class="p">=</span> <span class="n">containerColor</span><span class="p">,</span>
+                        <span class="n">contentColor</span> <span class="p">=</span> <span class="n">contentColor</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+                        <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+                        <span class="p">.</span><span class="n">combinedClickable</span><span class="p">(</span>
+<div id="040-using-has-id">                            <span class="c1">// NOTE - use targetId for navigation, id for selections</span>
+                            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="k">if</span> <span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+                                    <span class="n">onItemClicked</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">targetId</span><span class="p">)</span>
+                                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                                    <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                                <span class="p">}</span>
+                            <span class="p">},</span>
+                            <span class="n">onLongClick</span> <span class="p">=</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">},</span>
+</div>                        <span class="p">)</span>
+                <span class="p">)</span> <span class="p">{</span>
+                    <span class="n">Row</span><span class="p">(</span>
+                        <span class="n">verticalAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">CenterVertically</span><span class="p">,</span>
+                        <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+                    <span class="p">)</span> <span class="p">{</span>
+<div id="060-icon-toggle">                        <span class="n">Icon</span><span class="p">(</span>
+                            <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">itemIconId</span><span class="p">),</span>
+                            <span class="n">contentDescription</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">itemContentDescriptionId</span><span class="p">),</span>
+                            <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span>
+                                <span class="n">onSelectionToggle</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+                            <span class="p">}</span>
+                        <span class="p">)</span>
+</div><div id="060-card-content">                        <span class="n">cardContent</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</div>                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6975,21 +7130,22 @@ entire object.</p>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieListUi</span><span class="p">(</span>
     <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
-<div id="060-change-param-to-string"><del><span class="c1">//  <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
-<del><span class="c1">//  <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-</div><ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<div id="060-change-param-to-id"><del><span class="c1">//  <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
+<del><span class="c1">//  <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
+<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+</div><ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<div id="060-use-list-in-movie-list"><del><span class="c1">//  <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span></span></del>
+<div id="060-use-list-in-movie-list"><del><span class="c1">//  <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;()}</span></span></del>
 <del><span class="c1">//</span></del>
-<del><span class="c1">//  <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span></span></del>
+<del><span class="c1">//  <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">)</span> <span class="p">{</span></span></del>
 <del><span class="c1">//      <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span></span></del>
 <del><span class="c1">//          <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span></span></del>
 <del><span class="c1">//      <span class="p">}</span> <span class="k">else</span> <span class="p">{</span></span></del>
@@ -7142,7 +7298,7 @@ entire object.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -7205,40 +7361,48 @@ entire object.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntityId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorWithFilmography</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
 
 <div id="060-actor-has-id"><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">,</span> <span class="n">ActorId</span><span class="p">&gt;</span></ins>
 </div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span>
 <span class="p">)</span>
 <ins></ins>
-<div id="060-role-with-movie-has-id"><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
+<div id="060-role-with-movie-has-id"><ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RoleWithMovieId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+<ins></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="s">&quot;${movie.id}:$orderInCredits&quot;</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RoleWithMovieId</span><span class="p">,</span> <span class="n">MovieId</span><span class="p">&gt;</span> <span class="p">{</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RoleWithMovieId</span></ins>
+<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">RoleWithMovieId</span><span class="p">(</span><span class="s">&quot;${movie.id}:$orderInCredits&quot;</span><span class="p">)</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">MovieId</span></ins>
 <ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">id</span></ins>
 <ins><span class="p">}</span></ins>
 </div><ins></ins>
@@ -7259,56 +7423,89 @@ entire object.</p>
 </pre>
 </div>
 </details>
-<details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/HasId.kt</summary>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<div id="060-has-id"><ins><span class="k">interface</span> <span class="nc">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>    <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">id</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">android.os.Parcelable</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<div id="060-add-id-actor"><del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/HasId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<div id="060-has-id"><span class="k">interface</span> <span class="nc">HasId</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span><span class="p">,</span> <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span><span class="p">&gt;</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ID</span>
+    <span class="n">@Suppress</span><span class="p">(</span><span class="s">&quot;UNCHECKED_CAST&quot;</span><span class="p">)</span>
+    <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">TARGET_ID</span>
+        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">id</span> <span class="k">as</span> <span class="n">TARGET_ID</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/Id.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<div id="060-id"><span class="k">interface</span> <span class="nc">Id</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntityId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieWithCast</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
 
 <div id="060-movie-has-id"><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">,</span> <span class="n">MovieId</span><span class="p">&gt;</span></ins>
 </div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCastDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">cast</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActorDto</span><span class="p">&gt;,</span>
 <span class="p">)</span>
 <ins></ins>
-<div id="060-role-with-actor-has-id"><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActorDto</span><span class="p">(</span>
+<div id="060-role-with-actor-has-id"><ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RoleWithActorId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+<ins></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActorDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span></ins>
-<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="s">&quot;${actor.id}:$character&quot;</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">String</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RoleWithActorId</span><span class="p">,</span> <span class="n">ActorId</span><span class="p">&gt;</span> <span class="p">{</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RoleWithActorId</span></ins>
+<ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">RoleWithActorId</span><span class="p">(</span><span class="s">&quot;${actor.id}:$character&quot;</span><span class="p">)</span></ins>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">targetId</span><span class="p">:</span> <span class="n">ActorId</span></ins>
 <ins>        <span class="k">get</span><span class="p">()</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">id</span></ins>
 <ins><span class="p">}</span></ins>
 </div><ins></ins>
@@ -7330,25 +7527,42 @@ entire object.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">android.os.Parcelable</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<div id="060-add-id-movie"><del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+</div></pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntityId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span>
 
 <div id="060-rating-has-id"><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
-<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></span></del>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
+<del><span class="c1">//  <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span></span></del>
+<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span></ins>
     <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
-<ins><span class="p">):</span> <span class="n">HasId</span></ins>
+<ins><span class="p">):</span> <span class="n">HasId</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">,</span> <span class="n">RatingId</span><span class="p">&gt;</span></ins>
 </div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
 
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMoviesDto</span><span class="p">(</span>
@@ -7362,6 +7576,19 @@ entire object.</p>
         <span class="n">movies</span> <span class="p">=</span> <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">},</span>
     <span class="p">)</span>
 </pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">android.os.Parcelable</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<div id="060-add-id-rating"><del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">override</span> <span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Parcelable</span></ins>
+</div></pre>
 </div>
 </details>
 

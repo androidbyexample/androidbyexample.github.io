@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5938,7 +5938,7 @@ by defining a factory there.</p>
 
 <p>A <code>companion object</code> is a singleton object that can be used by all <code>MovieDatabaseRepository</code>
 instances, or its parts being called via class-qualified functions such as
-<code>MovieDatabaseRepository.create()</code>. This create function uses the database builder that we exposed
+<code>MovieDatabaseRepository.create()</code>. This <code>create()</code> function uses the database builder that we exposed
 from the data layer to create a return a <code>MovieDatabaseRepository</code> instance.</p>
 <p>Back in the view model, we create another <code>companion object</code>,
 but this one defines a <code>ViewModelProvider.Factory</code> that can be used by the
@@ -6039,14 +6039,11 @@ So we delete the <code>Movie</code> class from <code>app</code> and modify the u
 </div>
 </details>
 
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Our current setup requires the passed-in movie to be <code>Parcelable</code>.
-<code>MovieDto</code> isn't. We temporarily need to add the <code>kotlin-parcelize</code> plugin
-in the repository module and mark <code>MovieDto</code> with <code>@Parcelize</code>.</p>
-</div>
+<p>Our setup requires the passed-in movie to be <code>Parcelable</code>. The DTOs and Ids are not.
+We need to add the <code>kotlin-parcelize</code> plugin in the repository module and annotate the DTOs and Ids
+with <code>@Parcelize</code>.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#080-temp-parcelize-build">show in full file</a>  repository/build.gradle.kts</summary>
+<summary><a class="find-button" href="#080-parcelize-build">show in full file</a>  repository/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">library</span><span class="p">)</span>
@@ -6057,23 +6054,94 @@ in the repository module and mark <code>MovieDto</code> with <code>@Parcelize</c
 </div>
 </details>
 
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You'll need to sync the build or the following will show errors.</p>
+</div>
 <details class="example" open>
-<summary><a class="find-button" href="#080-temp-parcelize-moviedto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary><a class="find-button" href="#080-parcelize-movie-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#080-parcelize-actor-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#080-parcelize-rating-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#080-parcelize-movie-dto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
 <ins><span class="n">@Parcelize</span></ins>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
 <ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#080-parcelize-actor-dto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<ins><span class="n">@Parcelize</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">)</span></span></del>
+<ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#080-parcelize-rating-dto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<ins><span class="n">@Parcelize</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">)</span></span></del>
+<ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6251,9 +6319,11 @@ to get data, Room adds a trigger to watch for database changes, and emits a new 
 Because the UI is collecting from that <code>Flow</code>, the list on screen automatically updates:</p>
 <p><img alt="movie list with data" src="screenshots/movie-list-with-data.png" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6283,7 +6353,7 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6343,7 +6413,7 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6396,7 +6466,7 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6491,7 +6561,7 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6512,7 +6582,7 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6570,22 +6640,22 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/refresh_24.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/refresh_24.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M480,800q-134,0 -227,-93t-93,-227q0,-134 93,-227t227,-93q69,0 132,28.5T720,270v-110h80v280L520,440v-80h168q-32,-56 -87.5,-88T480,240q-100,0 -170,70t-70,170q0,100 70,170t170,70q77,0 139,-44t87,-116h84q-28,106 -114,173t-196,67Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;M480,800q-134,0 -227,-93t-93,-227q0,-134 93,-227t227,-93q69,0 132,28.5T720,270v-110h80v280L520,440v-80h168q-32,-56 -87.5,-88T480,240q-100,0 -170,70t-70,170q0,100 70,170t170,70q77,0 139,-44t87,-116h84q-28,106 -114,173t-196,67Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Movies<span class="nt">&lt;/string&gt;</span>
@@ -6599,11 +6669,11 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/build.gradle.kts</summary>
+<summary>CHANGED: repository/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">library</span><span class="p">)</span>
-<div id="080-temp-parcelize-build"><ins>    <span class="n">id</span><span class="p">(</span><span class="s">&quot;kotlin-parcelize&quot;</span><span class="p">)</span></ins>
+<div id="080-parcelize-build"><ins>    <span class="n">id</span><span class="p">(</span><span class="s">&quot;kotlin-parcelize&quot;</span><span class="p">)</span></ins>
 </div><span class="p">}</span>
 
 <span class="n">android</span> <span class="p">{</span>
@@ -6638,7 +6708,73 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorWithFilmography</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
+
+<div id="080-parcelize-actor-dto"><ins><span class="n">@Parcelize</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">)</span></span></del>
+<ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
+</div>
+<div id="060-extensions"><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RoleWithMovieDto</span><span class="p">(</span>
+        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span>
+        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">filmography</span> <span class="p">=</span>
+            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
+                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
+            <span class="p">}</span>
+    <span class="p">)</span>
+</div></pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></span></del>
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
+<ins></ins>
+<div id="080-parcelize-actor-id"><ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins>
+</div></pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
@@ -6666,12 +6802,12 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
             <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span>
                 <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
             <span class="p">}</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
@@ -6686,29 +6822,33 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
 <ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntityId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieWithCast</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span>
 <ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
 
-<div id="060-movie-dto"><div id="080-temp-parcelize-moviedto"><ins><span class="n">@Parcelize</span></ins>
+<div id="080-parcelize-movie-dto"><ins><span class="n">@Parcelize</span></ins>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">)</span></span></del>
 <ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
-</div></div>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCastDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
@@ -6734,6 +6874,73 @@ Because the UI is collecting from that <code>Flow</code>, the list on screen aut
             <span class="p">}</span>
     <span class="p">)</span>
 </pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></span></del>
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
+<ins></ins>
+<div id="080-parcelize-movie-id"><ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins>
+</div></pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
+
+<div id="080-parcelize-rating-dto"><ins><span class="n">@Parcelize</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">)</span></span></del>
+<ins><span class="p">):</span> <span class="n">Parcelable</span></ins>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMoviesDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="c1">// only need the toDto(); we don&#39;t use this to do database updates</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingWithMovies</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingWithMoviesDto</span><span class="p">(</span>
+        <span class="n">rating</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">movies</span> <span class="p">=</span> <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">},</span>
+    <span class="p">)</span>
+</pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<del><span class="c1">//<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></span></del>
+<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
+<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
+<ins></ins>
+<div id="080-parcelize-rating-id"><ins><span class="n">@JvmInline</span> <span class="n">@Parcelize</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Parcelable</span></ins>
+</div></pre>
 </div>
 </details>
 

@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5915,14 +5915,14 @@
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Gauge</span><span class="p">(</span></ins>
-<ins>    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span></ins>
-<ins>    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">value</span><span class="p">:</span> <span class="n">Float</span><span class="p">,</span> <span class="c1">// 0f-1f</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Gauge</span><span class="p">(</span>
+    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span>
+    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span><span class="p">,</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Float</span><span class="p">,</span> <span class="c1">// 0f-1f</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
     <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span> <span class="p">{</span>
         <span class="k">val</span> <span class="py">fillHeight</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">*</span> <span class="n">value</span>
         <span class="c1">// ...</span>
@@ -5945,15 +5945,15 @@ the passed-in value. We compute this (<code>fillHeight</code>) by multiplying th
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span> <span class="p">{</span>
-<ins>        <span class="k">val</span> <span class="py">fillHeight</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">*</span> <span class="n">value</span></ins>
-<ins>        <span class="k">val</span> <span class="py">offsetY</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">-</span> <span class="n">fillHeight</span></ins>
+        <span class="k">val</span> <span class="py">fillHeight</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">*</span> <span class="n">value</span>
+        <span class="k">val</span> <span class="py">offsetY</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">-</span> <span class="n">fillHeight</span>
 
         <span class="c1">// the Stroke we use to paint the outline needs a float value for width</span>
         <span class="c1">// ...</span>
         <span class="n">drawRect</span><span class="p">(</span>
             <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span>
-<ins>            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">offsetY</span><span class="p">),</span></ins>
-<ins>            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">fillHeight</span><span class="p">),</span></ins>
+            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">offsetY</span><span class="p">),</span>
+            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">fillHeight</span><span class="p">),</span>
             <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span> <span class="c1">// this is the default, but I like being explicit for this</span>
         <span class="p">)</span>
         <span class="c1">// ...</span>
@@ -5978,8 +5978,8 @@ value. We're passing in a <code>Dp</code> value for the width, so we need to con
         <span class="c1">// ...</span>
         <span class="k">val</span> <span class="py">offsetY</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">-</span> <span class="n">fillHeight</span>
 
-<ins>        <span class="c1">// the Stroke we use to paint the outline needs a float value for width</span></ins>
-<ins>        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
+        <span class="c1">// the Stroke we use to paint the outline needs a float value for width</span>
+        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
 
         <span class="c1">// draw the filled part of the gauge first</span>
         <span class="c1">// ...</span>
@@ -5987,10 +5987,10 @@ value. We're passing in a <code>Dp</code> value for the width, so we need to con
             <span class="c1">// ...</span>
             <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">.</span><span class="n">Zero</span><span class="p">,</span> <span class="c1">// this is a single reusable value of Offset(0, 0)</span>
             <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span>
-<ins>            <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span></ins>
-<ins>                <span class="n">join</span> <span class="p">=</span> <span class="n">StrokeJoin</span><span class="p">.</span><span class="n">Round</span><span class="p">,</span></ins>
-<ins>                <span class="n">width</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>            <span class="p">),</span></ins>
+            <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span>
+                <span class="n">join</span> <span class="p">=</span> <span class="n">StrokeJoin</span><span class="p">.</span><span class="n">Round</span><span class="p">,</span>
+                <span class="n">width</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+            <span class="p">),</span>
         <span class="p">)</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
@@ -6047,70 +6047,72 @@ undesirable way:</p>
 <p>And we get the desired result when we run:</p>
 <p><img alt="A running gauge" src="images/run.png" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/compose/graphics/gauge/Gauge.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/compose/graphics/gauge/Gauge.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.graphics.gauge</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Size</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.StrokeJoin</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.DrawStyle</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span></ins>
-<ins></ins>
-<div id="020-parameters"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Gauge</span><span class="p">(</span></ins>
-<ins>    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span></ins>
-<ins>    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span></ins>
-<ins>    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span><span class="p">,</span></ins>
-<ins>    <span class="n">value</span><span class="p">:</span> <span class="n">Float</span><span class="p">,</span> <span class="c1">// 0f-1f</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-</div><div id="020-draw"><ins>    <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span> <span class="p">{</span></ins>
-<div id="020-compute-height"><ins>        <span class="k">val</span> <span class="py">fillHeight</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">*</span> <span class="n">value</span></ins>
-<ins>        <span class="k">val</span> <span class="py">offsetY</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">-</span> <span class="n">fillHeight</span></ins>
-</div><ins></ins>
-<div id="020-compute-width"><ins>        <span class="c1">// the Stroke we use to paint the outline needs a float value for width</span></ins>
-<ins>        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span></ins>
-</div><ins></ins>
-<ins>        <span class="c1">// draw the filled part of the gauge first</span></ins>
-<ins>        <span class="n">drawRect</span><span class="p">(</span></ins>
-<ins>            <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span></ins>
-<div id="020-use-height"><ins>            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">offsetY</span><span class="p">),</span></ins>
-<ins>            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">fillHeight</span><span class="p">),</span></ins>
-</div><ins>            <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span> <span class="c1">// this is the default, but I like being explicit for this</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins></ins>
-<ins>        <span class="c1">// draw the outline second - this allows the border to overlap</span></ins>
-<ins>        <span class="c1">// Compose uses a &quot;painter&#39;s algorithm&quot; for drawing - later draws appear</span></ins>
-<ins>        <span class="c1">//    on top of earlier draws, much like paint added later in on top of</span></ins>
-<ins>        <span class="c1">//    older paint</span></ins>
-<ins>        <span class="n">drawRect</span><span class="p">(</span></ins>
-<ins>            <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span></ins>
-<ins>            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">.</span><span class="n">Zero</span><span class="p">,</span> <span class="c1">// this is a single reusable value of Offset(0, 0)</span></ins>
-<ins>            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span></ins>
-<div id="020-use-width"><ins>            <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span></ins>
-<ins>                <span class="n">join</span> <span class="p">=</span> <span class="n">StrokeJoin</span><span class="p">.</span><span class="n">Round</span><span class="p">,</span></ins>
-<ins>                <span class="n">width</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span></ins>
-<ins>            <span class="p">),</span></ins>
-</div><ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-</div><ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.graphics.gauge</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.Canvas</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Offset</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.geometry.Size</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.StrokeJoin</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.DrawStyle</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Fill</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.graphics.drawscope.Stroke</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.platform.LocalDensity</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.Dp</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
+
+<div id="020-parameters"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Gauge</span><span class="p">(</span>
+    <span class="n">outlineColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span>
+    <span class="n">outlineWidth</span><span class="p">:</span> <span class="n">Dp</span><span class="p">,</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Float</span><span class="p">,</span> <span class="c1">// 0f-1f</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+</div><div id="020-draw">    <span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span> <span class="p">{</span>
+<div id="020-compute-height">        <span class="k">val</span> <span class="py">fillHeight</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">*</span> <span class="n">value</span>
+        <span class="k">val</span> <span class="py">offsetY</span> <span class="p">=</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span> <span class="p">-</span> <span class="n">fillHeight</span>
+</div>
+<div id="020-compute-width">        <span class="c1">// the Stroke we use to paint the outline needs a float value for width</span>
+        <span class="k">val</span> <span class="py">outlineWidthPx</span> <span class="p">=</span> <span class="n">outlineWidth</span><span class="p">.</span><span class="n">toPx</span><span class="p">()</span>
+</div>
+        <span class="c1">// draw the filled part of the gauge first</span>
+        <span class="n">drawRect</span><span class="p">(</span>
+            <span class="n">color</span> <span class="p">=</span> <span class="n">fillColor</span><span class="p">,</span>
+<div id="020-use-height">            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span> <span class="n">offsetY</span><span class="p">),</span>
+            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">fillHeight</span><span class="p">),</span>
+</div>            <span class="n">style</span> <span class="p">=</span> <span class="n">Fill</span><span class="p">,</span> <span class="c1">// this is the default, but I like being explicit for this</span>
+        <span class="p">)</span>
+
+        <span class="c1">// draw the outline second - this allows the border to overlap</span>
+        <span class="c1">// Compose uses a &quot;painter&#39;s algorithm&quot; for drawing - later draws appear</span>
+        <span class="c1">//    on top of earlier draws, much like paint added later in on top of</span>
+        <span class="c1">//    older paint</span>
+        <span class="n">drawRect</span><span class="p">(</span>
+            <span class="n">color</span> <span class="p">=</span> <span class="n">outlineColor</span><span class="p">,</span>
+            <span class="n">topLeft</span> <span class="p">=</span> <span class="n">Offset</span><span class="p">.</span><span class="n">Zero</span><span class="p">,</span> <span class="c1">// this is a single reusable value of Offset(0, 0)</span>
+            <span class="n">size</span> <span class="p">=</span> <span class="n">Size</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span>
+<div id="020-use-width">            <span class="n">style</span> <span class="p">=</span> <span class="n">Stroke</span><span class="p">(</span>
+                <span class="n">join</span> <span class="p">=</span> <span class="n">StrokeJoin</span><span class="p">.</span><span class="n">Round</span><span class="p">,</span>
+                <span class="n">width</span> <span class="p">=</span> <span class="n">outlineWidthPx</span><span class="p">,</span>
+            <span class="p">),</span>
+</div>        <span class="p">)</span>
+    <span class="p">}</span>
+</div><span class="p">}</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/compose/graphics/gauge/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/compose/graphics/gauge/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.compose.graphics.gauge</span>
 

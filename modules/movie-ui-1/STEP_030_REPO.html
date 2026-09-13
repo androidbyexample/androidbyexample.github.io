@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6030,10 +6030,10 @@
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
 <span class="c1">// ...</span>
-<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.0&quot;</span>
-<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.06.01&quot;</span>
-<ins><span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.4&quot;</span></ins>
-<ins><span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0-rc01&quot;</span></ins>
+<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.10&quot;</span>
+<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.08.00&quot;</span>
+<ins><span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.7&quot;</span></ins>
+<ins><span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span></ins>
 
 <span class="k">[libraries]</span>
 <span class="c1">// ...</span>
@@ -6082,13 +6082,13 @@ the case of a library, no external users can create new subclasses or implementa
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
-<ins><span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span></ins>
-<ins></ins>
-<ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">MovieList</span><span class="p">:</span> <span class="n">Screen</span></ins>
-<ins></ins>
-<ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">):</span> <span class="n">Screen</span></ins></pre>
+<span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span>
+
+<span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">object</span> <span class="nc">MovieList</span><span class="p">:</span> <span class="n">Screen</span>
+
+<span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">):</span> <span class="n">Screen</span></pre>
 </div>
 </details>
 
@@ -6142,16 +6142,16 @@ default to <code>Modifier</code>.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Text</span><span class="p">(</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie Display: ${movie.title}&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
+    <span class="n">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Text</span><span class="p">(</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie Display: ${movie.title}&quot;</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6161,19 +6161,19 @@ default to <code>Modifier</code>.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MovieListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">Movie</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Text</span><span class="p">(</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie List&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span></ins>
-<ins>            <span class="n">onMovieClicked</span><span class="p">(</span><span class="n">movies</span><span class="p">[</span><span class="m">0</span><span class="p">])</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MovieListUi</span><span class="p">(</span>
+    <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">Movie</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Text</span><span class="p">(</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie List&quot;</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span>
+            <span class="n">onMovieClicked</span><span class="p">(</span><span class="n">movies</span><span class="p">[</span><span class="m">0</span><span class="p">])</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6197,14 +6197,14 @@ widget for our application, where clicking a movie in the widget takes us to tha
 Unfortunately, if we use <code>rememberNavBackStack()</code>, it would be impossible to distinguish between
 using the saved back stack and a new explicit back stack to jump to a movie.</p>
 <p>To make navigation work properly later, we'll explicitly manage the back stack.</p>
-<pre><code>!!! note
-
-    Android can hibernate an app at any time to reclaim RAM. This typically can happen when a
-    user switches to the home screen or another app (but doesn't _have_ to happen). You may
-    not see it when running your apps. Unless you turn on the "Don't Keep Activities" option
-    under Developer Options. I recommend you test apps with this option, go to the home screen
-    and then click on the app icon to go back in.
-</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Android can hibernate an app at any time to reclaim RAM. This typically can happen when a
+user switches to the home screen or another app (but doesn't <em>have</em> to happen). You may
+not see it when running your apps. Unless you turn on the "Don't Keep Activities" option
+under Developer Options. I recommend you test apps with this option, go to the home screen
+and then click on the app icon to go back in.</p>
+</div>
 <p>First, we need to give the <code>MovieViewModel</code> a way to save/restore the back stack state when an
 app is hibernated.</p>
 <details class="example" open>
@@ -6270,43 +6270,43 @@ screen.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.MovieViewModel</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3AdaptiveApi</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Ui</span><span class="p">(</span></ins>
-<ins>    <span class="n">viewModel</span><span class="p">:</span> <span class="n">MovieViewModel</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">listDetailStrategy</span> <span class="p">=</span> <span class="n">rememberListDetailSceneStrategy</span><span class="p">&lt;</span><span class="n">Screen</span><span class="p">&gt;()</span></ins>
-<ins></ins>
-<ins>    <span class="k">val</span> <span class="py">backStack</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">MovieList</span><span class="p">))</span></ins>
-<ins></ins>
-<ins>    <span class="n">NavDisplay</span><span class="p">(</span></ins>
-<ins>        <span class="n">backStack</span> <span class="p">=</span> <span class="n">backStack</span><span class="p">,</span></ins>
-<ins>        <span class="n">onBack</span> <span class="p">=</span> <span class="n">viewModel</span><span class="o">::</span><span class="n">popScreen</span><span class="p">,</span></ins>
-<ins>        <span class="n">sceneStrategies</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">listDetailStrategy</span><span class="p">),</span></ins>
-<ins>        <span class="n">entryProvider</span> <span class="p">=</span> <span class="n">entryProvider</span> <span class="p">{</span></ins>
-<ins>            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieList</span><span class="p">&gt;(</span></ins>
-<ins>                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">listPane</span><span class="p">()</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">MovieListUi</span><span class="p">(</span></ins>
-<ins>                    <span class="n">movies</span> <span class="p">=</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span></ins>
-<ins>                    <span class="n">onMovieClicked</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span></ins>
-<ins>                        <span class="n">viewModel</span><span class="p">.</span><span class="n">pushScreen</span><span class="p">(</span><span class="n">MovieDisplay</span><span class="p">(</span><span class="n">movie</span><span class="p">))</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieDisplay</span><span class="p">&gt;(</span></ins>
-<ins>                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">detailPane</span><span class="p">()</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span> <span class="n">key</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">MovieDisplayUi</span><span class="p">(</span></ins>
-<ins>                    <span class="n">movie</span> <span class="p">=</span> <span class="n">key</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3AdaptiveApi</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Ui</span><span class="p">(</span>
+    <span class="n">viewModel</span><span class="p">:</span> <span class="n">MovieViewModel</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">listDetailStrategy</span> <span class="p">=</span> <span class="n">rememberListDetailSceneStrategy</span><span class="p">&lt;</span><span class="n">Screen</span><span class="p">&gt;()</span>
+
+    <span class="k">val</span> <span class="py">backStack</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">MovieList</span><span class="p">))</span>
+
+    <span class="n">NavDisplay</span><span class="p">(</span>
+        <span class="n">backStack</span> <span class="p">=</span> <span class="n">backStack</span><span class="p">,</span>
+        <span class="n">onBack</span> <span class="p">=</span> <span class="n">viewModel</span><span class="o">::</span><span class="n">popScreen</span><span class="p">,</span>
+        <span class="n">sceneStrategies</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">listDetailStrategy</span><span class="p">),</span>
+        <span class="n">entryProvider</span> <span class="p">=</span> <span class="n">entryProvider</span> <span class="p">{</span>
+            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieList</span><span class="p">&gt;(</span>
+                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">listPane</span><span class="p">()</span>
+            <span class="p">)</span> <span class="p">{</span>
+                <span class="n">MovieListUi</span><span class="p">(</span>
+                    <span class="n">movies</span> <span class="p">=</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span>
+                    <span class="n">onMovieClicked</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span>
+                        <span class="n">viewModel</span><span class="p">.</span><span class="n">pushScreen</span><span class="p">(</span><span class="n">MovieDisplay</span><span class="p">(</span><span class="n">movie</span><span class="p">))</span>
+                    <span class="p">},</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieDisplay</span><span class="p">&gt;(</span>
+                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">detailPane</span><span class="p">()</span>
+            <span class="p">)</span> <span class="p">{</span> <span class="n">key</span> <span class="p">-&gt;</span>
+                <span class="n">MovieDisplayUi</span><span class="p">(</span>
+                    <span class="n">movie</span> <span class="p">=</span> <span class="n">key</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6378,9 +6378,11 @@ we can see both list and detail screens side-by-side (after clicking the "Movie 
 <p><img alt="Both Screens" src="images/both-wide.png" width="500" /></p>
 <p>The <code>NavDisplay</code> manages which screens are shown.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/build.gradle.kts</summary>
+<summary>CHANGED: app/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
@@ -6444,7 +6446,7 @@ we can see both list and detail screens side-by-side (after clicking the "Movie 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6504,7 +6506,7 @@ we can see both list and detail screens side-by-side (after clicking the "Movie 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6542,145 +6544,145 @@ we can see both list and detail screens side-by-side (after clicking the "Movie 
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span></ins>
-<ins></ins>
-<div id="030-movie-display"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Text</span><span class="p">(</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie Display: ${movie.title}&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
+
+<div id="030-movie-display"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
+    <span class="n">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Text</span><span class="p">(</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie Display: ${movie.title}&quot;</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.clickable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span></ins>
-<ins></ins>
-<div id="030-movie-list"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">MovieListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">Movie</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Text</span><span class="p">(</span></ins>
-<ins>        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie List&quot;</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span></ins>
-<ins>            <span class="n">onMovieClicked</span><span class="p">(</span><span class="n">movies</span><span class="p">[</span><span class="m">0</span><span class="p">])</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.clickable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
+
+<div id="030-movie-list"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">MovieListUi</span><span class="p">(</span>
+    <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">Movie</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">Movie</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Text</span><span class="p">(</span>
+        <span class="n">text</span> <span class="p">=</span> <span class="s">&quot;Movie List&quot;</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">.</span><span class="n">clickable</span> <span class="p">{</span>
+            <span class="n">onMovieClicked</span><span class="p">(</span><span class="n">movies</span><span class="p">[</span><span class="m">0</span><span class="p">])</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">android.os.Parcelable</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></ins>
-<ins></ins>
-<div id="030-create-screen-state"><ins><span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span></ins>
-<ins></ins>
-<ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">object</span> <span class="nc">MovieList</span><span class="p">:</span> <span class="n">Screen</span></ins>
-<ins></ins>
-<ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">):</span> <span class="n">Screen</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">android.os.Parcelable</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.Movie</span>
+<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
+
+<div id="030-create-screen-state"><span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span>
+
+<span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">object</span> <span class="nc">MovieList</span><span class="p">:</span> <span class="n">Screen</span>
+
+<span class="n">@Parcelize</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">Movie</span><span class="p">):</span> <span class="n">Screen</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.lifecycle.compose.collectAsStateWithLifecycle</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.navigation3.runtime.entryProvider</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.navigation3.ui.NavDisplay</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.MovieViewModel</span></ins>
-<ins></ins>
-<div id="030-starter-ui"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3AdaptiveApi</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">Ui</span><span class="p">(</span></ins>
-<ins>    <span class="n">viewModel</span><span class="p">:</span> <span class="n">MovieViewModel</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">listDetailStrategy</span> <span class="p">=</span> <span class="n">rememberListDetailSceneStrategy</span><span class="p">&lt;</span><span class="n">Screen</span><span class="p">&gt;()</span></ins>
-<ins></ins>
-<ins>    <span class="k">val</span> <span class="py">backStack</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">MovieList</span><span class="p">))</span></ins>
-<ins></ins>
-<ins>    <span class="n">NavDisplay</span><span class="p">(</span></ins>
-<ins>        <span class="n">backStack</span> <span class="p">=</span> <span class="n">backStack</span><span class="p">,</span></ins>
-<ins>        <span class="n">onBack</span> <span class="p">=</span> <span class="n">viewModel</span><span class="o">::</span><span class="n">popScreen</span><span class="p">,</span></ins>
-<ins>        <span class="n">sceneStrategies</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">listDetailStrategy</span><span class="p">),</span></ins>
-<ins>        <span class="n">entryProvider</span> <span class="p">=</span> <span class="n">entryProvider</span> <span class="p">{</span></ins>
-<ins>            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieList</span><span class="p">&gt;(</span></ins>
-<ins>                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">listPane</span><span class="p">()</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span></ins>
-<ins>                <span class="n">MovieListUi</span><span class="p">(</span></ins>
-<ins>                    <span class="n">movies</span> <span class="p">=</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span></ins>
-<ins>                    <span class="n">onMovieClicked</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span></ins>
-<ins>                        <span class="n">viewModel</span><span class="p">.</span><span class="n">pushScreen</span><span class="p">(</span><span class="n">MovieDisplay</span><span class="p">(</span><span class="n">movie</span><span class="p">))</span></ins>
-<ins>                    <span class="p">},</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieDisplay</span><span class="p">&gt;(</span></ins>
-<ins>                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">detailPane</span><span class="p">()</span></ins>
-<ins>            <span class="p">)</span> <span class="p">{</span> <span class="n">key</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">MovieDisplayUi</span><span class="p">(</span></ins>
-<ins>                    <span class="n">movie</span> <span class="p">=</span> <span class="n">key</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.lifecycle.compose.collectAsStateWithLifecycle</span>
+<span class="k">import</span> <span class="nn">androidx.navigation3.runtime.entryProvider</span>
+<span class="k">import</span> <span class="nn">androidx.navigation3.ui.NavDisplay</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.MovieViewModel</span>
+
+<div id="030-starter-ui"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3AdaptiveApi</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">Ui</span><span class="p">(</span>
+    <span class="n">viewModel</span><span class="p">:</span> <span class="n">MovieViewModel</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">listDetailStrategy</span> <span class="p">=</span> <span class="n">rememberListDetailSceneStrategy</span><span class="p">&lt;</span><span class="n">Screen</span><span class="p">&gt;()</span>
+
+    <span class="k">val</span> <span class="py">backStack</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">backStackFlow</span><span class="p">.</span><span class="n">collectAsStateWithLifecycle</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">MovieList</span><span class="p">))</span>
+
+    <span class="n">NavDisplay</span><span class="p">(</span>
+        <span class="n">backStack</span> <span class="p">=</span> <span class="n">backStack</span><span class="p">,</span>
+        <span class="n">onBack</span> <span class="p">=</span> <span class="n">viewModel</span><span class="o">::</span><span class="n">popScreen</span><span class="p">,</span>
+        <span class="n">sceneStrategies</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">listDetailStrategy</span><span class="p">),</span>
+        <span class="n">entryProvider</span> <span class="p">=</span> <span class="n">entryProvider</span> <span class="p">{</span>
+            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieList</span><span class="p">&gt;(</span>
+                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">listPane</span><span class="p">()</span>
+            <span class="p">)</span> <span class="p">{</span>
+                <span class="n">MovieListUi</span><span class="p">(</span>
+                    <span class="n">movies</span> <span class="p">=</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span>
+                    <span class="n">onMovieClicked</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span>
+                        <span class="n">viewModel</span><span class="p">.</span><span class="n">pushScreen</span><span class="p">(</span><span class="n">MovieDisplay</span><span class="p">(</span><span class="n">movie</span><span class="p">))</span>
+                    <span class="p">},</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">entry</span><span class="p">&lt;</span><span class="n">MovieDisplay</span><span class="p">&gt;(</span>
+                <span class="n">metadata</span> <span class="p">=</span> <span class="n">ListDetailSceneStrategy</span><span class="p">.</span><span class="n">detailPane</span><span class="p">()</span>
+            <span class="p">)</span> <span class="p">{</span> <span class="n">key</span> <span class="p">-&gt;</span>
+                <span class="n">MovieDisplayUi</span><span class="p">(</span>
+                    <span class="n">movie</span> <span class="p">=</span> <span class="n">key</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+                    <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/libs.versions.toml</summary>
+<summary>CHANGED: gradle/libs.versions.toml</summary>
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
-<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.2.1&quot;</span>
+<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.4.0&quot;</span>
 <span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.19.0&quot;</span>
 <span class="n">junit</span> <span class="o">=</span> <span class="s">&quot;4.13.2&quot;</span>
 <span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span>
 <span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.7.0&quot;</span>
 <span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.11.0&quot;</span>
 <span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.13.0&quot;</span>
-<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.0&quot;</span>
-<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.06.01&quot;</span>
-<div id="030-toml-versions"><ins><span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.4&quot;</span></ins>
-<ins><span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0-rc01&quot;</span></ins>
+<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.10&quot;</span>
+<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.08.00&quot;</span>
+<div id="030-toml-versions"><ins><span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.7&quot;</span></ins>
+<ins><span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span></ins>
 </div>
 <span class="k">[libraries]</span>
 <span class="n">androidx-core-ktx</span> <span class="o">=</span> <span class="p">{</span> <span class="n">group</span> <span class="o">=</span> <span class="s">&quot;androidx.core&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s">&quot;core-ktx&quot;</span><span class="p">,</span> <span class="n">version</span><span class="p">.</span><span class="n">ref</span> <span class="o">=</span> <span class="s">&quot;coreKtx&quot;</span> <span class="p">}</span>

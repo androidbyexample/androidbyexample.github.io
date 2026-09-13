@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5924,7 +5924,7 @@ top bar is clicked. When called, we'll pass the set of selected ids.</p>
     <span class="c1">// ...</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
     <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6055,11 +6055,11 @@ set up in <code>Ui</code>.</p>
     <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span>
 
 <ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieEntityId</span><span class="p">&gt;)</span></ins>
 <ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorEntityId</span><span class="p">&gt;)</span></ins>
 <ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingEntityId</span><span class="p">&gt;)</span></ins>
 
     <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span>
     <span class="c1">// ...</span>
@@ -6076,9 +6076,9 @@ set up in <code>Ui</code>.</p>
     <span class="c1">// ...</span>
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span>
 
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span></ins>
 
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span>
 <span class="p">}</span></pre>
@@ -6096,9 +6096,12 @@ set up in <code>Ui</code>.</p>
     <span class="c1">// ...</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
 
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
+<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
+<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
+<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
 
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span>
     <span class="c1">// ...</span>
@@ -6106,6 +6109,22 @@ set up in <code>Ui</code>.</p>
 </div>
 </details>
 
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When doing this conversion of the set of ids, I'm using <code>asSequence()</code>. It doesn't make
+much difference here, but I wanted to demonstrate and explain its use.
+When we call <code>id.map {...}</code> on a set, it creates a new list to contain the results.
+We then have to call <code>toSet()</code> to convert it back to a set. That intermediate list then
+will get garbage-collected.</p>
+<p>Calling <code>asSequence()</code> shifts the processing into a pipeline of actions on each item in turn.
+You're more limited on which actions you can call, but there are no intermediate data structures
+created. The call to <code>toSet()</code> on the sequence acts as a sink to capture the output. It places
+each item in the new set in turn. If you have a pipeline of many actions that all would
+normally create intermediate lists, and those lists may be large, this can result in a good
+savings of creating and garbage-collecting all those intermediate lists.</p>
+<p>In this case, this is likely a rarely-called action on a small set of ids, so it really
+won't make a noticeable difference.</p>
+</div>
 <p>They'll automatically be passed through the view model (because we delegated <code>MovieRepository</code>).</p>
 <p>Add <code>deleteSelectedXXX</code> functions for movies, actors and ratings to the view model.</p>
 <div class="admonition note">
@@ -6125,17 +6144,17 @@ canceled when the user leaves the screen.</p>
     <span class="c1">// ...</span>
     <span class="p">}</span>
 
-<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
@@ -6191,9 +6210,11 @@ movie list. When the database has been changed, the <code>getMoviesFlow</code> q
 results emitted to the same <code>Flow</code>. The <code>Ui</code> collects the <code>Flow</code> into Compose state. Compose
 detects the state change and recomposes the UI. Poof!</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6204,8 +6225,11 @@ detects the state change and recomposes the UI. Poof!</p>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewModelScope</span>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewmodel.initializer</span>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewmodel.viewModelFactory</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDatabaseRepository</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieRepository</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.MovieList</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.Screen</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
@@ -6235,17 +6259,17 @@ detects the state change and recomposes the UI. Poof!</p>
         <span class="p">}</span>
     <span class="p">}</span>
 
-<div id="050-vm-delete-selected-x"><ins>    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<div id="050-vm-delete-selected-x"><ins>    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
 <ins>    <span class="p">}</span></ins>
-<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
+<ins>    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">{</span></ins>
 <ins>        <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span></ins>
 <ins>            <span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
 <ins>        <span class="p">}</span></ins>
@@ -6269,7 +6293,7 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieListUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6303,6 +6327,7 @@ detects the state change and recomposes the UI. Poof!</p>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
@@ -6310,12 +6335,12 @@ detects the state change and recomposes the UI. Poof!</p>
     <span class="n">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
     <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieDto</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-<div id="050-delete-movies-param"><ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<div id="050-delete-movies-param"><ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 </div>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
-<div id="040-selection-data">    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span>
+<div id="040-selection-data">    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;()}</span>
 
-    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
             <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span>
         <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -6460,7 +6485,7 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6521,37 +6546,37 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/arrow_back_24.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/arrow_back_24.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m313,520 l224,224 -57,56 -320,-320 320,-320 57,56 -224,224h487v80L313,520Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;m313,520 l224,224 -57,56 -320,-320 320,-320 57,56 -224,224h487v80L313,520Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/delete_24.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/delete_24.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M280,840q-33,0 -56.5,-23.5T200,760v-520h-40v-80h200v-40h240v40h200v80h-40v520q0,33 -23.5,56.5T680,840L280,840ZM680,240L280,240v520h400v-520ZM360,680h80v-360h-80v360ZM520,680h80v-360h-80v360ZM280,240v520,-520Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;M280,840q-33,0 -56.5,-23.5T200,760v-520h-40v-80h200v-40h240v40h200v80h-40v520q0,33 -23.5,56.5T680,840L280,840ZM680,240L280,240v520h400v-520ZM360,680h80v-360h-80v360ZM520,680h80v-360h-80v360ZM280,240v520,-520Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
 <del><span class="c1">//  <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Movies<span class="nt">&lt;/string&gt;</span></span></del>
@@ -6571,7 +6596,7 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: data/src/main/java/com/androidbyexample/movies/data/MovieDao.kt</summary>
+<summary>CHANGED: data/src/main/java/com/androidbyexample/movies/data/MovieDao.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.data</span>
 
@@ -6592,13 +6617,13 @@ detects the state change and recomposes the UI. Poof!</p>
 
     <span class="n">@Transaction</span>
     <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM RatingEntity WHERE id = :id&quot;</span><span class="p">)</span>
-    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMovies</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingEntityId</span><span class="p">):</span> <span class="n">RatingWithMovies</span>
     <span class="n">@Transaction</span>
     <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM ActorEntity WHERE id = :id&quot;</span><span class="p">)</span>
-    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmography</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorEntityId</span><span class="p">):</span> <span class="n">ActorWithFilmography</span>
     <span class="n">@Transaction</span>
     <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;SELECT * FROM MovieEntity WHERE id = :id&quot;</span><span class="p">)</span>
-    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCast</span>
+    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieEntityId</span><span class="p">):</span> <span class="n">MovieWithCast</span>
 
     <span class="n">@Insert</span>
     <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">ratings</span><span class="p">:</span> <span class="n">RatingEntity</span><span class="p">)</span>
@@ -6610,11 +6635,11 @@ detects the state change and recomposes the UI. Poof!</p>
     <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="k">vararg</span> <span class="n">roles</span><span class="p">:</span> <span class="n">RoleEntity</span><span class="p">)</span>
 <ins></ins>
 <div id="050-dao-delete-by-ids"><ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieEntityId</span><span class="p">&gt;)</span></ins>
 <ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM ActorEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorEntityId</span><span class="p">&gt;)</span></ins>
 <ins>    <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM RatingEntity WHERE id IN (:ids)&quot;</span><span class="p">)</span></ins>
-<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingEntityId</span><span class="p">&gt;)</span></ins>
 </div><ins></ins>
     <span class="n">@Query</span><span class="p">(</span><span class="s">&quot;DELETE FROM MovieEntity&quot;</span><span class="p">)</span>
     <span class="k">abstract</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">clearMovies</span><span class="p">()</span>
@@ -6631,34 +6656,34 @@ detects the state change and recomposes the UI. Poof!</p>
         <span class="n">clearRoles</span><span class="p">()</span>
         <span class="n">clearRatings</span><span class="p">()</span>
         <span class="n">insert</span><span class="p">(</span>
-            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r0&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span>
-            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r1&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span>
-            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r2&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span>
-            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r3&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span>
-            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="s">&quot;r4&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r0&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;Not Rated&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Not yet rated&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r1&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;G&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;General Audiences&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r2&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Parental Guidance Suggested&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r3&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;PG-13&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Unsuitable for those under 13&quot;</span><span class="p">),</span>
+            <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="s">&quot;r4&quot;</span><span class="p">),</span> <span class="n">name</span> <span class="p">=</span> <span class="s">&quot;R&quot;</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="s">&quot;Restricted - 17 and older&quot;</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="n">insert</span><span class="p">(</span>
-            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
-            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span>
-            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
-            <span class="n">MovieEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="s">&quot;The Transporter&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a guy in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="s">&quot;Transporter 2&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham kicks a bunch of guys in the face&quot;</span><span class="p">,</span> <span class="s">&quot;r4&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs and Shaw&quot;</span><span class="p">,</span> <span class="s">&quot;Cars, Explosions and Stuff&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
+            <span class="n">MovieEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="s">&quot;Jumanji - Welcome to the Jungle&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock smolders&quot;</span><span class="p">,</span> <span class="s">&quot;r3&quot;</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="n">insert</span><span class="p">(</span>
-            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span>
-            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span>
-            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span>
-            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span>
-            <span class="n">ActorEntity</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Jason Statham&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;The Rock&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Shu Qi&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Amber Valletta&quot;</span><span class="p">),</span>
+            <span class="n">ActorEntity</span><span class="p">(</span><span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Kevin Hart&quot;</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="n">insert</span><span class="p">(</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">,</span> <span class="s">&quot;a3&quot;</span><span class="p">,</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">,</span> <span class="s">&quot;a4&quot;</span><span class="p">,</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">,</span> <span class="s">&quot;a1&quot;</span><span class="p">,</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a2&quot;</span><span class="p">,</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
-            <span class="n">RoleEntity</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">,</span> <span class="s">&quot;a5&quot;</span><span class="p">,</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m1&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a3&quot;</span><span class="p">),</span> <span class="s">&quot;Lai&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Frank Martin&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m2&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a4&quot;</span><span class="p">),</span> <span class="s">&quot;Audrey Billings&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Hobbs&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m3&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">),</span> <span class="s">&quot;Shaw&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a2&quot;</span><span class="p">),</span> <span class="s">&quot;Spencer&quot;</span><span class="p">,</span> <span class="m">1</span><span class="p">),</span>
+            <span class="n">RoleEntity</span><span class="p">(</span><span class="n">MovieEntityId</span><span class="p">(</span><span class="s">&quot;m4&quot;</span><span class="p">),</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="s">&quot;a5&quot;</span><span class="p">),</span> <span class="s">&quot;Fridge&quot;</span><span class="p">,</span> <span class="m">2</span><span class="p">),</span>
         <span class="p">)</span>
     <span class="p">}</span>
 <span class="p">}</span>
@@ -6666,7 +6691,7 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
@@ -6694,19 +6719,22 @@ detects the state change and recomposes the UI. Poof!</p>
             <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span>
                 <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
             <span class="p">}</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
-    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
-        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
 <ins></ins>
-<div id="050-passthrough"><ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span></ins>
+<div id="050-passthrough"><ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
+<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
+<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span></ins>
+<ins>        <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">.</span><span class="n">asSequence</span><span class="p">().</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()</span> <span class="p">}.</span><span class="n">toSet</span><span class="p">())</span></ins>
 </div><ins></ins>
     <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span>
 
@@ -6719,7 +6747,7 @@ detects the state change and recomposes the UI. Poof!</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieRepository.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieRepository.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
@@ -6729,16 +6757,16 @@ detects the state change and recomposes the UI. Poof!</p>
     <span class="k">val</span> <span class="py">ratingsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;&gt;</span>
     <span class="k">val</span> <span class="py">moviesFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span>
     <span class="k">val</span> <span class="py">actorsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;&gt;</span>
-    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span>
-    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span>
-    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span>
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span>
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span>
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span>
 <ins></ins>
-<div id="050-repo-delete-by-ids"><ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span></ins>
+<div id="050-repo-delete-by-ids"><ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span></ins>
+<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span></ins>
 </div><ins></ins>
     <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span>
 <span class="p">}</span>

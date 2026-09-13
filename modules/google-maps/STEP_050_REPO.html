@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5917,28 +5917,28 @@ Creating a new @Composable to hold the map, we can set up parameters</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
 
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span></ins>
-<ins>    <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span></ins>
-<ins>    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
-<ins>        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="n">GoogleMap</span><span class="p">(</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span></ins>
-<ins>            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span></ins>
-<ins>            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span></ins>
-<ins>                <span class="k">true</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
+    <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
+    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+
+    <span class="n">GoogleMap</span><span class="p">(</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
+            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
+            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span>
+                <span class="k">true</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -5987,46 +5987,48 @@ we'll see the marker:</p>
 <p>If you tap on the marker, its description is displayed and the map centers on the marker:</p>
 <p><img alt="Marker Description" src="screenshots/marker-3.png" width="400" /></p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span></ins>
-<ins></ins>
-<div id="050-new-map-composable"><ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span></ins>
-<ins>    <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span></ins>
-<ins>    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span></ins>
-<ins>        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span></ins>
-<ins></ins>
-<ins>    <span class="n">GoogleMap</span><span class="p">(</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span></ins>
-<ins>            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span></ins>
-<ins>            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span></ins>
-<ins>                <span class="k">true</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.LatLng</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.GoogleMap</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.MarkerInfoWindowContent</span>
+<span class="k">import</span> <span class="nn">com.google.maps.android.compose.rememberUpdatedMarkerState</span>
+
+<div id="050-new-map-composable"><span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">GoogleMapDisplay</span><span class="p">(</span>
+    <span class="n">place</span><span class="p">:</span> <span class="n">LatLng</span><span class="p">,</span>
+    <span class="n">placeDescription</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">placeState</span> <span class="p">=</span>
+        <span class="n">rememberUpdatedMarkerState</span><span class="p">(</span><span class="n">position</span> <span class="p">=</span> <span class="n">place</span><span class="p">)</span>
+
+    <span class="n">GoogleMap</span><span class="p">(</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="n">MarkerInfoWindowContent</span><span class="p">(</span>
+            <span class="n">state</span> <span class="p">=</span> <span class="n">placeState</span><span class="p">,</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">placeDescription</span><span class="p">,</span>
+            <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">placeState</span><span class="p">.</span><span class="n">showInfoWindow</span><span class="p">()</span>
+                <span class="k">true</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/MainActivity.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 

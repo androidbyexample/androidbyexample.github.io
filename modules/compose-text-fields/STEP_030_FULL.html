@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6160,6 +6160,13 @@ below.</p>
 </code></pre></div>
 <h2 id="saving-on-pressing-back">Saving on Pressing Back</h2>
 <p>Alternatively, we could autosave when the user presses back.</p>
+<div class="admonition note annotate">
+<p class="admonition-title">Note</p>
+<p>Press the (1) buttons to show explanations of the line</p>
+</div>
+<ol>
+<li>Annotation button</li>
+</ol>
 <div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
 <span class="nd">@Composable</span>
 <span class="kd">fun</span><span class="w"> </span><span class="nf">PersonEditScreen</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
@@ -6171,14 +6178,15 @@ below.</p>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">interceptToSave</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
-<span class="w">    </span><span class="n">BackHandler</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interceptToSave</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// AAA</span>
-<span class="w">        </span><span class="n">updatePerson</span><span class="p">()</span><span class="w">                                                  </span><span class="c1">// BBB</span>
-<span class="w">        </span><span class="n">interceptToSave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                                         </span><span class="c1">// CCC</span>
-<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w">                                                  </span><span class="c1">// DDD     </span>
-<span class="w">            </span><span class="c1">// wait for next recomposition to remove the back handler</span>
-<span class="w">            </span><span class="c1">// before sending the back event to actually get out</span>
-<span class="w">            </span><span class="n">awaitFrame</span><span class="p">()</span><span class="w">                                                </span><span class="c1">// EEE</span>
-<span class="w">            </span><span class="n">backDispatcher</span><span class="o">?.</span><span class="na">onBackPressed</span><span class="p">()</span><span class="w">                             </span><span class="c1">// FFF</span>
+<span class="w">    </span><span class="n">BackHandler</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interceptToSave</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// (1)</span>
+<span class="w">        </span><span class="n">updatePerson</span><span class="p">()</span><span class="w">                                         </span><span class="c1">// (2)</span>
+<span class="w">        </span><span class="n">interceptToSave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                                </span><span class="c1">// (3)</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w">                                         </span><span class="c1">// (4)     </span>
+<span class="w">            </span><span class="c1">// wait for next recomposition to remove the back</span>
+<span class="w">            </span><span class="c1">//   handler before sending the back event to</span>
+<span class="w">            </span><span class="c1">//   actually get out</span>
+<span class="w">            </span><span class="n">awaitFrame</span><span class="p">()</span><span class="w">                                       </span><span class="c1">// (5)</span>
+<span class="w">            </span><span class="n">backDispatcher</span><span class="o">?.</span><span class="na">onBackPressed</span><span class="p">()</span><span class="w">                    </span><span class="c1">// (6)</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -6186,40 +6194,14 @@ below.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>This is a little trickier.</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>AAA</td>
-<td>Override the default back handling with a <code>BackHandler</code>. Our override is only enabled if <code>interceptToSave</code> is true</td>
-</tr>
-<tr>
-<td>BBB</td>
-<td>Perform the actual save</td>
-</tr>
-<tr>
-<td>CCC</td>
-<td>We want to exit, so we need to disable our <code>BackHandler</code> or we'll get into an infinite loop when we tell the back dispatcher to go back.</td>
-</tr>
-<tr>
-<td>DDD</td>
-<td>Here's where it gets interesting. The <code>BackHandler</code> won't be disabled until the <em>next</em> recomposition. If we just tell the back dispatcher to go back, we'll keep running the current <code>BackHandler</code>, causing an infinite loop. So we kick off a coroutine to do some work.</td>
-</tr>
-<tr>
-<td>EEE</td>
-<td>The first part of that work is to wait until the next recomposition has finished.</td>
-</tr>
-<tr>
-<td>FFF</td>
-<td>Once we know the recomposition has finished, we know that our <code>BackHandler</code> is no longer registered. We can safely tell the back dispatcher to go back without looping infinitely</td>
-</tr>
-</tbody>
-</table>
+<ol>
+<li>Override the default back handling with a <code>BackHandler</code>. Our override is only enabled if <code>interceptToSave</code> is true</li>
+<li>Perform the actual save</li>
+<li>We want to exit, so we need to disable our <code>BackHandler</code> or we'll get into an infinite loop when we tell the back dispatcher to go back.</li>
+<li>Here's where it gets interesting. The <code>BackHandler</code> won't be disabled until the <em>next</em> recomposition. If we just tell the back dispatcher to go back, we'll keep running the current <code>BackHandler</code>, causing an infinite loop. So we kick off a coroutine to do some work.</li>
+<li>The first part of that work is to wait until the next recomposition has finished.</li>
+<li>Once we know the recomposition has finished, we know that our <code>BackHandler</code> is no longer registered. We can safely tell the back dispatcher to go back without looping infinitely</li>
+</ol>
 <h2 id="saving-as-the-user-types">Saving as the User Types</h2>
 <p>What if we want to save as the user types their values? </p>
 <div class="highlight"><pre><span></span><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>

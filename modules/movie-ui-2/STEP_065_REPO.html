@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5920,7 +5920,7 @@ it's not needed. </p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
     <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
@@ -5940,7 +5940,7 @@ it's not needed. </p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -5977,10 +5977,10 @@ cast list):</p>
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
-    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
-    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
-<ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+    <span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
+    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
+<ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 <ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
@@ -6090,9 +6090,11 @@ cast list):</p>
 
 <p>For now, we pass empty lambdas for <code>onActorClicked</code> and <code>onDeleteSelectedActors</code>.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.helper</span>
 
@@ -6127,14 +6129,15 @@ cast list):</p>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.HasId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.Id</span>
 
 <div id="060-factor-out-list"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<div id="060-list-scaffold-params"><span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<div id="060-list-scaffold-params"><span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
-    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
     <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
     <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
     <span class="n">@StringRes</span> <span class="n">itemContentDescriptionId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
@@ -6142,9 +6145,9 @@ cast list):</p>
 <div id="065-fixed-content-above-parameter"><ins>    <span class="n">fixedContentAbove</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span> <span class="p">=</span> <span class="p">{},</span></ins>
 </div>    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 </div><span class="p">)</span> <span class="p">{</span>
-    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span>
+    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">&gt;()}</span>
 
-    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ID</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
             <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span>
         <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -6205,14 +6208,18 @@ cast list):</p>
                     <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
                         <span class="n">IconButton</span><span class="p">(</span>
                             <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
-                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">toSet</span><span class="p">())</span>
-                                <span class="c1">// NOTE - this is a mutable set, and we need to be sure we just</span>
-                                <span class="c1">//        pass a read-only copy out of here. If we don&#39;t, the</span>
-                                <span class="c1">//        caller could modify the contents AND we set up a race</span>
-                                <span class="c1">//        condition between the clear() call below and the read</span>
-                                <span class="c1">//        of the data in the caller.</span>
+<div id="060-deletion">                                <span class="k">val</span> <span class="py">targetIds</span> <span class="p">=</span>
+                                    <span class="n">selectedIds</span>
+                                        <span class="p">.</span><span class="n">asSequence</span><span class="p">()</span>
+                                        <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">selectedId</span> <span class="p">-&gt;</span>
+                                            <span class="n">items</span><span class="p">.</span><span class="n">find</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">==</span> <span class="n">selectedId</span> <span class="p">}</span><span class="o">?.</span><span class="n">targetId</span>
+                                                <span class="o">?:</span> <span class="k">throw</span> <span class="n">IllegalStateException</span><span class="p">(</span><span class="s">&quot;selected item state out of sync&quot;</span><span class="p">)</span>
+                                        <span class="p">}</span>
+                                        <span class="p">.</span><span class="n">toSet</span><span class="p">()</span>
+
                                 <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
-                            <span class="p">}</span>
+                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">targetIds</span><span class="p">)</span>
+</div>                            <span class="p">}</span>
                         <span class="p">)</span> <span class="p">{</span>
                             <span class="n">Icon</span><span class="p">(</span>
                                 <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span>
@@ -6288,7 +6295,7 @@ cast list):</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6312,6 +6319,8 @@ cast list):</p>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span></ins>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieWithCastDto</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
@@ -6319,10 +6328,10 @@ cast list):</p>
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
-    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
-    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
-<div id="065-new-display-params"><ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+    <span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
+    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
+<div id="065-new-display-params"><ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
+<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 <ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
 </div>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
@@ -6387,7 +6396,7 @@ cast list):</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 

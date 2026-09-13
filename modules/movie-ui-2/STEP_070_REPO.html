@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -6232,37 +6232,38 @@ jumping to a list from any screen (I'll leave that as an "exercise for the inter
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorDto</span></ins>
-<ins></ins>
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ActorListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">actors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actors</span><span class="p">),</span></ins>
-<ins>        <span class="n">items</span> <span class="p">=</span> <span class="n">actors</span><span class="p">,</span></ins>
-<ins>        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onActorClicked</span><span class="p">,</span></ins>
-<ins>        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedActors</span><span class="p">,</span></ins>
-<ins>        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">person_24</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actor</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">actor</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ActorListUi</span><span class="p">(</span>
+    <span class="n">actors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">ListScaffold</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actors</span><span class="p">),</span>
+        <span class="n">items</span> <span class="p">=</span> <span class="n">actors</span><span class="p">,</span>
+        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onActorClicked</span><span class="p">,</span>
+        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedActors</span><span class="p">,</span>
+        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span>
+        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">person_24</span><span class="p">,</span>
+        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actor</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">actor</span> <span class="p">-&gt;</span>
+        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6271,37 +6272,38 @@ jumping to a list from any screen (I'll leave that as an "exercise for the inter
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingDto</span></ins>
-<ins></ins>
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">RatingListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">ratings</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onRatingClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedRatings</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">ratings</span><span class="p">),</span></ins>
-<ins>        <span class="n">items</span> <span class="p">=</span> <span class="n">ratings</span><span class="p">,</span></ins>
-<ins>        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onRatingClicked</span><span class="p">,</span></ins>
-<ins>        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedRatings</span><span class="p">,</span></ins>
-<ins>        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">rating</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">RatingListUi</span><span class="p">(</span>
+    <span class="n">ratings</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onRatingClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">RatingId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedRatings</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">ListScaffold</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">ratings</span><span class="p">),</span>
+        <span class="n">items</span> <span class="p">=</span> <span class="n">ratings</span><span class="p">,</span>
+        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onRatingClicked</span><span class="p">,</span>
+        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedRatings</span><span class="p">,</span>
+        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span>
+        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24</span><span class="p">,</span>
+        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">rating</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span>
+        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6312,52 +6314,52 @@ jumping to a list from any screen (I'll leave that as an "exercise for the inter
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ActorDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchActor</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">ActorWithFilmographyDto</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">var</span> <span class="py">actorWithFilmography</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">ActorWithFilmographyDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
-<ins>    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">actorWithFilmography</span> <span class="p">=</span> <span class="n">fetchActor</span><span class="p">(</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">actorWithFilmography</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">actorWithFilmography</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">items</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">filmography</span><span class="p">,</span></ins>
-<ins>            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">title</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span></ins>
-<ins>                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_starring</span><span class="p">,</span></ins>
-<ins>                    <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">role</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span></ins>
-<ins>                        <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">cast_entry</span><span class="p">,</span></ins>
-<ins>                        <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span></ins>
-<ins>                        <span class="n">role</span><span class="p">.</span><span class="n">movie</span><span class="p">.</span><span class="n">title</span><span class="p">,</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ActorDisplayUi</span><span class="p">(</span>
+    <span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="n">fetchActor</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">ActorWithFilmographyDto</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">actorWithFilmography</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">ActorWithFilmographyDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
+    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">actorWithFilmography</span> <span class="p">=</span> <span class="n">fetchActor</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">actorWithFilmography</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">actorWithFilmography</span> <span class="p">-&gt;</span>
+        <span class="n">ListScaffold</span><span class="p">(</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">items</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">filmography</span><span class="p">,</span>
+            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span>
+            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span>
+            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span>
+            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">title</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span>
+                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_starring</span><span class="p">,</span>
+                    <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">role</span> <span class="p">-&gt;</span>
+                <span class="n">Display</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span>
+                        <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">cast_entry</span><span class="p">,</span>
+                        <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+                        <span class="n">role</span><span class="p">.</span><span class="n">movie</span><span class="p">.</span><span class="n">title</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6367,50 +6369,50 @@ jumping to a list from any screen (I'll leave that as an "exercise for the inter
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">RatingDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchRating</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">RatingWithMoviesDto</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">var</span> <span class="py">ratingWithMovies</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">RatingWithMoviesDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
-<ins>    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">ratingWithMovies</span> <span class="p">=</span> <span class="n">fetchRating</span><span class="p">(</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">ratingWithMovies</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">ratingWithMovies</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">items</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">description</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">description</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span></ins>
-<ins>                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_rated</span><span class="p">,</span></ins>
-<ins>                    <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">title</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">RatingDisplayUi</span><span class="p">(</span>
+    <span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="n">fetchRating</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">RatingId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">RatingWithMoviesDto</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">ratingWithMovies</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">RatingWithMoviesDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
+    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">ratingWithMovies</span> <span class="p">=</span> <span class="n">fetchRating</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">ratingWithMovies</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">ratingWithMovies</span> <span class="p">-&gt;</span>
+        <span class="n">ListScaffold</span><span class="p">(</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">items</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span>
+            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span>
+            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span>
+            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span>
+            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">description</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">description</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span>
+                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_rated</span><span class="p">,</span>
+                    <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span>
+                <span class="n">Display</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">title</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6570,7 +6572,7 @@ screen off the stack, returning to the previous screen.</p>
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
 <span class="p">)</span> <span class="p">{</span>
     <span class="c1">// ...</span>
@@ -6649,10 +6651,10 @@ appears on a list screen. We can do this by making <code>onResetDatabase</code> 
 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="c1">// ...</span>
-    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <del><span class="c1">//  <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
 <ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">(()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">)?,</span></ins>
     <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
@@ -6733,37 +6735,37 @@ movie list on the left.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
 
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">DetailPlaceholder</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">messageId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span></ins>
-<ins>                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span></ins>
-<ins>                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span></ins>
-<ins>                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                <span class="n">title</span> <span class="p">=</span> <span class="p">{},</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Box</span><span class="p">(</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span></ins>
-<ins>                <span class="n">Modifier</span></ins>
-<ins>                    <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span></ins>
-<ins>                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-<ins>            <span class="n">contentAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">Center</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">messageId</span><span class="p">))</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">DetailPlaceholder</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="n">messageId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Scaffold</span><span class="p">(</span>
+        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span>
+                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span>
+                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span>
+                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span>
+            <span class="p">)</span>
+            <span class="n">TopAppBar</span><span class="p">(</span>
+                <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                <span class="n">title</span> <span class="p">=</span> <span class="p">{},</span>
+            <span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+        <span class="n">Box</span><span class="p">(</span>
+            <span class="n">modifier</span> <span class="p">=</span>
+                <span class="n">Modifier</span>
+                    <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+            <span class="n">contentAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">Center</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">messageId</span><span class="p">))</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6825,11 +6827,14 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <span class="p">}</span></pre>
 </div>
 </details>
+
 <p>s</p>
+<hr/>
+<hr/>
 <hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/build.gradle.kts</summary>
+<summary>CHANGED: app/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
@@ -6895,7 +6900,7 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/MovieViewModel.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies</span>
 
@@ -6906,8 +6911,11 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewModelScope</span>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewmodel.initializer</span>
 <span class="k">import</span> <span class="nn">androidx.lifecycle.viewmodel.viewModelFactory</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDatabaseRepository</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieRepository</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.ListScreen</span></ins>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.MovieList</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.screens.Screen</span>
@@ -6948,17 +6956,17 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
         <span class="p">}</span>
     <span class="p">}</span>
 
-<div id="050-vm-delete-selected-x">    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+<div id="050-vm-delete-selected-x">    <span class="k">fun</span> <span class="nf">deleteSelectedMovies</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteMoviesById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
     <span class="p">}</span>
-    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">deleteSelectedActors</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteActorsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
     <span class="p">}</span>
-    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">deleteSelectedRatings</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">{</span>
         <span class="n">viewModelScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
             <span class="n">deleteRatingsById</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="p">}</span>
@@ -6982,7 +6990,7 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/helper/Label.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/helper/Label.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.helper</span>
 
@@ -7015,7 +7023,7 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/helper/ListScaffold.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.helper</span>
 
@@ -7050,14 +7058,15 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <span class="k">import</span> <span class="nn">androidx.compose.ui.unit.dp</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.HasId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.Id</span>
 
 <div id="060-factor-out-list"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
-<div id="060-list-scaffold-params"><span class="k">fun</span> <span class="p">&lt;</span><span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="p">&gt;</span> <span class="nf">ListScaffold</span><span class="p">(</span>
+<div id="060-list-scaffold-params"><span class="k">fun</span> <span class="p">&lt;</span><span class="n">ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">TARGET_ID</span><span class="p">:</span> <span class="n">Id</span>, <span class="n">T</span><span class="p">:</span> <span class="n">HasId</span><span class="err">&lt;</span><span class="n">ID</span>, <span class="n">TARGET_ID</span><span class="p">&gt;</span><span class="err">&gt; </span><span class="nf">ListScaffold</span><span class="p">(</span>
     <span class="n">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="n">items</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
-    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onItemClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">TARGET_ID</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedItems</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">TARGET_ID</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <div id="070-optional-reset"><del><span class="c1">//  <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
 <ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">(()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">)?,</span></ins>
 </div>    <span class="n">@DrawableRes</span> <span class="n">itemIconId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
@@ -7066,9 +7075,9 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <div id="065-fixed-content-above-parameter">    <span class="n">fixedContentAbove</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span> <span class="p">=</span> <span class="p">{},</span>
 </div>    <span class="n">cardContent</span><span class="p">:</span> <span class="n">@Composable</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 </div><span class="p">)</span> <span class="p">{</span>
-    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;()}</span>
+    <span class="k">val</span> <span class="py">selectedIds</span> <span class="p">=</span> <span class="n">rememberSaveable</span> <span class="p">{</span> <span class="n">mutableStateSetOf</span><span class="p">&lt;</span><span class="n">ID</span><span class="p">&gt;()}</span>
 
-    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="nf">onSelectionToggle</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ID</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">id</span> <span class="k">in</span> <span class="n">selectedIds</span><span class="p">)</span> <span class="p">{</span>
             <span class="n">selectedIds</span> <span class="p">-=</span> <span class="n">id</span>
         <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -7131,14 +7140,18 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
                     <span class="n">actions</span> <span class="p">=</span> <span class="p">{</span>
                         <span class="n">IconButton</span><span class="p">(</span>
                             <span class="n">onClick</span> <span class="p">=</span> <span class="p">{</span>
-                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">selectedIds</span><span class="p">.</span><span class="n">toSet</span><span class="p">())</span>
-                                <span class="c1">// NOTE - this is a mutable set, and we need to be sure we just</span>
-                                <span class="c1">//        pass a read-only copy out of here. If we don&#39;t, the</span>
-                                <span class="c1">//        caller could modify the contents AND we set up a race</span>
-                                <span class="c1">//        condition between the clear() call below and the read</span>
-                                <span class="c1">//        of the data in the caller.</span>
+<div id="060-deletion">                                <span class="k">val</span> <span class="py">targetIds</span> <span class="p">=</span>
+                                    <span class="n">selectedIds</span>
+                                        <span class="p">.</span><span class="n">asSequence</span><span class="p">()</span>
+                                        <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">selectedId</span> <span class="p">-&gt;</span>
+                                            <span class="n">items</span><span class="p">.</span><span class="n">find</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">id</span> <span class="p">==</span> <span class="n">selectedId</span> <span class="p">}</span><span class="o">?.</span><span class="n">targetId</span>
+                                                <span class="o">?:</span> <span class="k">throw</span> <span class="n">IllegalStateException</span><span class="p">(</span><span class="s">&quot;selected item state out of sync&quot;</span><span class="p">)</span>
+                                        <span class="p">}</span>
+                                        <span class="p">.</span><span class="n">toSet</span><span class="p">()</span>
+
                                 <span class="n">selectedIds</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
-                            <span class="p">}</span>
+                                <span class="n">onDeleteSelectedItems</span><span class="p">(</span><span class="n">targetIds</span><span class="p">)</span>
+</div>                            <span class="p">}</span>
                         <span class="p">)</span> <span class="p">{</span>
                             <span class="n">Icon</span><span class="p">(</span>
                                 <span class="n">painter</span> <span class="p">=</span> <span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">delete_24</span><span class="p">),</span>
@@ -7215,171 +7228,7 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/ActorDisplayUi.kt</summary>
-<div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.LaunchedEffect</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorWithFilmographyDto</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span></ins>
-<ins></ins>
-<div id="070-actor-display"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ActorDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchActor</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">ActorWithFilmographyDto</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">var</span> <span class="py">actorWithFilmography</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">ActorWithFilmographyDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
-<ins>    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">actorWithFilmography</span> <span class="p">=</span> <span class="n">fetchActor</span><span class="p">(</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">actorWithFilmography</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">actorWithFilmography</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">items</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">filmography</span><span class="p">,</span></ins>
-<ins>            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">title</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span></ins>
-<ins>                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_starring</span><span class="p">,</span></ins>
-<ins>                    <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">role</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span></ins>
-<ins>                        <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">cast_entry</span><span class="p">,</span></ins>
-<ins>                        <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span></ins>
-<ins>                        <span class="n">role</span><span class="p">.</span><span class="n">movie</span><span class="p">.</span><span class="n">title</span><span class="p">,</span></ins>
-<ins>                    <span class="p">)</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
-</div></pre>
-</div>
-</details>
-<details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/ActorListUi.kt</summary>
-<div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<div id="070-actor-list"><ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorDto</span></ins>
-<ins></ins>
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">ActorListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">actors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actors</span><span class="p">),</span></ins>
-<ins>        <span class="n">items</span> <span class="p">=</span> <span class="n">actors</span><span class="p">,</span></ins>
-<ins>        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onActorClicked</span><span class="p">,</span></ins>
-<ins>        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedActors</span><span class="p">,</span></ins>
-<ins>        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">person_24</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actor</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">actor</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
-</div></pre>
-</div>
-</details>
-<details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/DetailPlaceholder.kt</summary>
-<div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Box</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBarDefaults</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Alignment</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins></ins>
-<div id="070-detail-placeholder"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">DetailPlaceholder</span><span class="p">(</span></ins>
-<ins>    <span class="n">@StringRes</span> <span class="n">messageId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">Scaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span></ins>
-<ins>                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span></ins>
-<ins>                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span></ins>
-<ins>                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span></ins>
-<ins>                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>            <span class="n">TopAppBar</span><span class="p">(</span></ins>
-<ins>                <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span></ins>
-<ins>                <span class="n">title</span> <span class="p">=</span> <span class="p">{},</span></ins>
-<ins>            <span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Box</span><span class="p">(</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span></ins>
-<ins>                <span class="n">Modifier</span></ins>
-<ins>                    <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span></ins>
-<ins>                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span></ins>
-<ins>            <span class="n">contentAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">Center</span></ins>
-<ins>        <span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">messageId</span><span class="p">))</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
-</div></pre>
-</div>
-</details>
-<details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/ActorDisplayUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -7396,6 +7245,175 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorWithFilmographyDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
+
+<div id="070-actor-display"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ActorDisplayUi</span><span class="p">(</span>
+    <span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="n">fetchActor</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">ActorWithFilmographyDto</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">actorWithFilmography</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">ActorWithFilmographyDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
+    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">actorWithFilmography</span> <span class="p">=</span> <span class="n">fetchActor</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">actorWithFilmography</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">actorWithFilmography</span> <span class="p">-&gt;</span>
+        <span class="n">ListScaffold</span><span class="p">(</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">items</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">filmography</span><span class="p">,</span>
+            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span>
+            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span>
+            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span>
+            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">title</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span>
+                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_starring</span><span class="p">,</span>
+                    <span class="n">actorWithFilmography</span><span class="p">.</span><span class="n">actor</span><span class="p">.</span><span class="n">name</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">role</span> <span class="p">-&gt;</span>
+                <span class="n">Display</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span>
+                        <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">cast_entry</span><span class="p">,</span>
+                        <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+                        <span class="n">role</span><span class="p">.</span><span class="n">movie</span><span class="p">.</span><span class="n">title</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/ActorListUi.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<div id="070-actor-list"><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">ActorListUi</span><span class="p">(</span>
+    <span class="n">actors</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">ListScaffold</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actors</span><span class="p">),</span>
+        <span class="n">items</span> <span class="p">=</span> <span class="n">actors</span><span class="p">,</span>
+        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onActorClicked</span><span class="p">,</span>
+        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedActors</span><span class="p">,</span>
+        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span>
+        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">person_24</span><span class="p">,</span>
+        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">actor</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">actor</span> <span class="p">-&gt;</span>
+        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/DetailPlaceholder.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.Box</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
+<span class="k">import</span> <span class="nn">androidx.compose.foundation.layout.padding</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.MaterialTheme</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Scaffold</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBar</span>
+<span class="k">import</span> <span class="nn">androidx.compose.material3.TopAppBarDefaults</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+
+<div id="070-detail-placeholder"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">DetailPlaceholder</span><span class="p">(</span>
+    <span class="n">@StringRes</span> <span class="n">messageId</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">Scaffold</span><span class="p">(</span>
+        <span class="n">topBar</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="k">val</span> <span class="py">colors</span> <span class="p">=</span> <span class="n">TopAppBarDefaults</span><span class="p">.</span><span class="n">topAppBarColors</span><span class="p">(</span>
+                <span class="n">containerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">primary</span><span class="p">,</span>
+                <span class="n">scrolledContainerColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">surfaceContainer</span><span class="p">,</span>
+                <span class="n">titleContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">navigationIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onPrimary</span><span class="p">,</span>
+                <span class="n">actionIconContentColor</span> <span class="p">=</span> <span class="n">MaterialTheme</span><span class="p">.</span><span class="n">colorScheme</span><span class="p">.</span><span class="n">onSecondary</span>
+            <span class="p">)</span>
+            <span class="n">TopAppBar</span><span class="p">(</span>
+                <span class="n">colors</span> <span class="p">=</span> <span class="n">colors</span><span class="p">,</span>
+                <span class="n">title</span> <span class="p">=</span> <span class="p">{},</span>
+            <span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">innerPadding</span> <span class="p">-&gt;</span>
+        <span class="n">Box</span><span class="p">(</span>
+            <span class="n">modifier</span> <span class="p">=</span>
+                <span class="n">Modifier</span>
+                    <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+                    <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">(),</span>
+            <span class="n">contentAlignment</span> <span class="p">=</span> <span class="n">Alignment</span><span class="p">.</span><span class="n">Center</span>
+        <span class="p">)</span> <span class="p">{</span>
+            <span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">messageId</span><span class="p">))</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.LaunchedEffect</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieWithCastDto</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
@@ -7403,10 +7421,10 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
-    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
-    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
-<div id="065-new-display-params">    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
-    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
+    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span>
+<div id="065-new-display-params">    <span class="n">onActorClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">ActorId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedActors</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">ActorId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
 <del><span class="c1">//  <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></span></del>
 </div>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
@@ -7453,114 +7471,117 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/RatingDisplayUi.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/RatingDisplayUi.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.LaunchedEffect</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingWithMoviesDto</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span></ins>
-<ins></ins>
-<div id="070-rating-display"><ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">RatingDisplayUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchRating</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">RatingWithMoviesDto</span><span class="p">,</span></ins>
-<ins>    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="k">var</span> <span class="py">ratingWithMovies</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">RatingWithMoviesDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
-<ins>    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span></ins>
-<ins>            <span class="n">ratingWithMovies</span> <span class="p">=</span> <span class="n">fetchRating</span><span class="p">(</span><span class="n">id</span><span class="p">)</span></ins>
-<ins>        <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins>    <span class="n">ratingWithMovies</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">ratingWithMovies</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>            <span class="n">title</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">,</span></ins>
-<ins>            <span class="n">items</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span></ins>
-<ins>            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span></ins>
-<ins>            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span></ins>
-<ins>            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span></ins>
-<ins>            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span></ins>
-<ins>            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">description</span><span class="p">)</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">description</span><span class="p">)</span></ins>
-<ins>                <span class="n">Label</span><span class="p">(</span></ins>
-<ins>                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_rated</span><span class="p">,</span></ins>
-<ins>                    <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">Display</span><span class="p">(</span></ins>
-<ins>                    <span class="n">text</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">title</span></ins>
-<ins>                <span class="p">)</span></ins>
-<ins>            <span class="p">},</span></ins>
-<ins>        <span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.LaunchedEffect</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.getValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.mutableStateOf</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.setValue</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingWithMoviesDto</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span>
+
+<div id="070-rating-display"><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">RatingDisplayUi</span><span class="p">(</span>
+    <span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="n">fetchRating</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">RatingId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">RatingWithMoviesDto</span><span class="p">,</span>
+    <span class="n">onMovieClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedMovies</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">MovieId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">var</span> <span class="py">ratingWithMovies</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">RatingWithMoviesDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span>
+    <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">key1</span> <span class="p">=</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">ratingWithMovies</span> <span class="p">=</span> <span class="n">fetchRating</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">ratingWithMovies</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span> <span class="n">ratingWithMovies</span> <span class="p">-&gt;</span>
+        <span class="n">ListScaffold</span><span class="p">(</span>
+            <span class="n">title</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">items</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">movies</span><span class="p">,</span>
+            <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onMovieClicked</span><span class="p">,</span>
+            <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedMovies</span><span class="p">,</span>
+            <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+            <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">movie_24</span><span class="p">,</span>
+            <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movie</span><span class="p">,</span>
+            <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span><span class="p">,</span>
+            <span class="n">fixedContentAbove</span> <span class="p">=</span> <span class="p">{</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span><span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">description</span><span class="p">)</span>
+                <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">description</span><span class="p">)</span>
+                <span class="n">Label</span><span class="p">(</span>
+                    <span class="n">textId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">movies_rated</span><span class="p">,</span>
+                    <span class="n">ratingWithMovies</span><span class="p">.</span><span class="n">rating</span><span class="p">.</span><span class="n">name</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">cardContent</span> <span class="p">=</span> <span class="p">{</span> <span class="n">movie</span> <span class="p">-&gt;</span>
+                <span class="n">Display</span><span class="p">(</span>
+                    <span class="n">text</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">title</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/movies/screens/RatingListUi.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/movies/screens/RatingListUi.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span></ins>
-<ins></ins>
-<div id="070-rating-list"><ins><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingDto</span></ins>
-<ins></ins>
-<ins><span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span></ins>
-<ins><span class="n">@Composable</span></ins>
-<ins><span class="k">fun</span> <span class="nf">RatingListUi</span><span class="p">(</span></ins>
-<ins>    <span class="n">ratings</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;,</span></ins>
-<ins>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span></ins>
-<ins>    <span class="n">onRatingClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onDeleteSelectedRatings</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">String</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins>    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span></ins>
-<ins><span class="p">)</span> <span class="p">{</span></ins>
-<ins>    <span class="n">ListScaffold</span><span class="p">(</span></ins>
-<ins>        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">ratings</span><span class="p">),</span></ins>
-<ins>        <span class="n">items</span> <span class="p">=</span> <span class="n">ratings</span><span class="p">,</span></ins>
-<ins>        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onRatingClicked</span><span class="p">,</span></ins>
-<ins>        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedRatings</span><span class="p">,</span></ins>
-<ins>        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24</span><span class="p">,</span></ins>
-<ins>        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">rating</span><span class="p">,</span></ins>
-<ins>        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span></ins>
-<ins>    <span class="p">)</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span></ins>
-<ins>        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
+
+<div id="070-rating-list"><span class="k">import</span> <span class="nn">androidx.compose.material3.ExperimentalMaterial3Api</span>
+<span class="k">import</span> <span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span> <span class="nn">androidx.compose.ui.res.stringResource</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.ListScaffold</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingDto</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span>
+
+<span class="n">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="k">class</span><span class="p">)</span>
+<span class="n">@Composable</span>
+<span class="k">fun</span> <span class="nf">RatingListUi</span><span class="p">(</span>
+    <span class="n">ratings</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;,</span>
+    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
+    <span class="n">onRatingClicked</span><span class="p">:</span> <span class="p">(</span><span class="n">RatingId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onDeleteSelectedRatings</span><span class="p">:</span> <span class="p">(</span><span class="n">Set</span><span class="p">&lt;</span><span class="n">RatingId</span><span class="p">&gt;)</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+    <span class="n">onResetDatabase</span><span class="p">:</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="n">ListScaffold</span><span class="p">(</span>
+        <span class="n">title</span> <span class="p">=</span> <span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">ratings</span><span class="p">),</span>
+        <span class="n">items</span> <span class="p">=</span> <span class="n">ratings</span><span class="p">,</span>
+        <span class="n">onItemClicked</span> <span class="p">=</span> <span class="n">onRatingClicked</span><span class="p">,</span>
+        <span class="n">onDeleteSelectedItems</span> <span class="p">=</span> <span class="n">onDeleteSelectedRatings</span><span class="p">,</span>
+        <span class="n">onResetDatabase</span> <span class="p">=</span> <span class="n">onResetDatabase</span><span class="p">,</span>
+        <span class="n">itemIconId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">drawable</span><span class="p">.</span><span class="n">star_24</span><span class="p">,</span>
+        <span class="n">itemContentDescriptionId</span> <span class="p">=</span> <span class="n">R</span><span class="p">.</span><span class="n">string</span><span class="p">.</span><span class="n">rating</span><span class="p">,</span>
+        <span class="n">modifier</span> <span class="p">=</span> <span class="n">modifier</span>
+    <span class="p">)</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span>
+        <span class="n">Display</span><span class="p">(</span><span class="n">text</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -7568,6 +7589,9 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <ins><span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span></ins>
 <ins><span class="k">import</span> <span class="nn">androidx.annotation.StringRes</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.R</span></ins>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.ActorId</span></ins>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.RatingId</span></ins>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
 <span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span>
@@ -7594,16 +7618,16 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 <ins><span class="p">)</span></ins>
 </div>
 <span class="n">@Parcelize</span>
-<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">Screen</span>
 <ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span></ins>
+<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">Screen</span></ins>
 <ins><span class="n">@Parcelize</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span></ins>
+<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">Screen</span></ins>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -7773,37 +7797,37 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/person_24.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/person_24.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;M367,433q-47,-47 -47,-113t47,-113q47,-47 113,-47t113,47q47,47 47,113t-47,113q-47,47 -113,47t-113,-47ZM160,800v-112q0,-34 17.5,-62.5T224,582q62,-31 126,-46.5T480,520q66,0 130,15.5T736,582q29,15 46.5,43.5T800,688v112L160,800ZM240,720h480v-32q0,-11 -5.5,-20T700,654q-54,-27 -109,-40.5T480,600q-56,0 -111,13.5T260,654q-9,5 -14.5,14t-5.5,20v32ZM536.5,376.5Q560,353 560,320t-23.5,-56.5Q513,240 480,240t-56.5,23.5Q400,287 400,320t23.5,56.5Q447,400 480,400t56.5,-23.5ZM480,320ZM480,720Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;M367,433q-47,-47 -47,-113t47,-113q47,-47 113,-47t113,47q47,47 47,113t-47,113q-47,47 -113,47t-113,-47ZM160,800v-112q0,-34 17.5,-62.5T224,582q62,-31 126,-46.5T480,520q66,0 130,15.5T736,582q29,15 46.5,43.5T800,688v112L160,800ZM240,720h480v-32q0,-11 -5.5,-20T700,654q-54,-27 -109,-40.5T480,600q-56,0 -111,13.5T260,654q-9,5 -14.5,14t-5.5,20v32ZM536.5,376.5Q560,353 560,320t-23.5,-56.5Q513,240 480,240t-56.5,23.5Q400,287 400,320t23.5,56.5Q447,400 480,400t56.5,-23.5ZM480,320ZM480,720Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/star_24.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/star_24.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span></ins>
-<ins>    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span></ins>
-<ins>    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span></ins>
-<ins>    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span></ins>
-<ins>  <span class="nt">&lt;path</span></ins>
-<ins>      <span class="na">android:pathData=</span><span class="s">&quot;m354,673 l126,-76 126,77 -33,-144 111,-96 -146,-13 -58,-136 -58,135 -146,13 111,97 -33,143ZM233,840l65,-281L80,370l288,-25 112,-265 112,265 288,25 -218,189 65,281 -247,-149 -247,149ZM480,490Z&quot;</span></ins>
-<ins>      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/vector&gt;</span></ins>
+<pre><span></span><span class="nt">&lt;vector</span> <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span>
+    <span class="na">android:viewportWidth=</span><span class="s">&quot;960&quot;</span>
+    <span class="na">android:viewportHeight=</span><span class="s">&quot;960&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;path</span>
+      <span class="na">android:pathData=</span><span class="s">&quot;m354,673 l126,-76 126,77 -33,-144 111,-96 -146,-13 -58,-136 -58,135 -146,13 111,97 -33,143ZM233,840l65,-281L80,370l288,-25 112,-265 112,265 288,25 -218,189 65,281 -247,-149 -247,149ZM480,490Z&quot;</span>
+      <span class="na">android:fillColor=</span><span class="s">&quot;#e3e3e3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/vector&gt;</span>
 </pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>movies<span class="nt">&lt;/string&gt;</span>
@@ -7832,21 +7856,21 @@ causing a flash in the detail area. We can fix this by using the placeholder in 
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/libs.versions.toml</summary>
+<summary>CHANGED: gradle/libs.versions.toml</summary>
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
-<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.2.1&quot;</span>
+<span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.4.0&quot;</span>
 <span class="n">coreKtx</span> <span class="o">=</span> <span class="s">&quot;1.19.0&quot;</span>
 <span class="n">junit</span> <span class="o">=</span> <span class="s">&quot;4.13.2&quot;</span>
 <span class="n">junitVersion</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span>
 <span class="n">espressoCore</span> <span class="o">=</span> <span class="s">&quot;3.7.0&quot;</span>
 <span class="n">lifecycleRuntimeKtx</span> <span class="o">=</span> <span class="s">&quot;2.11.0&quot;</span>
 <span class="n">activityCompose</span> <span class="o">=</span> <span class="s">&quot;1.13.0&quot;</span>
-<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.0&quot;</span>
-<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.06.01&quot;</span>
-<span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.4&quot;</span>
-<span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0-rc01&quot;</span>
-<span class="n">appcompat</span> <span class="o">=</span> <span class="s">&quot;1.7.1&quot;</span>
+<span class="n">kotlin</span> <span class="o">=</span> <span class="s">&quot;2.4.10&quot;</span>
+<span class="n">composeBom</span> <span class="o">=</span> <span class="s">&quot;2026.08.00&quot;</span>
+<span class="n">navigation</span> <span class="o">=</span> <span class="s">&quot;1.1.7&quot;</span>
+<span class="n">material3AdaptiveNav3</span> <span class="o">=</span> <span class="s">&quot;1.3.0&quot;</span>
+<span class="n">appcompat</span> <span class="o">=</span> <span class="s">&quot;1.8.0&quot;</span>
 <span class="n">material</span> <span class="o">=</span> <span class="s">&quot;1.14.0&quot;</span>
 
 <span class="n">room</span> <span class="o">=</span> <span class="s">&quot;2.8.4&quot;</span>

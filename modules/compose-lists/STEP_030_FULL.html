@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5911,50 +5911,44 @@
 <p>Ideally, we would only emit the nodes to the composition tree if they are visible. To do this, we need to track which items are visible and as the user scrolls, and properly update them if the data behind them changes.</p>
 <p>When we emit nodes to the composition tree, Compose typically keeps track of them by <em>position</em>. During recomposition, if the item in a position is stable and equals the previous item in that position, recomposition for that item can be skipped. If items are inserted or deleted, Compose may need to recompose items around it, and may not be able to determine how to apply animations on those inserts and deletes.</p>
 <p>If instead, you assign <em>keys</em> that uniquely identify items in part of the composition tree, Compose can determine how a newly-emitted chunk of nodes relates to the previously-emitted nodes, and can animate insertions and deletions and possibly moves.</p>
-<div class="highlight"><pre><span></span><code><span class="n">LazyColumn</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w">                                       </span><span class="c1">// AAA</span>
-<span class="w">    </span><span class="n">items</span><span class="p">(</span><span class="w">                                              </span><span class="c1">// BBB</span>
+<div class="admonition note annotate">
+<p class="admonition-title">Note</p>
+<p>Press the (1) buttons to show explanations of the line</p>
+</div>
+<ol>
+<li>Annotation button</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">LazyColumn</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// (1)</span>
+<span class="w">    </span><span class="n">items</span><span class="p">(</span><span class="w">                     </span><span class="c1">// (2)</span>
 <span class="w">        </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">people</span><span class="p">,</span>
 <span class="w">        </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">-&gt;</span><span class="w">                                         </span><span class="c1">// CCC</span>
-<span class="w">        </span><span class="n">Card</span><span class="p">(</span><span class="w">                                           </span><span class="c1">// DDD</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">-&gt;</span><span class="w">                </span><span class="c1">// (3)</span>
+<span class="w">        </span><span class="n">Card</span><span class="p">(</span><span class="w">                  </span><span class="c1">// (4)</span>
 <span class="w">            </span><span class="n">elevation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span>
 <span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
-<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                             </span><span class="c1">// EEE</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// (5)</span>
 <span class="w">            </span><span class="c1">// content to display the item</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Line</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>AAA</td>
-<td><code>LazyColumn</code> dynamically emits nodes to the composition tree that will be visible (and others if necessary for scrolling and animation). Its content lambda declares which items are in the list, how to uniquely identify them, and what composition should display each item</td>
-</tr>
-<tr>
-<td>BBB</td>
-<td><code>items</code> declares the list of data to display in the <code>LazyColumn</code> and how to get a unique key for each item. The keys allow <code>LazyColumn</code> to determine when items have been inserted, deleted or moved, optimizing recomposition and allowing animation</td>
-</tr>
-<tr>
-<td>CCC</td>
-<td>The current item to be displayed is passed to this lambda. The <code>LazyColumn</code> determines which items will be visible (or partially visible) and use the lambda to render them.</td>
-</tr>
-<tr>
-<td>DDD</td>
-<td><code>Card</code> is a composable that displays a raised, rounded-corner rectangle around its contents. You'll often see them used in displayed lists, but they're not required. You can use any other composable inside this lambda torender the content.</td>
-</tr>
-<tr>
-<td>EEE</td>
-<td>The content composable lambda that declares the presentation of each item in the <code>Card</code></td>
-</tr>
-</tbody>
-</table>
+<ol>
+<li>
+<p><code>LazyColumn</code> dynamically emits nodes to the composition tree that will be visible (and others if necessary for scrolling and animation). Its content lambda declares which items are in the list, how to uniquely identify them, and what composition should display each item</p>
+</li>
+<li>
+<p><code>items</code> declares the list of data to display in the <code>LazyColumn</code> and how to get a unique key for each item. The keys allow <code>LazyColumn</code> to determine when items have been inserted, deleted or moved, optimizing recomposition and allowing animation</p>
+</li>
+<li>
+<p>The current item to be displayed is passed to this lambda. The <code>LazyColumn</code> determines which items will be visible (or partially visible) and use the lambda to render them.</p>
+</li>
+<li>
+<p><code>Card</code> is a composable that displays a raised, rounded-corner rectangle around its contents. You'll often see them used in displayed lists, but they're not required. You can use any other composable inside this lambda torender the content.</p>
+</li>
+<li>
+<p>The content composable lambda that declares the presentation of each item in the <code>Card</code></p>
+</li>
+</ol>
 <p>The above screen might look like</p>
 <p><img alt="Cards in a list" src="screenshots/people-cards.png" /></p>
 <div class="admonition note">

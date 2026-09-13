@@ -344,7 +344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5984,19 +5984,49 @@
 <h2 id="dtos">DTOs</h2>
 <p>We create Data Transfer Objects, <code>ActorDto</code>, <code>MovieDto</code>, and <code>RatingDto</code> to abstract and restrict
 how the data is used. These DTOs are immutable, which will help Jetpack Compose optimize UI updates.</p>
+<p>We'll do the same type of thing using <code>value classes</code> Ids that we did with the data module.
+Note that we define separate Id classes in this module, as we do not want to leak the
+data-implementation details outside the repository module.</p>
+<details class="success" open>
+<summary><a class="find-button" href="#060-actor-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></pre>
+</div>
+</details>
+
+<details class="success" open>
+<summary><a class="find-button" href="#060-movie-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></pre>
+</div>
+</details>
+
+<details class="success" open>
+<summary><a class="find-button" href="#060-rating-id">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span></pre>
+</div>
+</details>
+
 <details class="success" open>
 <summary><a class="find-button" href="#060-actor-dto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span>
 
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6006,15 +6036,15 @@ how the data is used. These DTOs are immutable, which will help Jetpack Compose 
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span>
 
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6024,14 +6054,14 @@ how the data is used. These DTOs are immutable, which will help Jetpack Compose 
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span>
 
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6042,34 +6072,37 @@ how the data is used. These DTOs are immutable, which will help Jetpack Compose 
 <pre><span class="c1">// ...</span>
 <span class="p">)</span>
 
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RoleWithMovieDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span></ins>
-<ins>        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">filmography</span> <span class="p">=</span></ins>
-<ins>            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span></ins>
-<ins>                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RoleWithMovieDto</span><span class="p">(</span>
+        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span>
+        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">filmography</span> <span class="p">=</span>
+            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
+                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
+            <span class="p">}</span>
+    <span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6088,18 +6121,18 @@ services implementation when we do it later.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
 
-<ins><span class="k">interface</span> <span class="nc">MovieRepository</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">ratingsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="k">val</span> <span class="py">moviesFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actorsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">interface</span> <span class="nc">MovieRepository</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">ratingsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;&gt;</span>
+    <span class="k">val</span> <span class="py">moviesFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span>
+    <span class="k">val</span> <span class="py">actorsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;&gt;</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6112,36 +6145,36 @@ Much of it is direct passthrough to the DAO.</p>
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.map</span>
 
-<ins><span class="k">class</span> <span class="nc">MovieDatabaseRepository</span><span class="p">(</span></ins>
-<ins>    <span class="k">private</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span></ins>
-<ins><span class="p">):</span> <span class="n">MovieRepository</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">ratingsFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingsFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">ratings</span> <span class="p">-&gt;</span><span class="c1">// for each List&lt;RatingEntity&gt; that&#39;s emitted</span></ins>
-<ins>                <span class="c1">// create a list of RatingDto</span></ins>
-<ins>                <span class="n">ratings</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span> <span class="c1">// map each entity to Dto</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">moviesFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getMoviesFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">movies</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">actorsFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getActorsFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span></ins>
-<ins><span class="p">}</span></ins></pre>
+<span class="k">class</span> <span class="nc">MovieDatabaseRepository</span><span class="p">(</span>
+    <span class="k">private</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span>
+<span class="p">):</span> <span class="n">MovieRepository</span> <span class="p">{</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">ratingsFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingsFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">ratings</span> <span class="p">-&gt;</span><span class="c1">// for each List&lt;RatingEntity&gt; that&#39;s emitted</span>
+                <span class="c1">// create a list of RatingDto</span>
+                <span class="n">ratings</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span> <span class="c1">// map each entity to Dto</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">moviesFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMoviesFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">movies</span> <span class="p">-&gt;</span>
+                <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">actorsFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorsFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span>
+                <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span>
+<span class="p">}</span></pre>
 </div>
 </details>
 
@@ -6149,193 +6182,234 @@ Much of it is direct passthrough to the DAO.</p>
 The <code>map</code> function on <code>Flow</code> creates a new flow that calls the nested <code>map</code> on the
 list of entities to convert them into DTOs.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntity</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorWithFilmography</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span></ins>
-<ins></ins>
-<div id="060-actor-dto"><ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-</div><ins></ins>
-<div id="060-extensions"><ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RoleWithMovieDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span></ins>
-<ins>        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">filmography</span> <span class="p">=</span></ins>
-<ins>            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span></ins>
-<ins>                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorWithFilmography</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span>
+
+<div id="060-actor-dto"><span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+</div>
+<div id="060-extensions"><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RoleWithMovieDto</span><span class="p">(</span>
+        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span>
+        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">filmography</span> <span class="p">=</span>
+            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
+                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
+            <span class="p">}</span>
+    <span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/ActorId.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieDao</span></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.map</span></ins>
-<ins></ins>
-<div id="060-concrete-repo"><ins><span class="k">class</span> <span class="nc">MovieDatabaseRepository</span><span class="p">(</span></ins>
-<ins>    <span class="k">private</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span></ins>
-<ins><span class="p">):</span> <span class="n">MovieRepository</span> <span class="p">{</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">ratingsFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingsFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">ratings</span> <span class="p">-&gt;</span><span class="c1">// for each List&lt;RatingEntity&gt; that&#39;s emitted</span></ins>
-<ins>                <span class="c1">// create a list of RatingDto</span></ins>
-<ins>                <span class="n">ratings</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span> <span class="c1">// map each entity to Dto</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">moviesFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getMoviesFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">movies</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="k">val</span> <span class="py">actorsFlow</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getActorsFlow</span><span class="p">()</span></ins>
-<ins>            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span></ins>
-<ins>                <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span></ins>
-<ins>        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span></ins>
-<ins>    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<div id="060-actor-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">ActorId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDatabaseRepository.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntity</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieWithCast</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span></ins>
-<ins></ins>
-<div id="060-movie-dto"><ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-</div><ins></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCastDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">cast</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActorDto</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActorDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithActor</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RoleWithActorDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span></ins>
-<ins>        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span></ins>
-<ins>    <span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieWithCast</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">MovieWithCastDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">cast</span> <span class="p">=</span></ins>
-<ins>            <span class="n">rolesWithActors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span></ins>
-<ins>                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieDao</span>
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.map</span>
+
+<div id="060-concrete-repo"><span class="k">class</span> <span class="nc">MovieDatabaseRepository</span><span class="p">(</span>
+    <span class="k">private</span> <span class="k">val</span> <span class="py">dao</span><span class="p">:</span> <span class="n">MovieDao</span>
+<span class="p">):</span> <span class="n">MovieRepository</span> <span class="p">{</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">ratingsFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingsFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">ratings</span> <span class="p">-&gt;</span><span class="c1">// for each List&lt;RatingEntity&gt; that&#39;s emitted</span>
+                <span class="c1">// create a list of RatingDto</span>
+                <span class="n">ratings</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">rating</span> <span class="p">-&gt;</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span> <span class="c1">// map each entity to Dto</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">moviesFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMoviesFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">movies</span> <span class="p">-&gt;</span>
+                <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="k">val</span> <span class="py">actorsFlow</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorsFlow</span><span class="p">()</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">actors</span> <span class="p">-&gt;</span>
+                <span class="n">actors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span> <span class="p">=</span>
+        <span class="n">dao</span><span class="p">.</span><span class="n">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">()).</span><span class="n">toDto</span><span class="p">()</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">toEntity</span><span class="p">())</span>
+    <span class="k">override</span> <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span> <span class="p">=</span> <span class="n">dao</span><span class="p">.</span><span class="n">resetDatabase</span><span class="p">()</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieWithCast</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span>
+
+<div id="060-movie-dto"><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCastDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">cast</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithActorDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithActor</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RoleWithActorDto</span><span class="p">(</span>
+        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieWithCast</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">MovieWithCastDto</span><span class="p">(</span>
+        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">cast</span> <span class="p">=</span>
+            <span class="n">rolesWithActors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
+                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
+            <span class="p">}</span>
+    <span class="p">)</span>
 </pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieRepository.kt</summary>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieId.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span></ins>
-<ins></ins>
-<div id="060-movie-repo"><ins><span class="k">interface</span> <span class="nc">MovieRepository</span> <span class="p">{</span></ins>
-<ins>    <span class="k">val</span> <span class="py">ratingsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="k">val</span> <span class="py">moviesFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="k">val</span> <span class="py">actorsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;&gt;</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">MovieWithCastDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span></ins>
-<ins>    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span></ins>
-<ins><span class="p">}</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<div id="060-movie-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">MovieId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/MovieRepository.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span></ins>
-<ins></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntity</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span></ins>
-<ins></ins>
-<div id="060-rating-dto"><ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins><span class="p">)</span></ins>
-</div><ins></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span></ins>
-<ins></ins>
-<ins></ins>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMoviesDto</span><span class="p">(</span></ins>
-<ins>    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">,</span></ins>
-<ins>    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span></ins>
-<ins><span class="p">)</span></ins>
-<ins><span class="c1">// only need the toDto(); we don&#39;t use this to do database updates</span></ins>
-<ins><span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingWithMovies</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span></ins>
-<ins>    <span class="n">RatingWithMoviesDto</span><span class="p">(</span></ins>
-<ins>        <span class="n">rating</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span></ins>
-<ins>        <span class="n">movies</span> <span class="p">=</span> <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">},</span></ins>
-<ins>    <span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">kotlinx.coroutines.flow.Flow</span>
+
+<div id="060-movie-repo"><span class="k">interface</span> <span class="nc">MovieRepository</span> <span class="p">{</span>
+    <span class="k">val</span> <span class="py">ratingsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">RatingDto</span><span class="p">&gt;&gt;</span>
+    <span class="k">val</span> <span class="py">moviesFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;&gt;</span>
+    <span class="k">val</span> <span class="py">actorsFlow</span><span class="p">:</span> <span class="n">Flow</span><span class="p">&lt;</span><span class="n">List</span><span class="p">&lt;</span><span class="n">ActorDto</span><span class="p">&gt;&gt;</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getRatingWithMovies</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">):</span> <span class="n">RatingWithMoviesDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getMovieWithCast</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">MovieWithCastDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">getActorWithFilmography</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">):</span> <span class="n">ActorWithFilmographyDto</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">insert</span><span class="p">(</span><span class="n">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">)</span>
+    <span class="n">suspend</span> <span class="k">fun</span> <span class="nf">resetDatabase</span><span class="p">()</span>
+<span class="p">}</span>
+</div></pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span>
+
+<div id="060-rating-dto"><span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<span class="p">)</span>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMoviesDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="c1">// only need the toDto(); we don&#39;t use this to do database updates</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingWithMovies</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingWithMoviesDto</span><span class="p">(</span>
+        <span class="n">rating</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">movies</span> <span class="p">=</span> <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">},</span>
+    <span class="p">)</span>
 </pre>
+</div>
+</details>
+<details class="success" open>
+<summary>ADDED: repository/src/main/java/com/androidbyexample/movies/repository/RatingId.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<div id="060-rating-id"><span class="n">@JvmInline</span> <span class="n">value</span> <span class="k">class</span> <span class="nc">RatingId</span><span class="p">(</span><span class="k">val</span> <span class="py">value</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span>
+</div></pre>
 </div>
 </details>
 

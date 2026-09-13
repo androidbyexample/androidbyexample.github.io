@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5956,8 +5956,8 @@ Note that we've also added the cast information to the display, as it's now avai
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
 <del><span class="c1">//  <span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span></span></del>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span></ins>
+<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></ins>
+<ins>    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span></ins>
     <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 <span class="p">)</span> <span class="p">{</span>
 <ins>    <span class="k">var</span> <span class="py">movieWithCast</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">MovieWithCastDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
@@ -5976,35 +5976,59 @@ Note that we've also added the cast information to the display, as it's now avai
 </div>
 </details>
 
-<p>We can also remove the temporary <code>Parcelize</code> support that we added:</p>
+<p>We can also remove the temporary <code>Parcelize</code> support that we added to the DTOs. We'll still need
+it on the Ids, as we're saving those, but we no longer save the full DTOs.</p>
 <details class="example" open>
-<summary><a class="find-button" href="#090-remove-temp-parcelize-build">show in full file</a>  repository/build.gradle.kts</summary>
-<div class="highlight">
-<pre><span></span><span class="n">plugins</span> <span class="p">{</span>
-    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">library</span><span class="p">)</span>
-<del><span class="c1">//  <span class="n">id</span><span class="p">(</span><span class="s">&quot;kotlin-parcelize&quot;</span><span class="p">)</span></span></del>
-<span class="p">}</span>
-
-<span class="c1">// ...</span></pre>
-</div>
-</details>
-
-<details class="example" open>
-<summary><a class="find-button" href="#090-remove-temp-parcelize-moviedto">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary><a class="find-button" href="#090-remove-parcelize-movie">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span class="c1">// ...</span>
 
 <del><span class="c1">//<span class="n">@Parcelize</span></span></del>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
 <ins><span class="p">)</span></ins>
 
-<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="c1">// ...</span></pre>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#090-remove-parcelize-actor">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+
+<del><span class="c1">//<span class="n">@Parcelize</span></span></del>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="p">)</span></ins>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
+</div>
+</details>
+
+<details class="example" open>
+<summary><a class="find-button" href="#090-remove-parcelize-rating">show in full file</a>  repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<div class="highlight">
+<pre><span class="c1">// ...</span>
+
+<del><span class="c1">//<span class="n">@Parcelize</span></span></del>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="p">)</span></ins>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1">// ...</span></pre>
 </div>
 </details>
 
@@ -6036,7 +6060,7 @@ created when the user clicks on a movie in the list.</p>
 
 <span class="n">@Parcelize</span>
 <del><span class="c1">//<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">):</span> <span class="n">Screen</span></span></del>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span></ins></pre>
+<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">Screen</span></ins></pre>
 </div>
 </details>
 
@@ -6138,9 +6162,11 @@ by passing in the character and actor name to <code>stringResource</code>. While
 some structuring of combinations of strings may need to change for different locales, and
 can be handled nicely by using different resource values for the formats.</p>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/MovieDisplayUi.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6164,6 +6190,7 @@ can be handled nicely by using different resource values for the formats.</p>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Display</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.helper.Label</span>
 <del><span class="c1">//<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span></span></del>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span></ins>
 <ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieWithCastDto</span></ins>
 <ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.Dispatchers</span></ins>
 <ins><span class="k">import</span> <span class="nn">kotlinx.coroutines.withContext</span></ins>
@@ -6172,8 +6199,8 @@ can be handled nicely by using different resource values for the formats.</p>
 <span class="n">@Composable</span>
 <span class="k">fun</span> <span class="nf">MovieDisplayUi</span><span class="p">(</span>
 <div id="080-use-movie-dto-display"><div id="090-change-to-id"><del><span class="c1">//  <span class="n">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span></span></del>
-<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span></ins>
-<ins>    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">String</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span></ins>
+<ins>    <span class="n">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span></ins>
+<ins>    <span class="n">fetchMovie</span><span class="p">:</span> <span class="n">suspend</span> <span class="p">(</span><span class="n">MovieId</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">MovieWithCastDto</span><span class="p">,</span></ins>
 </div>    <span class="n">modifier</span><span class="p">:</span> <span class="n">Modifier</span> <span class="p">=</span> <span class="n">Modifier</span><span class="p">,</span>
 </div><span class="p">)</span> <span class="p">{</span>
 <div id="090-fetch-movie"><ins>    <span class="k">var</span> <span class="py">movieWithCast</span> <span class="k">by</span> <span class="n">remember</span> <span class="p">{</span> <span class="n">mutableStateOf</span><span class="p">&lt;</span><span class="n">MovieWithCastDto</span><span class="p">?&gt;(</span><span class="k">null</span><span class="p">)</span> <span class="p">}</span></ins>
@@ -6227,12 +6254,13 @@ can be handled nicely by using different resource values for the formats.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Screens.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
 <span class="k">import</span> <span class="nn">android.os.Parcelable</span>
 <del><span class="c1">//<span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieDto</span></span></del>
+<ins><span class="k">import</span> <span class="nn">com.androidbyexample.movies.repository.MovieId</span></ins>
 <span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span>
 
 <span class="k">sealed</span> <span class="k">interface</span> <span class="nc">Screen</span><span class="p">:</span> <span class="n">Parcelable</span>
@@ -6242,12 +6270,12 @@ can be handled nicely by using different resource values for the formats.</p>
 
 <div id="080-use-movie-dto-screens"><div id="090-movie-display-screen"><span class="n">@Parcelize</span>
 <del><span class="c1">//<span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">):</span> <span class="n">Screen</span></span></del>
-<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">):</span> <span class="n">Screen</span></ins>
+<ins><span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDisplay</span><span class="p">(</span><span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">):</span> <span class="n">Screen</span></ins>
 </div></div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/movies/screens/Ui.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.screens</span>
 
@@ -6307,7 +6335,7 @@ can be handled nicely by using different resource values for the formats.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/strings.xml</summary>
+<summary>CHANGED: app/src/main/res/values/strings.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="nt">&lt;resources&gt;</span>
     <span class="nt">&lt;string</span> <span class="na">name=</span><span class="s">&quot;app_name&quot;</span><span class="nt">&gt;</span>Movies<span class="nt">&lt;/string&gt;</span>
@@ -6323,68 +6351,86 @@ can be handled nicely by using different resource values for the formats.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/build.gradle.kts</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/ActorDto.kt</summary>
 <div class="highlight">
-<pre><div id="090-remove-temp-parcelize-build"><span></span><span class="n">plugins</span> <span class="p">{</span>
-    <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">library</span><span class="p">)</span>
-<del><span class="c1">//  <span class="n">id</span><span class="p">(</span><span class="s">&quot;kotlin-parcelize&quot;</span><span class="p">)</span></span></del>
-<span class="p">}</span>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<del><span class="c1">//<span class="k">import</span> <span class="nn">android.os.Parcelable</span></span></del>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.ActorWithFilmography</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithMovie</span>
+<del><span class="c1">//<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></span></del>
+
+<div id="090-remove-parcelize-actor"><del><span class="c1">//<span class="n">@Parcelize</span></span></del>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">ActorId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="p">)</span></ins>
 </div>
-<span class="n">android</span> <span class="p">{</span>
-    <span class="n">namespace</span> <span class="p">=</span> <span class="s">&quot;com.androidbyexample.movies.repository&quot;</span>
-    <span class="n">compileSdk</span> <span class="p">{</span>
-        <span class="n">version</span> <span class="p">=</span> <span class="n">release</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">versions</span><span class="p">.</span><span class="n">compileSdk</span><span class="p">.</span><span class="k">get</span><span class="p">().</span><span class="n">toInt</span><span class="p">())</span>
-    <span class="p">}</span>
+<div id="060-extensions"><span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">ActorEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
-    <span class="n">defaultConfig</span> <span class="p">{</span>
-        <span class="n">minSdk</span> <span class="p">=</span> <span class="n">libs</span><span class="p">.</span><span class="n">versions</span><span class="p">.</span><span class="n">minSdk</span><span class="p">.</span><span class="k">get</span><span class="p">().</span><span class="n">toInt</span><span class="p">()</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">)</span>
 
-        <span class="n">testInstrumentationRunner</span> <span class="p">=</span> <span class="s">&quot;androidx.test.runner.AndroidJUnitRunner&quot;</span>
-        <span class="n">consumerProguardFiles</span><span class="p">(</span><span class="s">&quot;consumer-rules.pro&quot;</span><span class="p">)</span>
-    <span class="p">}</span>
-    <span class="n">compileOptions</span> <span class="p">{</span>
-        <span class="n">sourceCompatibility</span> <span class="p">=</span> <span class="n">JavaVersion</span><span class="p">.</span><span class="n">valueOf</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">versions</span><span class="p">.</span><span class="n">javaVersion</span><span class="p">.</span><span class="k">get</span><span class="p">())</span>
-        <span class="n">targetCompatibility</span> <span class="p">=</span> <span class="n">JavaVersion</span><span class="p">.</span><span class="n">valueOf</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">versions</span><span class="p">.</span><span class="n">javaVersion</span><span class="p">.</span><span class="k">get</span><span class="p">())</span>
-    <span class="p">}</span>
-
-<span class="p">}</span>
-
-<span class="n">dependencies</span> <span class="p">{</span>
-<div id="040-add-data-to-repo">    <span class="n">implementation</span><span class="p">(</span><span class="n">project</span><span class="p">(</span><span class="s">&quot;:data&quot;</span><span class="p">))</span>
-</div>    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">appcompat</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">core</span><span class="p">.</span><span class="n">ktx</span><span class="p">)</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">material</span><span class="p">)</span>
-    <span class="n">testImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">junit</span><span class="p">)</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">espresso</span><span class="p">.</span><span class="n">core</span><span class="p">)</span>
-    <span class="n">androidTestImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">androidx</span><span class="p">.</span><span class="n">junit</span><span class="p">)</span>
-<span class="p">}</span>
-</pre>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">ActorWithFilmographyDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">actor</span><span class="p">:</span> <span class="n">ActorDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">filmography</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">RoleWithMovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RoleWithMovieDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">character</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">orderInCredits</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RoleWithMovie</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RoleWithMovieDto</span><span class="p">(</span>
+        <span class="n">movie</span> <span class="p">=</span> <span class="n">movie</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">character</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">character</span><span class="p">,</span>
+        <span class="n">orderInCredits</span> <span class="p">=</span> <span class="n">role</span><span class="p">.</span><span class="n">orderInCredits</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">ActorWithFilmography</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">ActorWithFilmographyDto</span><span class="p">(</span>
+        <span class="n">actor</span> <span class="p">=</span> <span class="n">actor</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">filmography</span> <span class="p">=</span>
+            <span class="n">rolesWithMovies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
+                <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
+            <span class="p">}</span>
+    <span class="p">)</span>
+</div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/MovieDto.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
 
 <del><span class="c1">//<span class="k">import</span> <span class="nn">android.os.Parcelable</span></span></del>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieEntityId</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.MovieWithCast</span>
 <span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RoleWithActor</span>
 <del><span class="c1">//<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></span></del>
 
-<div id="060-movie-dto"><div id="090-remove-temp-parcelize-moviedto"><del><span class="c1">//<span class="n">@Parcelize</span></span></del>
+<div id="090-remove-parcelize-movie"><del><span class="c1">//<span class="n">@Parcelize</span></span></del>
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieDto</span><span class="p">(</span>
-    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">MovieId</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">title</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
     <span class="k">val</span> <span class="py">ratingId</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
 <del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
 <ins><span class="p">)</span></ins>
-</div></div>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">MovieEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 <span class="k">internal</span> <span class="k">fun</span> <span class="nc">MovieDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
-    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
+    <span class="n">MovieEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">title</span> <span class="p">=</span> <span class="n">title</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">,</span> <span class="n">ratingId</span> <span class="p">=</span> <span class="n">ratingId</span><span class="p">)</span>
 
 <span class="k">data</span> <span class="k">class</span> <span class="nc">MovieWithCastDto</span><span class="p">(</span>
     <span class="k">val</span> <span class="py">movie</span><span class="p">:</span> <span class="n">MovieDto</span><span class="p">,</span>
@@ -6408,6 +6454,47 @@ can be handled nicely by using different resource values for the formats.</p>
             <span class="n">rolesWithActors</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span>
                 <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span>
             <span class="p">}</span>
+    <span class="p">)</span>
+</pre>
+</div>
+</details>
+<details class="example" open>
+<summary>CHANGED: repository/src/main/java/com/androidbyexample/movies/repository/RatingDto.kt</summary>
+<div class="highlight">
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.movies.repository</span>
+
+<del><span class="c1">//<span class="k">import</span> <span class="nn">android.os.Parcelable</span></span></del>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntity</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingEntityId</span>
+<span class="k">import</span> <span class="nn">com.androidbyexample.movies.data.RatingWithMovies</span>
+<del><span class="c1">//<span class="k">import</span> <span class="nn">kotlinx.parcelize.Parcelize</span></span></del>
+
+<div id="090-remove-parcelize-rating"><del><span class="c1">//<span class="n">@Parcelize</span></span></del>
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">id</span><span class="p">:</span> <span class="n">RatingId</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">name</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">description</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+<del><span class="c1">//<span class="p">):</span> <span class="n">Parcelable</span></span></del>
+<ins><span class="p">)</span></ins>
+</div>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntityId</span><span class="p">.</span><span class="nf">toDtoId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingId</span><span class="p">.</span><span class="nf">toEntityId</span><span class="p">()</span> <span class="p">=</span> <span class="n">RatingEntityId</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingEntity</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingDto</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toDtoId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingDto</span><span class="p">.</span><span class="nf">toEntity</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingEntity</span><span class="p">(</span><span class="n">id</span> <span class="p">=</span> <span class="n">id</span><span class="p">.</span><span class="n">toEntityId</span><span class="p">(),</span> <span class="n">name</span> <span class="p">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">description</span> <span class="p">=</span> <span class="n">description</span><span class="p">)</span>
+
+
+<span class="k">data</span> <span class="k">class</span> <span class="nc">RatingWithMoviesDto</span><span class="p">(</span>
+    <span class="k">val</span> <span class="py">rating</span><span class="p">:</span> <span class="n">RatingDto</span><span class="p">,</span>
+    <span class="k">val</span> <span class="py">movies</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">MovieDto</span><span class="p">&gt;,</span>
+<span class="p">)</span>
+<span class="c1">// only need the toDto(); we don&#39;t use this to do database updates</span>
+<span class="k">internal</span> <span class="k">fun</span> <span class="nc">RatingWithMovies</span><span class="p">.</span><span class="nf">toDto</span><span class="p">()</span> <span class="p">=</span>
+    <span class="n">RatingWithMoviesDto</span><span class="p">(</span>
+        <span class="n">rating</span> <span class="p">=</span> <span class="n">rating</span><span class="p">.</span><span class="n">toDto</span><span class="p">(),</span>
+        <span class="n">movies</span> <span class="p">=</span> <span class="n">movies</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="n">it</span><span class="p">.</span><span class="n">toDto</span><span class="p">()</span> <span class="p">},</span>
     <span class="p">)</span>
 </pre>
 </div>

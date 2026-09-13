@@ -339,7 +339,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/STEP_010_FULL.html" class="md-nav__link">
+      <a href="../introduction/index.html" class="md-nav__link">
         
   
   
@@ -5935,12 +5935,12 @@ The <code>&lt;stroke&gt;</code> defines the border color of the circle, and <cod
 <summary><a class="find-button" href="#100-icon-resource">show in full file</a>  app/src/main/res/drawable/ic_current_location.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
-<ins><span class="nt">&lt;shape</span> <span class="na">android:shape=</span><span class="s">&quot;oval&quot;</span></ins>
-<ins>    <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span></ins>
-<ins>    <span class="nt">&lt;size</span> <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span> <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span> <span class="nt">/&gt;</span></ins>
-<ins>    <span class="nt">&lt;stroke</span> <span class="na">android:color=</span><span class="s">&quot;@android:color/white&quot;</span> <span class="na">android:width=</span><span class="s">&quot;3dp&quot;</span><span class="nt">/&gt;</span></ins>
-<ins>    <span class="nt">&lt;solid</span> <span class="na">android:color=</span><span class="s">&quot;@color/my_location&quot;</span> <span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/shape&gt;</span></ins></pre>
+<span class="nt">&lt;shape</span> <span class="na">android:shape=</span><span class="s">&quot;oval&quot;</span>
+    <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;size</span> <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span> <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;stroke</span> <span class="na">android:color=</span><span class="s">&quot;@android:color/white&quot;</span> <span class="na">android:width=</span><span class="s">&quot;3dp&quot;</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;solid</span> <span class="na">android:color=</span><span class="s">&quot;@color/my_location&quot;</span> <span class="nt">/&gt;</span>
+<span class="nt">&lt;/shape&gt;</span></pre>
 </div>
 </details>
 
@@ -5952,70 +5952,70 @@ The <code>&lt;stroke&gt;</code> defines the border color of the circle, and <cod
 <pre><span class="c1">// ...</span>
 <span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.BitmapDescriptorFactory</span>
 
-<ins><span class="c1">// NOTE: I wanted to show an example of a set of extensions nicely-documented</span></ins>
-<ins><span class="c1">// for KDoc generation using the Dokka tool. There&#39;s an example of the setup</span></ins>
-<ins><span class="c1">// in the build scripts. Note that Dokka is still pretty young and doesn&#39;t</span></ins>
-<ins><span class="c1">// generate the prettiest documentation... But you can use it to generate</span></ins>
-<ins><span class="c1">// markdown and use another tool to generate something prettier...</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Returns a [Bitmap] for the intrinsic size of any [Drawable]. If the</span></ins>
-<ins><span class="cm"> * drawable is a [BitmapDrawable], we just return it. Otherwise, we create a</span></ins>
-<ins><span class="cm"> * new [Bitmap] of the intrinsic size of the [Drawable], draw the [Drawable]</span></ins>
-<ins><span class="cm"> * to it, and return the [Bitmap].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmap</span></ins>
-<ins><span class="cm"> * @receiver Any [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Drawable</span><span class="p">.</span><span class="nf">toBitmap</span><span class="p">():</span> <span class="n">Bitmap</span> <span class="p">=</span></ins>
-<ins>    <span class="k">when</span> <span class="p">{</span></ins>
-<ins>        <span class="c1">// if it&#39;s already a bitmap; just return it</span></ins>
-<ins>        <span class="k">this</span> <span class="k">is</span> <span class="n">BitmapDrawable</span> <span class="p">-&gt;</span> <span class="n">bitmap</span></ins>
-<ins>        <span class="c1">// otherwise, create a bitmap and draw the drawable to it</span></ins>
-<ins>        <span class="n">intrinsicWidth</span> <span class="p">==</span> <span class="m">0</span> <span class="p">||</span> <span class="n">intrinsicHeight</span> <span class="p">==</span> <span class="m">0</span> <span class="p">-&gt;</span></ins>
-<ins>            <span class="k">throw</span> <span class="n">IllegalArgumentException</span><span class="p">(</span></ins>
-<ins>                <span class="s">&quot;Drawable cannot be converted to a Bitmap; it must have &quot;</span> <span class="p">+</span></ins>
-<ins>                        <span class="s">&quot;non-zero intrinsic width and height&quot;</span><span class="p">)</span></ins>
-<ins>        <span class="k">else</span> <span class="p">-&gt;</span></ins>
-<ins>            <span class="n">createBitmap</span><span class="p">(</span><span class="n">intrinsicWidth</span><span class="p">,</span> <span class="n">intrinsicHeight</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span></ins>
-<ins>                <span class="k">val</span> <span class="py">canvas</span> <span class="p">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="k">this</span><span class="p">)</span></ins>
-<ins>                <span class="n">setBounds</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">height</span><span class="p">)</span></ins>
-<ins>                <span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Loads a [Bitmap] by the resource id of a [Drawable].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span></ins>
-<ins><span class="cm"> * @receiver [Context] to load the [Drawable]</span></ins>
-<ins><span class="cm"> * @param id [Int] the resource id of the [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmap</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">Bitmap</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ContextCompat</span><span class="p">.</span><span class="n">getDrawable</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="n">toBitmap</span><span class="p">()</span></ins>
-<ins>        <span class="o">?:</span> <span class="k">throw</span> <span class="n">Resources</span><span class="p">.</span><span class="n">NotFoundException</span><span class="p">(</span><span class="n">resources</span><span class="p">.</span><span class="n">getResourceName</span><span class="p">(</span><span class="n">id</span><span class="p">))</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Loads a [BitmapDescriptor] by the resource id of a [Drawable].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.MainActivity.onCreate</span></ins>
-<ins><span class="cm"> * @receiver [Context] to load the [Drawable]</span></ins>
-<ins><span class="cm"> * @param id [Int] the resource id of the [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="c1">// they actually are resolved by dokka &#39;samples&#39; config</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmapDescriptor</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span></ins>
-<ins>    <span class="n">loadBitmap</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toBitmapDescriptor</span><span class="p">()</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Converts a [Bitmap] to a [BitmapDescriptor]</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Bitmap</span><span class="p">.</span><span class="nf">toBitmapDescriptor</span><span class="p">():</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span></ins>
-<ins>    <span class="n">BitmapDescriptorFactory</span><span class="p">.</span><span class="n">fromBitmap</span><span class="p">(</span><span class="k">this</span><span class="p">)</span></ins></pre>
+<span class="c1">// NOTE: I wanted to show an example of a set of extensions nicely-documented</span>
+<span class="c1">// for KDoc generation using the Dokka tool. There&#39;s an example of the setup</span>
+<span class="c1">// in the build scripts. Note that Dokka is still pretty young and doesn&#39;t</span>
+<span class="c1">// generate the prettiest documentation... But you can use it to generate</span>
+<span class="c1">// markdown and use another tool to generate something prettier...</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Returns a [Bitmap] for the intrinsic size of any [Drawable]. If the</span>
+<span class="cm"> * drawable is a [BitmapDrawable], we just return it. Otherwise, we create a</span>
+<span class="cm"> * new [Bitmap] of the intrinsic size of the [Drawable], draw the [Drawable]</span>
+<span class="cm"> * to it, and return the [Bitmap].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmap</span>
+<span class="cm"> * @receiver Any [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Drawable</span><span class="p">.</span><span class="nf">toBitmap</span><span class="p">():</span> <span class="n">Bitmap</span> <span class="p">=</span>
+    <span class="k">when</span> <span class="p">{</span>
+        <span class="c1">// if it&#39;s already a bitmap; just return it</span>
+        <span class="k">this</span> <span class="k">is</span> <span class="n">BitmapDrawable</span> <span class="p">-&gt;</span> <span class="n">bitmap</span>
+        <span class="c1">// otherwise, create a bitmap and draw the drawable to it</span>
+        <span class="n">intrinsicWidth</span> <span class="p">==</span> <span class="m">0</span> <span class="p">||</span> <span class="n">intrinsicHeight</span> <span class="p">==</span> <span class="m">0</span> <span class="p">-&gt;</span>
+            <span class="k">throw</span> <span class="n">IllegalArgumentException</span><span class="p">(</span>
+                <span class="s">&quot;Drawable cannot be converted to a Bitmap; it must have &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;non-zero intrinsic width and height&quot;</span><span class="p">)</span>
+        <span class="k">else</span> <span class="p">-&gt;</span>
+            <span class="n">createBitmap</span><span class="p">(</span><span class="n">intrinsicWidth</span><span class="p">,</span> <span class="n">intrinsicHeight</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
+                <span class="k">val</span> <span class="py">canvas</span> <span class="p">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+                <span class="n">setBounds</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">height</span><span class="p">)</span>
+                <span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Loads a [Bitmap] by the resource id of a [Drawable].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span>
+<span class="cm"> * @receiver [Context] to load the [Drawable]</span>
+<span class="cm"> * @param id [Int] the resource id of the [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmap</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">Bitmap</span> <span class="p">=</span>
+    <span class="n">ContextCompat</span><span class="p">.</span><span class="n">getDrawable</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="n">toBitmap</span><span class="p">()</span>
+        <span class="o">?:</span> <span class="k">throw</span> <span class="n">Resources</span><span class="p">.</span><span class="n">NotFoundException</span><span class="p">(</span><span class="n">resources</span><span class="p">.</span><span class="n">getResourceName</span><span class="p">(</span><span class="n">id</span><span class="p">))</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Loads a [BitmapDescriptor] by the resource id of a [Drawable].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.MainActivity.onCreate</span>
+<span class="cm"> * @receiver [Context] to load the [Drawable]</span>
+<span class="cm"> * @param id [Int] the resource id of the [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="c1">// they actually are resolved by dokka &#39;samples&#39; config</span>
+<span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmapDescriptor</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span>
+    <span class="n">loadBitmap</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toBitmapDescriptor</span><span class="p">()</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Converts a [Bitmap] to a [BitmapDescriptor]</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Bitmap</span><span class="p">.</span><span class="nf">toBitmapDescriptor</span><span class="p">():</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span>
+    <span class="n">BitmapDescriptorFactory</span><span class="p">.</span><span class="n">fromBitmap</span><span class="p">(</span><span class="k">this</span><span class="p">)</span></pre>
 </div>
 </details>
 
@@ -6199,9 +6199,11 @@ were available before the map was ready, we'd be stuck in our original location.
 the current location and set car location.</p>
 </div>
 <hr/>
+<hr/>
+<hr/>
 <h2>All code changes</h2>
 <details class="example" open>
-<summary>$CHANGED: app/build.gradle.kts</summary>
+<summary>CHANGED: app/build.gradle.kts</summary>
 <div class="highlight">
 <pre><span></span><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="n">plugins</span><span class="p">.</span><span class="n">android</span><span class="p">.</span><span class="n">application</span><span class="p">)</span>
@@ -6270,102 +6272,102 @@ the current location and set car location.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/java/com/androidbyexample/google/maps/DrawableHelpers.kt</summary>
+<summary>ADDED: app/src/main/java/com/androidbyexample/google/maps/DrawableHelpers.kt</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span></ins>
-<ins></ins>
-<ins><span class="c1">// Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span></ins>
-<ins><span class="c1">// you may not use this file except in compliance with the License.</span></ins>
-<ins><span class="c1">// You may obtain a copy of the License at</span></ins>
-<ins><span class="c1">//</span></ins>
-<ins><span class="c1">//     https://www.apache.org/licenses/LICENSE-2.0</span></ins>
-<ins><span class="c1">//</span></ins>
-<ins><span class="c1">// Unless required by applicable law or agreed to in writing, software</span></ins>
-<ins><span class="c1">// distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span></ins>
-<ins><span class="c1">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span></ins>
-<ins><span class="c1">// See the License for the specific language governing permissions and</span></ins>
-<ins><span class="c1">// limitations under the License.</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.content.Context</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.content.res.Resources</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.graphics.Bitmap</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.graphics.Canvas</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.graphics.drawable.BitmapDrawable</span></ins>
-<ins><span class="k">import</span> <span class="nn">android.graphics.drawable.Drawable</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.core.content.ContextCompat</span></ins>
-<ins><span class="k">import</span> <span class="nn">androidx.core.graphics.createBitmap</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.BitmapDescriptor</span></ins>
-<ins><span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.BitmapDescriptorFactory</span></ins>
-<ins></ins>
-<div id="100-drawable-helpers"><ins><span class="c1">// NOTE: I wanted to show an example of a set of extensions nicely-documented</span></ins>
-<ins><span class="c1">// for KDoc generation using the Dokka tool. There&#39;s an example of the setup</span></ins>
-<ins><span class="c1">// in the build scripts. Note that Dokka is still pretty young and doesn&#39;t</span></ins>
-<ins><span class="c1">// generate the prettiest documentation... But you can use it to generate</span></ins>
-<ins><span class="c1">// markdown and use another tool to generate something prettier...</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Returns a [Bitmap] for the intrinsic size of any [Drawable]. If the</span></ins>
-<ins><span class="cm"> * drawable is a [BitmapDrawable], we just return it. Otherwise, we create a</span></ins>
-<ins><span class="cm"> * new [Bitmap] of the intrinsic size of the [Drawable], draw the [Drawable]</span></ins>
-<ins><span class="cm"> * to it, and return the [Bitmap].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmap</span></ins>
-<ins><span class="cm"> * @receiver Any [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Drawable</span><span class="p">.</span><span class="nf">toBitmap</span><span class="p">():</span> <span class="n">Bitmap</span> <span class="p">=</span></ins>
-<ins>    <span class="k">when</span> <span class="p">{</span></ins>
-<ins>        <span class="c1">// if it&#39;s already a bitmap; just return it</span></ins>
-<ins>        <span class="k">this</span> <span class="k">is</span> <span class="n">BitmapDrawable</span> <span class="p">-&gt;</span> <span class="n">bitmap</span></ins>
-<ins>        <span class="c1">// otherwise, create a bitmap and draw the drawable to it</span></ins>
-<ins>        <span class="n">intrinsicWidth</span> <span class="p">==</span> <span class="m">0</span> <span class="p">||</span> <span class="n">intrinsicHeight</span> <span class="p">==</span> <span class="m">0</span> <span class="p">-&gt;</span></ins>
-<ins>            <span class="k">throw</span> <span class="n">IllegalArgumentException</span><span class="p">(</span></ins>
-<ins>                <span class="s">&quot;Drawable cannot be converted to a Bitmap; it must have &quot;</span> <span class="p">+</span></ins>
-<ins>                        <span class="s">&quot;non-zero intrinsic width and height&quot;</span><span class="p">)</span></ins>
-<ins>        <span class="k">else</span> <span class="p">-&gt;</span></ins>
-<ins>            <span class="n">createBitmap</span><span class="p">(</span><span class="n">intrinsicWidth</span><span class="p">,</span> <span class="n">intrinsicHeight</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span></ins>
-<ins>                <span class="k">val</span> <span class="py">canvas</span> <span class="p">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="k">this</span><span class="p">)</span></ins>
-<ins>                <span class="n">setBounds</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">height</span><span class="p">)</span></ins>
-<ins>                <span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span></ins>
-<ins>            <span class="p">}</span></ins>
-<ins>    <span class="p">}</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Loads a [Bitmap] by the resource id of a [Drawable].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span></ins>
-<ins><span class="cm"> * @receiver [Context] to load the [Drawable]</span></ins>
-<ins><span class="cm"> * @param id [Int] the resource id of the [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmap</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">Bitmap</span> <span class="p">=</span></ins>
-<ins>    <span class="n">ContextCompat</span><span class="p">.</span><span class="n">getDrawable</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="n">toBitmap</span><span class="p">()</span></ins>
-<ins>        <span class="o">?:</span> <span class="k">throw</span> <span class="n">Resources</span><span class="p">.</span><span class="n">NotFoundException</span><span class="p">(</span><span class="n">resources</span><span class="p">.</span><span class="n">getResourceName</span><span class="p">(</span><span class="n">id</span><span class="p">))</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Loads a [BitmapDescriptor] by the resource id of a [Drawable].</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.MainActivity.onCreate</span></ins>
-<ins><span class="cm"> * @receiver [Context] to load the [Drawable]</span></ins>
-<ins><span class="cm"> * @param id [Int] the resource id of the [Drawable]</span></ins>
-<ins><span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="c1">// they actually are resolved by dokka &#39;samples&#39; config</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmapDescriptor</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span></ins>
-<ins>    <span class="n">loadBitmap</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toBitmapDescriptor</span><span class="p">()</span></ins>
-<ins></ins>
-<ins><span class="cm">/**</span></ins>
-<ins><span class="cm"> * Converts a [Bitmap] to a [BitmapDescriptor]</span></ins>
-<ins><span class="cm"> *</span></ins>
-<ins><span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span></ins>
-<ins><span class="cm"> */</span></ins>
-<ins><span class="k">fun</span> <span class="nc">Bitmap</span><span class="p">.</span><span class="nf">toBitmapDescriptor</span><span class="p">():</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span></ins>
-<ins>    <span class="n">BitmapDescriptorFactory</span><span class="p">.</span><span class="n">fromBitmap</span><span class="p">(</span><span class="k">this</span><span class="p">)</span></ins>
+<pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
+
+<span class="c1">// Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1">// you may not use this file except in compliance with the License.</span>
+<span class="c1">// You may obtain a copy of the License at</span>
+<span class="c1">//</span>
+<span class="c1">//     https://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">//</span>
+<span class="c1">// Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1">// distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1">// See the License for the specific language governing permissions and</span>
+<span class="c1">// limitations under the License.</span>
+<span class="k">import</span> <span class="nn">android.content.Context</span>
+<span class="k">import</span> <span class="nn">android.content.res.Resources</span>
+<span class="k">import</span> <span class="nn">android.graphics.Bitmap</span>
+<span class="k">import</span> <span class="nn">android.graphics.Canvas</span>
+<span class="k">import</span> <span class="nn">android.graphics.drawable.BitmapDrawable</span>
+<span class="k">import</span> <span class="nn">android.graphics.drawable.Drawable</span>
+<span class="k">import</span> <span class="nn">androidx.annotation.DrawableRes</span>
+<span class="k">import</span> <span class="nn">androidx.core.content.ContextCompat</span>
+<span class="k">import</span> <span class="nn">androidx.core.graphics.createBitmap</span>
+<span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.BitmapDescriptor</span>
+<span class="k">import</span> <span class="nn">com.google.android.gms.maps.model.BitmapDescriptorFactory</span>
+
+<div id="100-drawable-helpers"><span class="c1">// NOTE: I wanted to show an example of a set of extensions nicely-documented</span>
+<span class="c1">// for KDoc generation using the Dokka tool. There&#39;s an example of the setup</span>
+<span class="c1">// in the build scripts. Note that Dokka is still pretty young and doesn&#39;t</span>
+<span class="c1">// generate the prettiest documentation... But you can use it to generate</span>
+<span class="c1">// markdown and use another tool to generate something prettier...</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Returns a [Bitmap] for the intrinsic size of any [Drawable]. If the</span>
+<span class="cm"> * drawable is a [BitmapDrawable], we just return it. Otherwise, we create a</span>
+<span class="cm"> * new [Bitmap] of the intrinsic size of the [Drawable], draw the [Drawable]</span>
+<span class="cm"> * to it, and return the [Bitmap].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmap</span>
+<span class="cm"> * @receiver Any [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Drawable</span><span class="p">.</span><span class="nf">toBitmap</span><span class="p">():</span> <span class="n">Bitmap</span> <span class="p">=</span>
+    <span class="k">when</span> <span class="p">{</span>
+        <span class="c1">// if it&#39;s already a bitmap; just return it</span>
+        <span class="k">this</span> <span class="k">is</span> <span class="n">BitmapDrawable</span> <span class="p">-&gt;</span> <span class="n">bitmap</span>
+        <span class="c1">// otherwise, create a bitmap and draw the drawable to it</span>
+        <span class="n">intrinsicWidth</span> <span class="p">==</span> <span class="m">0</span> <span class="p">||</span> <span class="n">intrinsicHeight</span> <span class="p">==</span> <span class="m">0</span> <span class="p">-&gt;</span>
+            <span class="k">throw</span> <span class="n">IllegalArgumentException</span><span class="p">(</span>
+                <span class="s">&quot;Drawable cannot be converted to a Bitmap; it must have &quot;</span> <span class="p">+</span>
+                        <span class="s">&quot;non-zero intrinsic width and height&quot;</span><span class="p">)</span>
+        <span class="k">else</span> <span class="p">-&gt;</span>
+            <span class="n">createBitmap</span><span class="p">(</span><span class="n">intrinsicWidth</span><span class="p">,</span> <span class="n">intrinsicHeight</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
+                <span class="k">val</span> <span class="py">canvas</span> <span class="p">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+                <span class="n">setBounds</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">width</span><span class="p">,</span> <span class="n">canvas</span><span class="p">.</span><span class="n">height</span><span class="p">)</span>
+                <span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Loads a [Bitmap] by the resource id of a [Drawable].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span>
+<span class="cm"> * @receiver [Context] to load the [Drawable]</span>
+<span class="cm"> * @param id [Int] the resource id of the [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmap</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">Bitmap</span> <span class="p">=</span>
+    <span class="n">ContextCompat</span><span class="p">.</span><span class="n">getDrawable</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="n">toBitmap</span><span class="p">()</span>
+        <span class="o">?:</span> <span class="k">throw</span> <span class="n">Resources</span><span class="p">.</span><span class="n">NotFoundException</span><span class="p">(</span><span class="n">resources</span><span class="p">.</span><span class="n">getResourceName</span><span class="p">(</span><span class="n">id</span><span class="p">))</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Loads a [BitmapDescriptor] by the resource id of a [Drawable].</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.MainActivity.onCreate</span>
+<span class="cm"> * @receiver [Context] to load the [Drawable]</span>
+<span class="cm"> * @param id [Int] the resource id of the [Drawable]</span>
+<span class="cm"> * @return a [Bitmap] representation of the [Drawable]</span>
+<span class="cm"> */</span>
+<span class="c1">// they actually are resolved by dokka &#39;samples&#39; config</span>
+<span class="k">fun</span> <span class="nc">Context</span><span class="p">.</span><span class="nf">loadBitmapDescriptor</span><span class="p">(</span><span class="n">@DrawableRes</span> <span class="n">id</span><span class="p">:</span> <span class="n">Int</span><span class="p">):</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span>
+    <span class="n">loadBitmap</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">toBitmapDescriptor</span><span class="p">()</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Converts a [Bitmap] to a [BitmapDescriptor]</span>
+<span class="cm"> *</span>
+<span class="cm"> * @sample com.androidbyexample.google.maps.loadBitmapDescriptor</span>
+<span class="cm"> */</span>
+<span class="k">fun</span> <span class="nc">Bitmap</span><span class="p">.</span><span class="nf">toBitmapDescriptor</span><span class="p">():</span> <span class="n">BitmapDescriptor</span> <span class="p">=</span>
+    <span class="n">BitmapDescriptorFactory</span><span class="p">.</span><span class="n">fromBitmap</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
+<summary>CHANGED: app/src/main/java/com/androidbyexample/google/maps/GoogleMapDisplay.kt</summary>
 <div class="highlight">
 <pre><span></span><span class="k">package</span> <span class="nn">com.androidbyexample.google.maps</span>
 
@@ -6515,20 +6517,20 @@ the current location and set car location.</p>
 </div>
 </details>
 <details class="success" open>
-<summary>$ADDED: app/src/main/res/drawable/ic_current_location.xml</summary>
+<summary>ADDED: app/src/main/res/drawable/ic_current_location.xml</summary>
 <div class="highlight">
-<pre><ins><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span></ins>
-<div id="100-icon-resource"><ins><span class="nt">&lt;shape</span> <span class="na">android:shape=</span><span class="s">&quot;oval&quot;</span></ins>
-<ins>    <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span></ins>
-<ins>    <span class="nt">&lt;size</span> <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span> <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span> <span class="nt">/&gt;</span></ins>
-<ins>    <span class="nt">&lt;stroke</span> <span class="na">android:color=</span><span class="s">&quot;@android:color/white&quot;</span> <span class="na">android:width=</span><span class="s">&quot;3dp&quot;</span><span class="nt">/&gt;</span></ins>
-<ins>    <span class="nt">&lt;solid</span> <span class="na">android:color=</span><span class="s">&quot;@color/my_location&quot;</span> <span class="nt">/&gt;</span></ins>
-<ins><span class="nt">&lt;/shape&gt;</span></ins>
+<pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<div id="100-icon-resource"><span class="nt">&lt;shape</span> <span class="na">android:shape=</span><span class="s">&quot;oval&quot;</span>
+    <span class="na">xmlns:android=</span><span class="s">&quot;http://schemas.android.com/apk/res/android&quot;</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;size</span> <span class="na">android:height=</span><span class="s">&quot;24dp&quot;</span> <span class="na">android:width=</span><span class="s">&quot;24dp&quot;</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;stroke</span> <span class="na">android:color=</span><span class="s">&quot;@android:color/white&quot;</span> <span class="na">android:width=</span><span class="s">&quot;3dp&quot;</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;solid</span> <span class="na">android:color=</span><span class="s">&quot;@color/my_location&quot;</span> <span class="nt">/&gt;</span>
+<span class="nt">&lt;/shape&gt;</span>
 </div></pre>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: app/src/main/res/values/colors.xml</summary>
+<summary>CHANGED: app/src/main/res/values/colors.xml</summary>
 <div class="highlight">
 <pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
 <span class="nt">&lt;resources&gt;</span>
@@ -6545,7 +6547,7 @@ the current location and set car location.</p>
 </div>
 </details>
 <details class="example" open>
-<summary>$CHANGED: gradle/libs.versions.toml</summary>
+<summary>CHANGED: gradle/libs.versions.toml</summary>
 <div class="highlight">
 <pre><span></span><span class="k">[versions]</span>
 <span class="n">agp</span> <span class="o">=</span> <span class="s">&quot;9.3.1&quot;</span>
