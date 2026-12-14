@@ -6038,7 +6038,7 @@ classes), which just prints the type name and hash code</p>
 <span class="p">)</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">scott</span><span class="p">)</span><span class="w"> </span><span class="c1">// calls scott.toString()</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6052,7 +6052,7 @@ primary-constructor parameters. Note that member properties will not appear in t
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">scott</span><span class="p">)</span><span class="w"> </span><span class="c1">// calls scott.toString()</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6068,7 +6068,7 @@ values and hash codes of properties defined in the primary constructor. </p>
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mikey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Mikey&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">mikey</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">scott</span><span class="p">)</span><span class="w"> </span><span class="c1">// calls mikey.equals(scott)</span>
 <span class="p">}</span>
@@ -6082,7 +6082,7 @@ allowing individual properties to be changed.</p>
 <span class="p">)</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">youngScott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scott</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
 <span class="w">        </span><span class="c1">// all properties are copied, except for those specified</span>
 <span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">youngScott</span><span class="p">)</span>
@@ -6112,7 +6112,7 @@ number of <code>componentN()</code> functions, starting with N=1, such as <code>
 <span class="p">}</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// destructuring declaration</span>
 <span class="w">    </span><span class="c1">// calls component1() and component2() to get</span>
@@ -6133,7 +6133,7 @@ primary-constructor property, in order of definition.</p>
 <span class="p">)</span>
 
 <span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">59</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scott</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="s">&quot;Scott&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// destructuring declaration</span>
 <span class="w">    </span><span class="c1">// calls component1 and component2 to get</span>
